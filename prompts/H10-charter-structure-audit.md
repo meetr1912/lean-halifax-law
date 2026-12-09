@@ -1,6 +1,6 @@
 # H10 - Structural audit of the HRM Charter
 
-Status: open
+Status: partial - main-body section inventory done, cross-references open
 Depends on: H00
 Source: https://nslegislature.ca/sites/default/files/legc/statutes%20HTML/halifax%20regional%20municipality%20charter.htm
 

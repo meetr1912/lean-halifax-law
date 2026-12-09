@@ -26,3 +26,5 @@ jobs:
         run: python -m unittest discover -s tools -p 'test_*.py'
       - name: Reproduce the catalogue snapshot
         run: python tools/catalogue.py --check
+      - name: Reproduce the Charter inventory
+        run: python tools/charter.py --check
