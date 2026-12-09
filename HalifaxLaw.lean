@@ -1,1 +1,1 @@
-import HalifaxLaw.Catalogue.Basic
+import HalifaxLaw.Catalogue.Snapshot

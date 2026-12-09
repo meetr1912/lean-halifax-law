@@ -1,0 +1,149 @@
+{
+  "fetched_at": "2026-12-09T00:26:55Z",
+  "sources": [
+    {
+      "url": "https://www.halifax.ca/city-hall/legislation-by-laws?page=0",
+      "file": "data/raw/catalogue-all-p0.html",
+      "sha256": "ef7df46dd8bd83c35b6b2a170e356f0c8052f83dd77cd24ce01195afe4e2bbb4",
+      "bytes": 234837,
+      "category": "All legislation",
+      "page": 0
+    },
+    {
+      "url": "https://www.halifax.ca/city-hall/legislation-by-laws?page=1",
+      "file": "data/raw/catalogue-all-p1.html",
+      "sha256": "cd287650f36f632bef876151e5f378e798645e95bd6b436455135ace5601045e",
+      "bytes": 235163,
+      "category": "All legislation",
+      "page": 1
+    },
+    {
+      "url": "https://www.halifax.ca/city-hall/legislation-by-laws?page=2",
+      "file": "data/raw/catalogue-all-p2.html",
+      "sha256": "9801255724db4bed6c7b86e896d3248114db76f457f97ce2ea6e9d539b0ad020",
+      "bytes": 236569,
+      "category": "All legislation",
+      "page": 2
+    },
+    {
+      "url": "https://www.halifax.ca/city-hall/legislation-by-laws?page=3",
+      "file": "data/raw/catalogue-all-p3.html",
+      "sha256": "584433d885c51b75a6da3aaa9e9323fad0fdfda299368e848d1db8fb01dddccb",
+      "bytes": 237559,
+      "category": "All legislation",
+      "page": 3
+    },
+    {
+      "url": "https://www.halifax.ca/city-hall/legislation-by-laws?page=4",
+      "file": "data/raw/catalogue-all-p4.html",
+      "sha256": "59b69ee2af8fde1f2c1a6d59015a28a54d15a9798930486ebd04327911195b60",
+      "bytes": 236948,
+      "category": "All legislation",
+      "page": 4
+    },
+    {
+      "url": "https://www.halifax.ca/city-hall/legislation-by-laws?page=5",
+      "file": "data/raw/catalogue-all-p5.html",
+      "sha256": "27070393908c0ce55d9c9ffad04885a81ec8737c688861c9e532687d8149e26a",
+      "bytes": 237215,
+      "category": "All legislation",
+      "page": 5
+    },
+    {
+      "url": "https://www.halifax.ca/city-hall/legislation-by-laws?page=6",
+      "file": "data/raw/catalogue-all-p6.html",
+      "sha256": "bb1618be70c2442c33a49088ab5d9a849aacd88ba313fd777f76b17e10c98cc5",
+      "bytes": 198816,
+      "category": "All legislation",
+      "page": 6
+    },
+    {
+      "url": "https://www.halifax.ca/city-hall/legislation-by-laws?page=0&category=124",
+      "file": "data/raw/catalogue-124-p0.html",
+      "sha256": "5b154d31171ea42434995e8ca9c3b2d78aa70cf6d2de4d9b992ae29ef5efbb1d",
+      "bytes": 233795,
+      "category": "Halifax Regional Municipality By-laws",
+      "page": 0
+    },
+    {
+      "url": "https://www.halifax.ca/city-hall/legislation-by-laws?page=1&category=124",
+      "file": "data/raw/catalogue-124-p1.html",
+      "sha256": "0aa95c9dff11a4fb02d59f2106d539564f4cf44f068dd67259fa98dd4dcc0bd0",
+      "bytes": 212705,
+      "category": "Halifax Regional Municipality By-laws",
+      "page": 1
+    },
+    {
+      "url": "https://www.halifax.ca/city-hall/legislation-by-laws?page=0&category=121",
+      "file": "data/raw/catalogue-121-p0.html",
+      "sha256": "a08e695308630226c3ca57dba658c617a5cca0391a9d198766530ae7487b8ca5",
+      "bytes": 192002,
+      "category": "City of Dartmouth By-laws",
+      "page": 0
+    },
+    {
+      "url": "https://www.halifax.ca/city-hall/legislation-by-laws?page=0&category=122",
+      "file": "data/raw/catalogue-122-p0.html",
+      "sha256": "fd5af9dc7301cd02818ca548549803e65e67a2e7f97f0b4c8574889796b27e3e",
+      "bytes": 199538,
+      "category": "City of Halifax Ordinances",
+      "page": 0
+    },
+    {
+      "url": "https://www.halifax.ca/city-hall/legislation-by-laws?page=0&category=120",
+      "file": "data/raw/catalogue-120-p0.html",
+      "sha256": "193afc195ccde04bb8f5b877935c38a3a2911b5402542447a61c14fef2bfe1d1",
+      "bytes": 186317,
+      "category": "Town of Bedford By-laws",
+      "page": 0
+    },
+    {
+      "url": "https://www.halifax.ca/city-hall/legislation-by-laws?page=0&category=123",
+      "file": "data/raw/catalogue-123-p0.html",
+      "sha256": "2adb0f079977d230f9146b96665e028267cac18ac7d7cfe0216188e0df585ff3",
+      "bytes": 192060,
+      "category": "Halifax County Municipality By-laws",
+      "page": 0
+    },
+    {
+      "url": "https://www.halifax.ca/city-hall/legislation-by-laws?page=0&category=901",
+      "file": "data/raw/catalogue-901-p0.html",
+      "sha256": "4de22ac129a2840761e75e13ae633ed57f04b48eaac6334962d63fffc0159a12",
+      "bytes": 236154,
+      "category": "Administrative Orders",
+      "page": 0
+    },
+    {
+      "url": "https://www.halifax.ca/city-hall/legislation-by-laws?page=1&category=901",
+      "file": "data/raw/catalogue-901-p1.html",
+      "sha256": "5ad3481573f808c19099d65c5006e7295d78f328d80c1232047d74c1649e073f",
+      "bytes": 236327,
+      "category": "Administrative Orders",
+      "page": 1
+    },
+    {
+      "url": "https://www.halifax.ca/city-hall/legislation-by-laws?page=2&category=901",
+      "file": "data/raw/catalogue-901-p2.html",
+      "sha256": "b8c833d320709de860b60292426a2b059ec79eb9313336c94cfe68957e093f18",
+      "bytes": 190901,
+      "category": "Administrative Orders",
+      "page": 2
+    },
+    {
+      "url": "https://www.halifax.ca/city-hall/legislation-by-laws?page=0&category=911",
+      "file": "data/raw/catalogue-911-p0.html",
+      "sha256": "fafcab5c60347e2d642ec7e278b03de09f5492694635233d46548c3740c23991",
+      "bytes": 235853,
+      "category": "Administrative Order Street Closures",
+      "page": 0
+    },
+    {
+      "url": "https://www.halifax.ca/city-hall/legislation-by-laws?page=1&category=911",
+      "file": "data/raw/catalogue-911-p1.html",
+      "sha256": "5649d9d08e141b0d1951423f9482798374ba16dec50123a34dd5914f41deded9",
+      "bytes": 230799,
+      "category": "Administrative Order Street Closures",
+      "page": 1
+    }
+  ]
+}
