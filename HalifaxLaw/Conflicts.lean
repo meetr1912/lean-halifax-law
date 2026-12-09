@@ -212,4 +212,30 @@ theorem different_conduct_not_flagged (a b : PenaltyRule)
     penaltyConflict a b = false := by
   simp [penaltyConflict, h]
 
+/-! ## Cross-instrument ranges: A-700 against N-200
+
+A-700 Schedule 2 prints fines per offence, for example
+"5(1) Owning unlicensed dog. $100 $5000", "11(1)(a) Owning dog that is
+running at large. $200 $5000" and "15(1)(a) Owning prohibited animal.
+$200 $5000". Every printed maximum is $5,000, while N-200 s. 8 caps at
+$10,000. Amounts are cents. -/
+
+def animalUnlicensedDog : PenaltyRule :=
+  { provision := "A-700 Sch. 2, 5(1)", conduct := "animal licence offence",
+    fine := { lower := 10000, upper := 500000 } }
+
+def animalDogAtLarge : PenaltyRule :=
+  { provision := "A-700 Sch. 2, 11(1)(a)", conduct := "dog at large",
+    fine := { lower := 20000, upper := 500000 } }
+
+/-- The animal ranges and the first noise tier overlap; the range alone
+never separates the instruments. -/
+theorem animal_and_noise_ranges_not_disjoint :
+    FineRange.disjoint animalDogAtLarge.fine noiseFirst.fine = false := by decide
+
+/-- The noise ceiling is exactly twice the animal ceiling ($10,000 against
+$5,000). -/
+theorem noise_ceiling_double_animal :
+    2 * animalUnlicensedDog.fine.upper = noiseFirst.fine.upper := by decide
+
 end HalifaxLaw.Conflicts

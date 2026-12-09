@@ -96,3 +96,20 @@
 - Next target: extract A-700 Schedule 2 (or download N-300) so two real
   instruments can be compared for one conduct. Why: the guard is only
   useful once real cross-instrument rules exist.
+## 2026-12-09 - Cross-instrument ranges: A-700 vs N-200
+
+- Slice: A-700 Schedule 2 (animal fines, e.g. 5(1) $100-$5,000,
+  11(1)(a) $200-$5,000, 15(1)(a) $200-$5,000) against N-200 s. 8
+  (noise, first tier $300-$10,000).
+- Proved in HalifaxLaw/Conflicts.lean:
+  - animal_and_noise_ranges_not_disjoint: the ranges overlap.
+  - noise_ceiling_double_animal: the noise ceiling is exactly twice the
+    animal ceiling ($10,000 vs $5,000).
+- Proved absence: no disjoint-range conflict between these instruments; the
+  fine range cannot identify which instrument applies.
+- Not established: that the same conduct is covered by both, which
+  instrument or section prevails, or any court outcome.
+- Next target: find one conduct covered by both an animal and a noise
+  provision (dog barking is the obvious candidate: A-700 s. 12 vs N-200
+  Schedule A Part 2 item 5) and encode both rules for that subject. Why:
+  same conduct is what turns overlapping ranges into a real conflict test.
