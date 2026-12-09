@@ -1,6 +1,8 @@
 # Halifax law in Lean 4
 
-[![Verify](https://github.com/meetr1912/lean-halifax-law/actions/workflows/check.yml/badge.svg)](https://github.com/meetr1912/lean-halifax-law/actions/workflows/check.yml)
+[![Verify](https://github.com/meetr1912/lean-halifax-law/actions/workflows/check.yml/badge.svg)](https://github.com/meetr1912/lean-halifax-law/actions/workflows/check.yml) [![Report](https://img.shields.io/badge/report-meetr1912.github.io-14303b)](https://meetr1912.github.io/lean-halifax-law/)
+
+**Read the findings with charts: https://meetr1912.github.io/lean-halifax-law/**
 
 Halifax Regional Municipality's published by-laws and its provincial Charter, turned into data a proof checker can check - with the exact failures proved, not estimated.
 
