@@ -11,3 +11,4 @@ import HalifaxLaw.CrossReferences
 import HalifaxLaw.Axioms
 import HalifaxLaw.BillLint
 import HalifaxLaw.Bilingual
+import HalifaxLaw.TextLayer

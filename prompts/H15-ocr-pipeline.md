@@ -1,6 +1,8 @@
 # H15 - OCR pipeline for scanned by-laws
 
-Status: open
+Status: partial - text-layer detection done (`tools/text_layer.py`,
+`HalifaxLaw/TextLayer.lean`); OCR itself is blocked on an OCR engine and on
+scanned sources (only 3 of 71 sampled pages lack text)
 Depends on: H03, H04
 Sources: `data/catalogue.csv`, `data/pdf-manifest.csv`, cached PDFs in `data/pdfs/`
 
