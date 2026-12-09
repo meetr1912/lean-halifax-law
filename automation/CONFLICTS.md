@@ -20,3 +20,18 @@
   traffic style), or a by-law requirement against a Charter limit. Why:
   penalty conflicts are the strongest real conflict class and the Charter
   gives a higher-order rule to test against.
+## 2026-12-09 - Competing penalties machinery
+
+- Slice: none yet from real Halifax penalties. This run added the reusable
+  penalty model to HalifaxLaw/Conflicts.lean: FineRange, disjoint,
+  PenaltyRule, penaltyConflict, and the general theorem
+  disjoint_penalties_conflict (same conduct + disjoint ranges => conflict).
+- Worked example: two illustrative rules (clearly labelled, NOT Halifax fine
+  amounts) with ranges 100-200 and 30-50; proved to conflict by decide.
+- Proved absence/conflict: the example conflict is proved; no real penalty
+  conflict is claimed.
+- Why no real slice: the penalty clauses have not been extracted from the
+  by-law PDFs yet. Inventing fine amounts would violate the sourcing rules.
+- Next target: extract the offence and penalty clauses of N-200 (s. 9 and
+  any schedule fines) and of one traffic-style by-law, then compare their
+  ranges for one conduct. Why: that is the first real competing-penalty test.

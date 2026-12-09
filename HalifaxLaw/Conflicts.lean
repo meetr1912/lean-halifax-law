@@ -84,4 +84,46 @@ construction exemption (indices 0 and 1). The emergency permission does
 not conflict because its subject differs. -/
 theorem conflicts_exact : conflictPairs rules = [(0, 1)] := by decide
 
+/-! ## Competing penalties
+
+Two provisions that attach disjoint fine ranges to one conduct cannot both
+be the applicable penalty. -/
+
+structure FineRange where
+  lower : Nat
+  upper : Nat
+  deriving DecidableEq, Repr
+
+/-- No amount is inside both ranges. -/
+def FineRange.disjoint (a b : FineRange) : Bool :=
+  a.upper < b.lower || b.upper < a.lower
+
+structure PenaltyRule where
+  provision : String
+  conduct : String
+  fine : FineRange
+  deriving DecidableEq, Repr
+
+def penaltyConflict (a b : PenaltyRule) : Bool :=
+  a.conduct == b.conduct && a.fine.disjoint b.fine
+
+/-- General: two penalties for the same conduct with disjoint ranges
+conflict, whatever the amounts are. -/
+theorem disjoint_penalties_conflict (a b : PenaltyRule)
+    (hc : a.conduct = b.conduct) (h : a.fine.disjoint b.fine = true) :
+    penaltyConflict a b = true := by
+  simp [penaltyConflict, hc, h]
+
+/-- Illustrative rules only: these are not Halifax fine amounts. -/
+def exampleA : PenaltyRule :=
+  { provision := "example A", conduct := "same conduct",
+    fine := { lower := 10000, upper := 20000 } }
+
+def exampleB : PenaltyRule :=
+  { provision := "example B", conduct := "same conduct",
+    fine := { lower := 3000, upper := 5000 } }
+
+/-- The two example ranges are disjoint, so the example pair conflicts. -/
+theorem example_penalties_conflict : penaltyConflict exampleA exampleB = true := by decide
+
 end HalifaxLaw.Conflicts
