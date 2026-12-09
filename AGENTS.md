@@ -16,6 +16,12 @@ python tools/catalogue.py --check
 python -m unittest discover -s tools -p 'test_*.py'
 ```
 
+Or run the whole set, with correct arguments and exit codes, as one command:
+
+```sh
+python tools/verify_all.py
+```
+
 ## Proof rules
 
 - Lean 4, pinned in `lean-toolchain`. Do not change the pin casually.
