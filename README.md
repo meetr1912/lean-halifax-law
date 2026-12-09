@@ -1,0 +1,61 @@
+# Halifax law in Lean 4
+
+[![Verify](https://github.com/meetr1912/lean-halifax-law/actions/workflows/check.yml/badge.svg)](https://github.com/meetr1912/lean-halifax-law/actions/workflows/check.yml)
+
+Halifax Regional Municipality's published by-laws and its provincial Charter, turned into data a proof checker can check - with the exact failures proved, not estimated.
+
+This is an independent research repository. It is not an official consolidation and it is not legal advice. It adapts the method of [Lean Canadian Law](https://github.com/richardsondx/lean-canadian-law) and [lean-montreal-law](https://github.com/hristovassilev/lean-montreal-law) to the sources Halifax actually publishes.
+
+## What we found
+
+1. **The catalogue has 312 instruments in 7 categories**: 78 Regional Municipality by-laws, 105 Administrative Orders, 95 street-closure orders, 16 old Halifax ordinances, 8 Dartmouth by-laws, 8 Halifax County by-laws, 2 Bedford by-laws. The lean catalogue snapshot is checked by Lean's kernel.
+2. **By-law numbers are unique inside each category but collide across them**: 12 numbers occur twice (for example Dartmouth and the Regional Municipality both publish an `M-200`, and several Administrative Orders share numbers with old Halifax ordinances). The catalogue is a set of separate legal orders, so a number alone never identifies an instrument.
+3. **Noise By-law N-200, Schedule A: codes A and G print identical prohibited times.** Power tools (A) and concrete finishing/pouring (G) are therefore subject to the same clock windows, proved in Lean. The windows form a chain: C ⊆ A = G ⊆ B, and A ⊆ E and A ⊆ F. Boundary readings are strict: 7:00 a.m. and 9:30 p.m. exactly are allowed by code A.
+4. **The Winter Parking Order 2026-27 is declaration-based.** The season alone prohibits nothing; parking is banned only on a declared Special Condition Day inside December 15, 2026 - April 15, 2027 (both days inclusive, 122 days).
+5. **Council voting has two defensible denominators.** Under the HRM Charter, a 9-8 vote passes a simple majority but fails a two-thirds-of-members policy while passing two-thirds of votes cast. Present members who do not vote count as negative under s. 18(3), which can flip a result.
+6. **Residential standards M-200 are weakest-link rules.** A 22 °C and 20 °C pair averages 21 °C yet fails s. 16 because one occupied area is below 21 °C. The hot-water band of 43-60 °C sits 39 degrees below the s. 17(7) relief-valve threshold of 99 °C.
+
+## What is covered?
+
+| Source | Coverage and result |
+| --- | --- |
+| [Halifax legislation catalogue](https://www.halifax.ca/city-hall/legislation-by-laws), frozen 2026-12-08 | **312 records** from **18 stored pages** across 8 category views. Kernel-checked: per-category number uniqueness, every record has a URL, and all category totals. |
+| [Noise By-law N-200](https://www.halifax.ca/sites/default/files/documents/city-hall/legislation-by-laws/by-lawn-200.pdf) | Schedule A codes A-G encoded as clock windows. Proved: A = G, C ⊆ A, A ⊆ B, A ⊆ E, A ⊆ F, D ⊆ B, plus exact boundary and witness theorems. |
+| [HRM Charter](https://nslegislature.ca/sites/default/files/legc/statutes%20HTML/halifax%20regional%20municipality%20charter.htm) | ss. 17(1), 18(1)-(4), 20(1A) modelled as a tally. Proved: quorum 9 of 17, tie fails, simple majority implies a majority of votes cast, and the two two-thirds denominators diverge. |
+| [Residential Occupancies M-200](https://www.halifax.ca/sites/default/files/documents/city-hall/legislation-by-laws/by-lawm-200.pdf) | ss. 16, 17(2)(b), 17(7)(a) at tenths of a degree. Proved: 21.0 °C boundary, average insufficiency, hot-water band endpoints, and the relief-valve margin. |
+| [Animal By-law A-700](https://www.halifax.ca/sites/default/files/documents/city-hall/legislation-by-laws/By-lawA-700.pdf) | s. 2(h)(iii) leash limit and s. 2(s)(iii) snake/lizard length limits. Proved: exact boundaries for "does not exceed" and "exceeding", and monotonicity. |
+| [Winter Parking Order 2026-27](https://www.halifax.ca/sites/default/files/documents/city-hall/legislation-by-laws/2026-dec-15-2027-apr-15-winter-parking-ban-regulations.pdf) | Date window and declaration gate. Proved: both endpoints inclusive, one day outside on either side, 122-day length, and that no declaration can prohibit parking outside the window. |
+
+## Reproduce the checks
+
+Install [elan](https://github.com/leanprover/elan), then from the repository root:
+
+```sh
+lake build                              # every Lean theorem, kernel-checked
+python tools/catalogue.py --check        # reparse frozen HTML, compare with the CSV
+python -m unittest discover -s tools -p 'test_*.py'
+```
+
+The PDF text layer is cached locally and not committed. Rebuild it with:
+
+```sh
+python -m pip install pypdf
+python tools/pdfs.py --only N-200 M-200 A-700
+python tools/pdfs.py --check
+```
+
+## What a proof establishes
+
+Lean can establish that a by-law number is unique within its category, that a reference in a frozen snapshot resolves, that two printed prohibited-time tables are identical, or that a 9-8 vote fails a two-thirds threshold of members. A person still has to check the source edition, interpret the words, and decide what applies to a real case. Every rule model states its readings and its limits in the file's docstring and in `notes/`.
+
+## Limits, stated plainly
+
+- Only four PDFs have been extracted so far (N-200, both M-200 editions, A-700). The catalogue covers all 312 records; the article-level audit does not.
+- Several pre-amalgamation instruments are likely scanned images. OCR is not part of this build yet.
+- Rule models are bounded slices, not whole by-laws. They do not decide liability, enforcement discretion, exemptions, or court outcomes.
+- English/French equivalence is not checked; Nova Scotia publishes the Charter in English only.
+- The catalogue snapshot is a point in time. `python tools/catalogue.py --refresh` re-freezes it, and the Lean theorem must then be regenerated and re-proved.
+
+## License and provenance
+
+Original code is MIT (`LICENSE`). By-law and statute text belongs to its publishers and is not redistributed here; see `NOTICE.md`.
