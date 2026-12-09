@@ -10,3 +10,4 @@ import HalifaxLaw.CharterLinks
 import HalifaxLaw.CrossReferences
 import HalifaxLaw.Axioms
 import HalifaxLaw.BillLint
+import HalifaxLaw.Bilingual

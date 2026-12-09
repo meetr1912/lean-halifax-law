@@ -1,6 +1,7 @@
 # H20 - Bilingual structural check
 
-Status: open
+Status: done with limits - `tools/bilingual.py`, `HalifaxLaw/Bilingual.lean`;
+no bilingual Halifax pair exists, so no instrument was compared
 Depends on: H01, H04
 Sources: https://laws-lois.justice.gc.ca/ (federal, both languages); https://nslegislature.ca/ (Nova Scotia, English only)
 
