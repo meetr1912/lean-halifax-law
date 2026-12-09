@@ -5,3 +5,4 @@ import HalifaxLaw.ResidentialOccupancy
 import HalifaxLaw.AnimalControl
 import HalifaxLaw.WinterParking
 import HalifaxLaw.Charter
+import HalifaxLaw.Articles

@@ -1,0 +1,32 @@
+{
+  "fetched_at": "2026-12-09T01:08:36Z",
+  "sources": [
+    {
+      "name": "traffic-collisions",
+      "url": "https://services2.arcgis.com/11XBiaBYA9Ep0yNJ/arcgis/rest/services/Traffic_Collisions/FeatureServer/0",
+      "item": "https://www.arcgis.com/home/item.html?id=e0293fd4721e41d7be4d7386c3c59c16",
+      "file": "traffic-collisions.csv",
+      "rows": 48638,
+      "sha256": "dec4207d28ef5d0df5bfda6ae98d24d351f276afe68f66da1fda35614d198a08",
+      "bytes": 2538868
+    },
+    {
+      "name": "winter-parking-zone1",
+      "url": "https://services2.arcgis.com/11XBiaBYA9Ep0yNJ/arcgis/rest/services/Zone1_Central/FeatureServer/22",
+      "item": "https://www.arcgis.com/home/item.html?id=236a966107a24dd3a13f1f254a5afd74",
+      "file": "winter-parking-zone1.csv",
+      "rows": 1,
+      "sha256": "ec1ac93c38408161c32b44a9c6a80c8a9ccd3ce088a7337e86ddee512ea0cebf",
+      "bytes": 80
+    },
+    {
+      "name": "winter-parking-zone2",
+      "url": "https://services2.arcgis.com/11XBiaBYA9Ep0yNJ/arcgis/rest/services/Zone2_NonCentralArea/FeatureServer/23",
+      "item": "https://www.arcgis.com/home/item.html?id=ef3b5ed0b7db4517bcdbe3a1e5dd7814",
+      "file": "winter-parking-zone2.csv",
+      "rows": 1,
+      "sha256": "d8f90922f69e7bf4b45bba57bd2935d8f9d6b8ef3d5a7feb2f114e300f7ae3a1",
+      "bytes": 35
+    }
+  ]
+}

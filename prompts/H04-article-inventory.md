@@ -1,6 +1,7 @@
 # H04 - Article inventory for audited by-laws
 
-Status: open
+Status: done for the four extracted PDFs; schedules and parenthesised-only
+references remain out of scope
 Depends on: H03
 Sources: `data/text/*.txt` listed in `data/pdf-manifest.csv`
 

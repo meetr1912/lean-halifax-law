@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="380" viewBox="0 0 960 380" font-family="Segoe UI, Arial, sans-serif">
+<rect width="960" height="380" fill="#ffffff"/>
+<text x="70" y="30" font-size="18" font-weight="600" fill="#1b1b1b">Collisions by month</text>
+<line x1="70" y1="310.0" x2="940" y2="310.0" stroke="#e4e4e4"/>
+<text x="62" y="314.0" font-size="11" fill="#666" text-anchor="end">0</text>
+<line x1="70" y1="247.5" x2="940" y2="247.5" stroke="#e4e4e4"/>
+<text x="62" y="251.5" font-size="11" fill="#666" text-anchor="end">1,189</text>
+<line x1="70" y1="185.0" x2="940" y2="185.0" stroke="#e4e4e4"/>
+<text x="62" y="189.0" font-size="11" fill="#666" text-anchor="end">2,378</text>
+<line x1="70" y1="122.5" x2="940" y2="122.5" stroke="#e4e4e4"/>
+<text x="62" y="126.5" font-size="11" fill="#666" text-anchor="end">3,567</text>
+<line x1="70" y1="60.0" x2="940" y2="60.0" stroke="#e4e4e4"/>
+<text x="62" y="64.0" font-size="11" fill="#666" text-anchor="end">4,756</text>
+<rect x="82.1" y="60.0" width="38.7" height="250.0" fill="#2f6f9f"/>
+<text x="106.2" y="332" font-size="11" fill="#444" text-anchor="middle">Jan</text>
+<rect x="154.6" y="91.0" width="38.7" height="219.0" fill="#2f6f9f"/>
+<text x="178.8" y="332" font-size="11" fill="#444" text-anchor="middle">Feb</text>
+<rect x="227.1" y="105.9" width="38.7" height="204.1" fill="#2f6f9f"/>
+<text x="251.2" y="332" font-size="11" fill="#444" text-anchor="middle">Mar</text>
+<rect x="299.6" y="140.7" width="38.7" height="169.3" fill="#2f6f9f"/>
+<text x="323.8" y="332" font-size="11" fill="#444" text-anchor="middle">Apr</text>
+<rect x="372.1" y="119.0" width="38.7" height="191.0" fill="#2f6f9f"/>
+<text x="396.2" y="332" font-size="11" fill="#444" text-anchor="middle">May</text>
+<rect x="444.6" y="97.1" width="38.7" height="212.9" fill="#2f6f9f"/>
+<text x="468.8" y="332" font-size="11" fill="#444" text-anchor="middle">Jun</text>
+<rect x="517.1" y="104.9" width="38.7" height="205.1" fill="#2f6f9f"/>
+<text x="541.2" y="332" font-size="11" fill="#444" text-anchor="middle">Jul</text>
+<rect x="589.6" y="110.6" width="38.7" height="199.4" fill="#2f6f9f"/>
+<text x="613.8" y="332" font-size="11" fill="#444" text-anchor="middle">Aug</text>
+<rect x="662.1" y="104.1" width="38.7" height="205.9" fill="#2f6f9f"/>
+<text x="686.2" y="332" font-size="11" fill="#444" text-anchor="middle">Sep</text>
+<rect x="734.6" y="74.1" width="38.7" height="235.9" fill="#2f6f9f"/>
+<text x="758.8" y="332" font-size="11" fill="#444" text-anchor="middle">Oct</text>
+<rect x="807.1" y="86.1" width="38.7" height="223.9" fill="#2f6f9f"/>
+<text x="831.2" y="332" font-size="11" fill="#444" text-anchor="middle">Nov</text>
+<rect x="879.6" y="71.7" width="38.7" height="238.3" fill="#2f6f9f"/>
+<text x="903.8" y="332" font-size="11" fill="#444" text-anchor="middle">Dec</text>
+<rect x="70" y="352" width="12" height="12" fill="#2f6f9f"/>
+<text x="88" y="362" font-size="12" fill="#333">collisions</text>
+</svg>

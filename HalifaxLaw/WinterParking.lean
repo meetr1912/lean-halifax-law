@@ -85,4 +85,24 @@ theorem season_alone_prohibits_nothing (d : Date) :
     ¬ parkingProhibited d false := by
   simp [parkingProhibited]
 
+/-! ## The two ban zones
+
+Shape areas published by the Municipality's open-data services
+(https://data-hrm.hub.arcgis.com/), both in NAD83(CSRS) MTM zone 5
+(metres), stored here in hundredths of a square metre:
+
+* Zone 1 (Central): 44,680,337.25 m²
+* Zone 2 (Non-Central): 1,090,467,348.61 m²
+-/
+
+def zone1AreaHundredths : Nat := 4468033725
+def zone2AreaHundredths : Nat := 109046734861
+
+/-- The non-central zone is larger than the central one. -/
+theorem zone2_larger : zone1AreaHundredths < zone2AreaHundredths := by decide
+
+/-- The non-central zone is more than 24 times the central zone. -/
+theorem zone2_more_than_24_times_zone1 :
+    24 * zone1AreaHundredths < zone2AreaHundredths := by decide
+
 end HalifaxLaw.WinterParking

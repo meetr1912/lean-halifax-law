@@ -28,3 +28,5 @@ jobs:
         run: python tools/catalogue.py --check
       - name: Reproduce the Charter inventory
         run: python tools/charter.py --check
+      - name: Verify the open-data snapshots
+        run: python tools/opendata.py --check

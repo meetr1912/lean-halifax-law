@@ -1,0 +1,300 @@
+{
+  "dataset": "Traffic Collisions",
+  "item": "https://www.arcgis.com/home/item.html?id=e0293fd4721e41d7be4d7386c3c59c16",
+  "rows": 48638,
+  "first": "2018-01-01T00:01:00",
+  "last": "2026-10-31T23:17:00",
+  "by_year": {
+    "2018": 6085,
+    "2019": 6266,
+    "2020": 4569,
+    "2021": 5061,
+    "2022": 5114,
+    "2023": 5343,
+    "2024": 6105,
+    "2025": 5759,
+    "2026": 4297
+  },
+  "by_month": {
+    "1": 4756,
+    "2": 4166,
+    "3": 3883,
+    "4": 3220,
+    "5": 3633,
+    "6": 4050,
+    "7": 3901,
+    "8": 3793,
+    "9": 3917,
+    "10": 4487,
+    "11": 4259,
+    "12": 4534
+  },
+  "by_hour": {
+    "0": 522,
+    "1": 437,
+    "2": 332,
+    "3": 269,
+    "4": 271,
+    "5": 403,
+    "6": 1169,
+    "7": 2213,
+    "8": 3031,
+    "9": 2395,
+    "10": 2333,
+    "11": 2727,
+    "12": 3292,
+    "13": 3111,
+    "14": 3322,
+    "15": 4126,
+    "16": 4465,
+    "17": 4091,
+    "18": 2845,
+    "19": 2168,
+    "20": 1663,
+    "21": 1488,
+    "22": 1130,
+    "23": 796
+  },
+  "hour_table": [
+    {
+      "hour": 0,
+      "collisions": 522,
+      "pedestrian": 12,
+      "impaired": 95
+    },
+    {
+      "hour": 1,
+      "collisions": 437,
+      "pedestrian": 13,
+      "impaired": 104
+    },
+    {
+      "hour": 2,
+      "collisions": 332,
+      "pedestrian": 7,
+      "impaired": 81
+    },
+    {
+      "hour": 3,
+      "collisions": 269,
+      "pedestrian": 8,
+      "impaired": 58
+    },
+    {
+      "hour": 4,
+      "collisions": 271,
+      "pedestrian": 1,
+      "impaired": 57
+    },
+    {
+      "hour": 5,
+      "collisions": 403,
+      "pedestrian": 4,
+      "impaired": 42
+    },
+    {
+      "hour": 6,
+      "collisions": 1169,
+      "pedestrian": 55,
+      "impaired": 39
+    },
+    {
+      "hour": 7,
+      "collisions": 2213,
+      "pedestrian": 70,
+      "impaired": 21
+    },
+    {
+      "hour": 8,
+      "collisions": 3031,
+      "pedestrian": 87,
+      "impaired": 35
+    },
+    {
+      "hour": 9,
+      "collisions": 2395,
+      "pedestrian": 56,
+      "impaired": 26
+    },
+    {
+      "hour": 10,
+      "collisions": 2333,
+      "pedestrian": 60,
+      "impaired": 29
+    },
+    {
+      "hour": 11,
+      "collisions": 2727,
+      "pedestrian": 79,
+      "impaired": 30
+    },
+    {
+      "hour": 12,
+      "collisions": 3292,
+      "pedestrian": 79,
+      "impaired": 40
+    },
+    {
+      "hour": 13,
+      "collisions": 3111,
+      "pedestrian": 74,
+      "impaired": 33
+    },
+    {
+      "hour": 14,
+      "collisions": 3322,
+      "pedestrian": 92,
+      "impaired": 42
+    },
+    {
+      "hour": 15,
+      "collisions": 4126,
+      "pedestrian": 106,
+      "impaired": 68
+    },
+    {
+      "hour": 16,
+      "collisions": 4465,
+      "pedestrian": 96,
+      "impaired": 75
+    },
+    {
+      "hour": 17,
+      "collisions": 4091,
+      "pedestrian": 126,
+      "impaired": 81
+    },
+    {
+      "hour": 18,
+      "collisions": 2845,
+      "pedestrian": 115,
+      "impaired": 76
+    },
+    {
+      "hour": 19,
+      "collisions": 2168,
+      "pedestrian": 95,
+      "impaired": 97
+    },
+    {
+      "hour": 20,
+      "collisions": 1663,
+      "pedestrian": 87,
+      "impaired": 114
+    },
+    {
+      "hour": 21,
+      "collisions": 1488,
+      "pedestrian": 64,
+      "impaired": 105
+    },
+    {
+      "hour": 22,
+      "collisions": 1130,
+      "pedestrian": 40,
+      "impaired": 109
+    },
+    {
+      "hour": 23,
+      "collisions": 796,
+      "pedestrian": 24,
+      "impaired": 100
+    }
+  ],
+  "injury": {
+    "count": 7853,
+    "share": 0.1615
+  },
+  "fatal": {
+    "count": 114,
+    "share": 0.0023
+  },
+  "pedestrian": {
+    "count": 1450,
+    "share": 0.0298
+  },
+  "bicycle": {
+    "count": 640,
+    "share": 0.0132
+  },
+  "impaired": {
+    "count": 1562,
+    "share": 0.0321
+  },
+  "distracted": {
+    "count": 5348,
+    "share": 0.11
+  },
+  "darkness": {
+    "count": 10052,
+    "share": 0.2067
+  },
+  "top_road_surfaces": [
+    [
+      "Dry - normal",
+      35378
+    ],
+    [
+      "Wet",
+      7288
+    ],
+    [
+      "Snow - fresh or loose",
+      1720
+    ],
+    [
+      "Icy",
+      1516
+    ],
+    [
+      "(blank)",
+      1215
+    ],
+    [
+      "Snow - wet",
+      1170
+    ],
+    [
+      "Snow - packed",
+      200
+    ],
+    [
+      "Water - standing or moving",
+      76
+    ]
+  ],
+  "top_weather": [
+    [
+      "Clear",
+      32792
+    ],
+    [
+      "Overcast or cloudy",
+      6508
+    ],
+    [
+      "Rain",
+      4096
+    ],
+    [
+      "Snow",
+      2744
+    ],
+    [
+      "(blank)",
+      1397
+    ],
+    [
+      "Fog, mist or smog",
+      539
+    ],
+    [
+      "Freezing rain",
+      479
+    ],
+    [
+      "Strong wind",
+      77
+    ]
+  ]
+}
