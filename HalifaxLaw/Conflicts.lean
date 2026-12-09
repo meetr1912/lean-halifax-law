@@ -264,4 +264,11 @@ theorem two_prohibitions_do_not_conflict (r1 r2 : Rule)
 theorem barking_conflicts_exact :
     conflictPairs [n200Barking, a700DogQuiet] = [] := by decide
 
+/-- A pair conflicts exactly when its times overlap and its modalities are
+incompatible. This is the characterization the exact pair lists rely on. -/
+theorem conflict_iff (r1 r2 : Rule) :
+    conflict r1 r2 = true ↔
+      overlaps r1 r2 = true ∧ modalityConflict r1.modality r2.modality = true := by
+  simp [conflict]
+
 end HalifaxLaw.Conflicts

@@ -131,3 +131,15 @@
   exemptions (municipal contractors) against Schedule A construction
   prohibition, already partly modelled, or a Charter power against a
   by-law requirement. Why: prohibitions stack; only opposite modalities test.
+## 2026-12-09 - Characterization of the conflict predicate
+
+- Slice: the predicate itself.
+- Proved: conflict_iff - a pair conflicts exactly when its times overlap and
+  its modalities are incompatible. The exact pair lists now rest on a stated
+  equivalence rather than on unfolding the definition each time.
+- Proved absence: nothing new about real instruments; this run adds no legal
+  claim.
+- Next target: a real prohibition against a real permission. Candidate: the
+  N-200 s. 4(1) emergency permission against a Schedule A prohibition during
+  an emergency, or a Charter power against a by-law requirement. Why: that
+  pairing is the only one that can produce a genuine contradiction.
