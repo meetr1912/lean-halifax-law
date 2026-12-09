@@ -1,6 +1,6 @@
 # H16 - Lint a bill against the consolidation
 
-Status: open
+Status: done - `tools/lint_bill.py`, `HalifaxLaw/BillLint.lean`
 Depends on: H04, H11
 Sources: current by-law text in `data/text/`; the proposed bill supplied with the task
 

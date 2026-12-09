@@ -1,0 +1,7 @@
+# Example proposed amendment to By-law N-200 (Noise)
+# Worked example for tools/lint_bill.py. Not a real bill.
+amend 4
+repeal 8
+insert 8
+insert 6F
+repeal 99
