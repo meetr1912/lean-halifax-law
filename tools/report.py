@@ -119,6 +119,7 @@ def build() -> str:
     transit = load("transit-apc-summary.json")
     text_layer = load("text-layer.json")
     ocr = load("ocr-pages.json")
+    conflicts = load("conflicts-summary.json")
     catalogue = csv_rows("catalogue.csv")
     charter = csv_rows("charter-sections.csv")
     links = csv_rows("charter-links.csv")
@@ -191,6 +192,15 @@ def build() -> str:
             chart("transit-boardings-by-hour.svg"),
             source("Halifax Transit Automated Passenger Counts",
                    "https://www.arcgis.com/home/item.html?id=7ed59c91a92941adb38cc9c8bfd0af80"),
+            "</section>",
+            '<section class="card"><h2>Conflicts proved</h2>',
+            "<p>Rule conflicts are encoded as a decidable predicate over instrument, "
+            "section, modality, subject and time, and proved in Lean - not asserted.</p>",
+            '<ul class="facts">'
+            + "".join(f'<li>{c["slice"]}</li>' for c in conflicts["proved"])
+            + "</ul>",
+            f'<p class="source">What this does not establish: {conflicts["notEstablished"]} '
+            f'Full log: <a href="{REPO}/blob/main/{conflicts["log"]}">{conflicts["log"]}</a>.</p>',
             "</section>",
             '<section class="card"><h2>The documents</h2>',
             "<p>The catalogue snapshot has "

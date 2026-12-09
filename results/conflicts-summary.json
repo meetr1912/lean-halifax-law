@@ -1,0 +1,21 @@
+{
+  "proved": [
+    {
+      "slice": "N-200 construction prohibition vs s. 4(2)(c) construction exemption",
+      "theorem": "HalifaxLaw.Conflicts.conflicts_exact",
+      "result": "conflictPairs rules = [(0, 1)]"
+    },
+    {
+      "slice": "Prohibition plus permission of one subject at overlapping times",
+      "theorem": "HalifaxLaw.Conflicts.prohibition_permission_conflicts",
+      "result": "general theorem"
+    },
+    {
+      "slice": "Disjoint penalty ranges for one conduct",
+      "theorem": "HalifaxLaw.Conflicts.disjoint_penalties_conflict",
+      "result": "general theorem"
+    }
+  ],
+  "notEstablished": "Which provision prevails, how a court would resolve a conflict, or that anyone acted unlawfully.",
+  "log": "automation/CONFLICTS.md"
+}
