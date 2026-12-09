@@ -136,4 +136,49 @@ flagged. The predicate proves conflicts, it does not prove their absence
 from mere overlap. -/
 theorem overlapping_ranges_not_flagged : penaltyConflict exampleA exampleC = false := by decide
 
+/-! ## Real penalty ranges: N-200 s. 8
+
+"s. 8 Any person who violates any of the provisions of this By-law shall be
+guilty of an offence and shall, on summary conviction, be liable
+1. for the first offence to a penalty of not less than Three Hundred Dollars
+($300.00) and of not more than ten thousand dollars ($10,000.00) ...
+2. for the second offence ... not less than Seven Hundred Dollars ($700.00)
+and ... not more than ten thousand dollars ($10,000.00) ...
+3. for the third offence or any subsequent offence ... not less than One
+Thousand Dollars ($1,000.00) and ... not more than ten thousand dollars
+($10,000.00)."
+
+Amounts are cents. -/
+
+def noiseFirst : PenaltyRule :=
+  { provision := "N-200 s. 8(1)", conduct := "noise offence",
+    fine := { lower := 30000, upper := 1000000 } }
+
+def noiseSecond : PenaltyRule :=
+  { provision := "N-200 s. 8(2)", conduct := "noise offence",
+    fine := { lower := 70000, upper := 1000000 } }
+
+def noiseThird : PenaltyRule :=
+  { provision := "N-200 s. 8(3)", conduct := "noise offence",
+    fine := { lower := 100000, upper := 1000000 } }
+
+/-- Every pair of tiers overlaps (they share the $10,000 upper bound), so
+the range alone does not determine the tier. -/
+theorem noise_ranges_overlap :
+    penaltyConflict noiseFirst noiseSecond = false ∧
+    penaltyConflict noiseFirst noiseThird = false ∧
+    penaltyConflict noiseSecond noiseThird = false := by decide
+
+/-- The minimum fines strictly increase with the tier. -/
+theorem noise_minima_increase :
+    noiseFirst.fine.lower < noiseSecond.fine.lower ∧
+    noiseSecond.fine.lower < noiseThird.fine.lower := by decide
+
+/-- A $5,000 fine lies inside every tier's range: the amount alone cannot
+distinguish a first offence from a third. -/
+theorem five_thousand_fits_every_tier :
+    noiseFirst.fine.lower ≤ 500000 ∧ 500000 ≤ noiseFirst.fine.upper ∧
+    noiseSecond.fine.lower ≤ 500000 ∧ 500000 ≤ noiseSecond.fine.upper ∧
+    noiseThird.fine.lower ≤ 500000 ∧ 500000 ≤ noiseThird.fine.upper := by decide
+
 end HalifaxLaw.Conflicts

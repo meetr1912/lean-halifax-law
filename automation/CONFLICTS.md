@@ -45,3 +45,20 @@
   only that this predicate does not flag them.
 - Next target: extract the real offence/penalty provisions from N-200 and
   one traffic by-law, then compare their ranges for one conduct.
+## 2026-12-09 - Real penalty ranges: N-200 s. 8
+
+- Slice: N-200 s. 8 Offence and Penalty. First offence $300-$10,000,
+  second $700-$10,000, third and later $1,000-$10,000 (cents in the model).
+- Proved in HalifaxLaw/Conflicts.lean:
+  - noise_ranges_overlap: no pair of tiers is disjoint (all share the
+    $10,000 upper bound), so the amount alone does not determine the tier.
+  - noise_minima_increase: the minimum fines strictly increase.
+  - five_thousand_fits_every_tier: $5,000 is possible under every tier.
+- Proved absence: no competing-penalty conflict between the tiers, because
+  their ranges overlap. That does not mean the scheme is consistent - only
+  that range disjointness does not flag it.
+- Not established: whether the tiers are correctly applied, which tier a
+  court would use, or that any fine is lawful.
+- Next target: two different instruments penalising one conduct (for
+  example N-200 and a nuisance by-law), where disjoint ranges would be a
+  real conflict. Why: same-instrument tiers are designed to overlap.
