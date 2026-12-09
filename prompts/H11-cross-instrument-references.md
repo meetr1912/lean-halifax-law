@@ -1,6 +1,6 @@
 # H11 - Cross-instrument references
 
-Status: open
+Status: done for the four extracted by-laws - `HalifaxLaw/CrossReferences.lean`
 Depends on: H04, H10
 
 ## Prompt

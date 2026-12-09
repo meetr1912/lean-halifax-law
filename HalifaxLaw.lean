@@ -7,3 +7,4 @@ import HalifaxLaw.WinterParking
 import HalifaxLaw.Charter
 import HalifaxLaw.Articles
 import HalifaxLaw.CharterLinks
+import HalifaxLaw.CrossReferences
