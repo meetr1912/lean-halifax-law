@@ -204,4 +204,12 @@ theorem noise_tiers_no_self_conflict :
   · exact no_self_conflict noiseSecond (by decide)
   · exact no_self_conflict noiseThird (by decide)
 
+/-- Two penalty rules about different conduct never conflict, whatever
+their ranges are. This is the guard that keeps cross-instrument comparisons
+from reporting a conflict for unrelated offences. -/
+theorem different_conduct_not_flagged (a b : PenaltyRule)
+    (h : (a.conduct == b.conduct) = false) :
+    penaltyConflict a b = false := by
+  simp [penaltyConflict, h]
+
 end HalifaxLaw.Conflicts

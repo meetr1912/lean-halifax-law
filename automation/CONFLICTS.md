@@ -83,3 +83,16 @@
   different tiers or different instruments.
 - Next target: cross-instrument penalty pair. Why: same-instrument tiers
   are designed to overlap, so only two instruments can yield a real finding.
+## 2026-12-09 - Cross-conduct guard
+
+- Slice: the penalty predicate, prepared for cross-instrument comparison.
+- Proved: different_conduct_not_flagged - when the conduct strings differ,
+  no conflict is flagged whatever the ranges are.
+- Why this and not a real cross-instrument pair: A-700 (Animal) states its
+  fines in Schedule 2, which is outside the main-body inventory, and N-300
+  is not in the cached corpus. Guessing amounts would violate the sourcing
+  rules.
+- Proved absence: nothing about any real cross-instrument pair yet.
+- Next target: extract A-700 Schedule 2 (or download N-300) so two real
+  instruments can be compared for one conduct. Why: the guard is only
+  useful once real cross-instrument rules exist.
