@@ -238,4 +238,30 @@ $5,000). -/
 theorem noise_ceiling_double_animal :
     2 * animalUnlicensedDog.fine.upper = noiseFirst.fine.upper := by decide
 
+/-! ## Same conduct, two instruments: persistent barking
+
+* N-200, Schedule A, Part 2, item 5: "Persistent barking, calling,
+  whining or the making of any similar persistent noise-making by any
+  animal" - prohibited, at all times.
+* A-700, s. 12(1): "It is an offence to own a dog that unreasonably
+  disturbs the quiet ..." - prohibited. -/
+
+def n200Barking : Rule :=
+  { instrument := "N-200", provision := "Schedule A Part 2 item 5",
+    modality := .prohibited, subject := "persistent barking", start := 0, stop := 1440 }
+
+def a700DogQuiet : Rule :=
+  { instrument := "A-700", provision := "s. 12(1)",
+    modality := .prohibited, subject := "persistent barking", start := 0, stop := 1440 }
+
+/-- General: two prohibitions never conflict, however they overlap. -/
+theorem two_prohibitions_do_not_conflict (r1 r2 : Rule)
+    (h1 : r1.modality = .prohibited) (h2 : r2.modality = .prohibited) :
+    conflict r1 r2 = false := by
+  simp [conflict, modalityConflict, h1, h2]
+
+/-- The exact pair list for the barking slice is empty. -/
+theorem barking_conflicts_exact :
+    conflictPairs [n200Barking, a700DogQuiet] = [] := by decide
+
 end HalifaxLaw.Conflicts

@@ -113,3 +113,21 @@
   provision (dog barking is the obvious candidate: A-700 s. 12 vs N-200
   Schedule A Part 2 item 5) and encode both rules for that subject. Why:
   same conduct is what turns overlapping ranges into a real conflict test.
+## 2026-12-09 - Dog barking: A-700 s. 12 vs N-200 Schedule A
+
+- Slice: one conduct, two instruments.
+  - N-200 Schedule A Part 2 item 5: persistent barking by any animal,
+    prohibited at all times.
+  - A-700 s. 12(1): offence to own a dog that unreasonably disturbs the
+    quiet, prohibited.
+- Proved in HalifaxLaw/Conflicts.lean:
+  - two_prohibitions_do_not_conflict: general, two prohibitions never conflict.
+  - barking_conflicts_exact: conflictPairs [n200Barking, a700DogQuiet] = [].
+- Proved absence: the two instruments do not contradict each other on this
+  slice; they both prohibit.
+- Not established: that the two provisions apply to the same facts, which
+  one an enforcement officer would lay, or any court outcome.
+- Next target: a prohibition against a permission. Candidate: N-200 s. 4
+  exemptions (municipal contractors) against Schedule A construction
+  prohibition, already partly modelled, or a Charter power against a
+  by-law requirement. Why: prohibitions stack; only opposite modalities test.
