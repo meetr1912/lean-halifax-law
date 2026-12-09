@@ -16,6 +16,7 @@ This is an independent research repository. It is not an official consolidation 
 6. **Residential standards M-200 are weakest-link rules.** A 22 °C and 20 °C pair averages 21 °C yet fails s. 16 because one occupied area is below 21 °C. The hot-water band of 43-60 °C sits 39 degrees below the s. 17(7) relief-valve threshold of 99 °C.
 7. **The HRM Charter prints section 79A twice.** The main body has 453 section starts and 452 distinct numbers; the second `79A` is struck out and replaced by a bracketed `79D`. Lean proves the exact repeated list. The Charter's voting rules are modelled separately: quorum, tie-goes-negative and the two two-thirds denominators.
 8. **Traffic collisions peak at 16:00, but impaired driving peaks after dark.** Across 48,638 police-reported collisions (2018 to October 2026), 16:00 is the busiest hour (4,465) and pedestrian-involved collisions peak at 17:00 (126). The impaired-driving flag is 21.6 percent of collisions at 03:00 but 1.7 percent at 16:00. Collisions in 2020 fell 27.1 percent below 2019, then recovered.
+9. **Transit is concentrated and daytime.** Halifax Transit recorded 26,330,612 automated boardings across 80 routes in 2026, peaking at 15:00. The top 10 routes carry 51.15 percent of all boardings; only 4.41 percent occur at night (22:00-05:59). The source encodes after-midnight service as hours past 24 (up to 25:30).
 
 ## What is covered?
 
@@ -28,6 +29,7 @@ This is an independent research repository. It is not an official consolidation 
 | [Animal By-law A-700](https://www.halifax.ca/sites/default/files/documents/city-hall/legislation-by-laws/By-lawA-700.pdf) | s. 2(h)(iii) leash limit and s. 2(s)(iii) snake/lizard length limits. Proved: exact boundaries for "does not exceed" and "exceeding", and monotonicity. |
 | [Winter Parking Order 2026-27](https://www.halifax.ca/sites/default/files/documents/city-hall/legislation-by-laws/2026-dec-15-2027-apr-15-winter-parking-ban-regulations.pdf) | Date window and declaration gate. Proved: both endpoints inclusive, one day outside on either side, 122-day length, and that no declaration can prohibit parking outside the window. |
 | [Open data: Traffic Collisions](https://www.arcgis.com/home/item.html?id=e0293fd4721e41d7be4d7386c3c59c16) | **48,638 records** frozen 2026-12-08 (Halifax time). Hour, year, month, injury, pedestrian, bicycle and impaired summaries in `results/traffic-collisions-summary.json`, with three SVG charts. |
+| [Open data: Transit APC](https://www.arcgis.com/home/item.html?id=7ed59c91a92941adb38cc9c8bfd0af80) | **978,740 source rows** aggregated server-side into 44 half-hour buckets and 80 routes. Totals, peak hour and concentration in `results/transit-apc-summary.json`, with two SVG charts. |
 | Article inventories (N-200, M-200 both editions, A-700) | 19 / 53 / 32 / 40 main-body headings. Every internal reference resolves; Lean proves the exact (empty) fault lists in `HalifaxLaw/Articles.lean`. |
 
 ## Open data
@@ -38,7 +40,11 @@ The overnight winter parking ban zone layers are **not** redistributed here: the
 
 [![Collisions by hour](charts/collisions-by-hour.svg)](charts/collisions-by-hour.svg)
 
-[By year](charts/collisions-by-year.svg) · [By hour](charts/collisions-by-hour.svg) · [By month](charts/collisions-by-month.svg) · [Full write-up](notes/opendata-traffic-collisions.md) · [Licence provenance](notes/opendata-licence.md)
+Transit boardings come from the [Automated Passenger Counts](https://www.arcgis.com/home/item.html?id=7ed59c91a92941adb38cc9c8bfd0af80) table, aggregated server-side:
+
+[![Transit boardings by hour](charts/transit-boardings-by-hour.svg)](charts/transit-boardings-by-hour.svg)
+
+[Collisions by year](charts/collisions-by-year.svg) · [Collisions by hour](charts/collisions-by-hour.svg) · [Collisions by month](charts/collisions-by-month.svg) · [Transit by hour](charts/transit-boardings-by-hour.svg) · [Transit by route](charts/transit-boardings-by-route.svg) · [Collision write-up](notes/opendata-traffic-collisions.md) · [Transit write-up](notes/opendata-transit.md) · [Licence provenance](notes/opendata-licence.md)
 
 ## Reproduce the checks
 

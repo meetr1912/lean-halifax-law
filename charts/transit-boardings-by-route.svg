@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="380" viewBox="0 0 960 380" font-family="Segoe UI, Arial, sans-serif">
+<rect width="960" height="380" fill="#ffffff"/>
+<text x="70" y="30" font-size="18" font-weight="600" fill="#1b1b1b">Busiest Halifax Transit routes by boardings (APC, 2026)</text>
+<line x1="70" y1="310.0" x2="940" y2="310.0" stroke="#e4e4e4"/>
+<text x="62" y="314.0" font-size="11" fill="#666" text-anchor="end">0</text>
+<line x1="70" y1="247.5" x2="940" y2="247.5" stroke="#e4e4e4"/>
+<text x="62" y="251.5" font-size="11" fill="#666" text-anchor="end">575,521</text>
+<line x1="70" y1="185.0" x2="940" y2="185.0" stroke="#e4e4e4"/>
+<text x="62" y="189.0" font-size="11" fill="#666" text-anchor="end">1,151,042</text>
+<line x1="70" y1="122.5" x2="940" y2="122.5" stroke="#e4e4e4"/>
+<text x="62" y="126.5" font-size="11" fill="#666" text-anchor="end">1,726,563</text>
+<line x1="70" y1="60.0" x2="940" y2="60.0" stroke="#e4e4e4"/>
+<text x="62" y="64.0" font-size="11" fill="#666" text-anchor="end">2,302,084</text>
+<rect x="79.7" y="60.0" width="30.9" height="250.0" fill="#3a7d44"/>
+<text x="99.0" y="332" font-size="11" fill="#444" text-anchor="middle">1</text>
+<rect x="137.7" y="92.6" width="30.9" height="217.4" fill="#3a7d44"/>
+<text x="157.0" y="332" font-size="11" fill="#444" text-anchor="middle">3</text>
+<rect x="195.7" y="146.9" width="30.9" height="163.1" fill="#3a7d44"/>
+<text x="215.0" y="332" font-size="11" fill="#444" text-anchor="middle">2</text>
+<rect x="253.7" y="162.4" width="30.9" height="147.6" fill="#3a7d44"/>
+<text x="273.0" y="332" font-size="11" fill="#444" text-anchor="middle">8</text>
+<rect x="311.7" y="169.5" width="30.9" height="140.5" fill="#3a7d44"/>
+<text x="331.0" y="332" font-size="11" fill="#444" text-anchor="middle">4</text>
+<rect x="369.7" y="181.2" width="30.9" height="128.8" fill="#3a7d44"/>
+<text x="389.0" y="332" font-size="11" fill="#444" text-anchor="middle">9A</text>
+<rect x="427.7" y="191.3" width="30.9" height="118.7" fill="#3a7d44"/>
+<text x="447.0" y="332" font-size="11" fill="#444" text-anchor="middle">5</text>
+<rect x="485.7" y="192.1" width="30.9" height="117.9" fill="#3a7d44"/>
+<text x="505.0" y="332" font-size="11" fill="#444" text-anchor="middle">10C</text>
+<rect x="543.7" y="213.9" width="30.9" height="96.1" fill="#3a7d44"/>
+<text x="563.0" y="332" font-size="11" fill="#444" text-anchor="middle">90</text>
+<rect x="601.7" y="227.6" width="30.9" height="82.4" fill="#3a7d44"/>
+<text x="621.0" y="332" font-size="11" fill="#444" text-anchor="middle">29</text>
+<rect x="659.7" y="233.4" width="30.9" height="76.6" fill="#3a7d44"/>
+<text x="679.0" y="332" font-size="11" fill="#444" text-anchor="middle">7A</text>
+<rect x="717.7" y="235.1" width="30.9" height="74.9" fill="#3a7d44"/>
+<text x="737.0" y="332" font-size="11" fill="#444" text-anchor="middle">10B</text>
+<rect x="775.7" y="235.5" width="30.9" height="74.5" fill="#3a7d44"/>
+<text x="795.0" y="332" font-size="11" fill="#444" text-anchor="middle">9B</text>
+<rect x="833.7" y="238.9" width="30.9" height="71.1" fill="#3a7d44"/>
+<text x="853.0" y="332" font-size="11" fill="#444" text-anchor="middle">7B</text>
+<rect x="891.7" y="248.2" width="30.9" height="61.8" fill="#3a7d44"/>
+<text x="911.0" y="332" font-size="11" fill="#444" text-anchor="middle">24</text>
+<rect x="70" y="352" width="12" height="12" fill="#3a7d44"/>
+<text x="88" y="362" font-size="12" fill="#333">boardings</text>
+</svg>

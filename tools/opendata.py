@@ -52,6 +52,17 @@ LAYERS = {
     },
 }
 
+TRANSIT = {
+    "url": f"{BASE}/Transit_Automated_Passenger_Counts/FeatureServer/0",
+    "item": "https://www.arcgis.com/home/item.html?id=7ed59c91a92941adb38cc9c8bfd0af80",
+    "aggregates": [
+        {"name": "transit-apc-by-hour", "group": "Route_Hour", "label": "hour",
+         "stat": "Ridership_Total", "out": "boardings"},
+        {"name": "transit-apc-by-route", "group": "Route_Number", "label": "route",
+         "stat": "Ridership_Total", "out": "boardings"},
+    ],
+}
+
 
 def get_json(url: str, params: dict[str, str] | None = None) -> dict:
     if params:
@@ -132,6 +143,61 @@ def fetch() -> None:
     )
 
 
+def fetch_transit() -> None:
+    """Aggregate the 978,740-row APC table server-side into small CSVs."""
+    DATA.mkdir(parents=True, exist_ok=True)
+    manifest = json.loads(MANIFEST.read_text(encoding="utf-8")) if MANIFEST.exists() else {
+        "fetched_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        "sources": [],
+    }
+    kept = [s for s in manifest["sources"]
+            if s["name"] not in {a["name"] for a in TRANSIT["aggregates"]}]
+    for aggregate in TRANSIT["aggregates"]:
+        statistics = json.dumps(
+            [
+                {
+                    "statisticType": "sum",
+                    "onStatisticField": aggregate["stat"],
+                    "outStatisticFieldName": aggregate["out"],
+                }
+            ]
+        )
+        payload = get_json(
+            TRANSIT["url"] + "/query",
+            {
+                "where": "1=1",
+                "groupByFieldsForStatistics": aggregate["group"],
+                "outStatistics": statistics,
+                "orderByFields": aggregate["group"],
+                "f": "json",
+            },
+        )
+        rows = [
+            {
+                aggregate["label"]: feature["attributes"].get(aggregate["group"]),
+                aggregate["out"]: feature["attributes"].get(aggregate["out"]),
+            }
+            for feature in payload.get("features", [])
+        ]
+        path = DATA / f"{aggregate['name']}.csv"
+        write_csv(path, [aggregate["label"], aggregate["out"]], rows)
+        kept.append(
+            {
+                "name": aggregate["name"],
+                "url": TRANSIT["url"],
+                "item": TRANSIT["item"],
+                "file": path.name,
+                "rows": len(rows),
+                "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+                "bytes": len(path.read_bytes()),
+                "query": f"sum({aggregate['stat']}) group by {aggregate['group']}",
+            }
+        )
+        print(f"{aggregate['name']}: {len(rows)} aggregate rows")
+    manifest["sources"] = kept
+    MANIFEST.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+
+
 def check() -> int:
     manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
     for entry in manifest["sources"]:
@@ -159,6 +225,12 @@ def local(epoch_ms: int) -> datetime:
 
 def flag(value: str | None) -> bool:
     return (value or "").strip().upper() in {"Y", "YES", "TRUE", "1"}
+
+
+def clock_label(hour: float) -> str:
+    """APC buckets are half hours and do not wrap at midnight: 25.5 is 01:30."""
+    minutes = int(hour * 60)
+    return f"{minutes // 60:02d}:{minutes % 60:02d}"
 
 
 def read(name: str) -> list[dict]:
@@ -299,18 +371,82 @@ def analyse() -> None:
     print(f"impaired peak: {imp_peak['hour']:02d}:00 with {imp_peak['impaired']}")
 
 
+def analyse_transit() -> None:
+    """Findings from the two APC aggregates."""
+    RESULTS.mkdir(exist_ok=True)
+    CHARTS.mkdir(exist_ok=True)
+    hourly = [
+        {"hour": float(r["hour"]), "boardings": int(r["boardings"] or 0)}
+        for r in read("transit-apc-by-hour")
+        if r["hour"] not in ("", None)
+    ]
+    hourly.sort(key=lambda r: r["hour"])
+    labels = [clock_label(r["hour"]) for r in hourly]
+    routes = [
+        {"route": r["route"], "boardings": int(r["boardings"] or 0)}
+        for r in read("transit-apc-by-route")
+    ]
+    routes.sort(key=lambda r: r["boardings"], reverse=True)
+    total = sum(r["boardings"] for r in hourly)
+    peak = max(hourly, key=lambda r: r["boardings"])
+    quietest = min(hourly, key=lambda r: r["boardings"])
+    night = sum(r["boardings"] for r in hourly if r["hour"] >= 22 or r["hour"] < 6)
+    top10 = sum(r["boardings"] for r in routes[:10])
+    route_total = sum(r["boardings"] for r in routes)
+    summary = {
+        "dataset": "Transit Automated Passenger Counts",
+        "item": TRANSIT["item"],
+        "total_boardings": total,
+        "routes": len(routes),
+        "peak_hour": peak,
+        "quietest_hour": quietest,
+        "night_share": round(night / total, 4) if total else 0,
+        "top_route": routes[0] if routes else None,
+        "top10_route_share": round(top10 / route_total, 4) if route_total else 0,
+        "hourly": hourly,
+        "top_routes": routes[:15],
+    }
+    (RESULTS / "transit-apc-summary.json").write_text(
+        json.dumps(summary, indent=2) + "\n", encoding="utf-8"
+    )
+    svg_chart(
+        "Halifax Transit boardings by hour of day (APC, 2026)",
+        labels,
+        [("boardings", [r["boardings"] for r in hourly], "#3a7d44")],
+        CHARTS / "transit-boardings-by-hour.svg",
+    )
+    top = routes[:15]
+    svg_chart(
+        "Busiest Halifax Transit routes by boardings (APC, 2026)",
+        [r["route"] for r in top],
+        [("boardings", [r["boardings"] for r in top], "#3a7d44")],
+        CHARTS / "transit-boardings-by-route.svg",
+    )
+    print(json.dumps({k: summary[k] for k in
+                      ["total_boardings", "routes", "peak_hour", "quietest_hour",
+                       "night_share", "top_route", "top10_route_share"]}, indent=2))
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     group = parser.add_mutually_exclusive_group(required=True)
     group.add_argument("--fetch", action="store_true")
+    group.add_argument("--fetch-transit", action="store_true")
     group.add_argument("--check", action="store_true")
     group.add_argument("--analyse", action="store_true")
+    group.add_argument("--analyse-transit", action="store_true")
     args = parser.parse_args()
     if args.fetch:
         fetch()
         return 0
+    if args.fetch_transit:
+        fetch_transit()
+        return 0
     if args.check:
         return check()
+    if args.analyse_transit:
+        analyse_transit()
+        return 0
     analyse()
     return 0
 

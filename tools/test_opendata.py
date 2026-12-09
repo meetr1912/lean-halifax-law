@@ -30,6 +30,17 @@ class WallClockTests(unittest.TestCase):
         self.assertEqual(opendata.local(epoch_ms).hour, utc_hour)
 
 
+class ClockLabelTests(unittest.TestCase):
+    def test_half_hour(self):
+        self.assertEqual(opendata.clock_label(4.5), "04:30")
+
+    def test_past_midnight_is_not_wrapped(self):
+        self.assertEqual(opendata.clock_label(25.5), "25:30")
+
+    def test_whole_hour(self):
+        self.assertEqual(opendata.clock_label(0), "00:00")
+
+
 class SnapshotTests(unittest.TestCase):
     def test_frozen_snapshots_verify(self):
         self.assertEqual(opendata.check(), 0)

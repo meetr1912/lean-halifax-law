@@ -1,6 +1,6 @@
 # H17 - Transit boardings from APC data
 
-Status: open
+Status: done - `tools/opendata.py --fetch-transit --analyse-transit`
 Depends on: H14
 Source: https://data-hrm.hub.arcgis.com/ (Halifax Transit automated passenger counts)
 

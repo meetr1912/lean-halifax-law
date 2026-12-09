@@ -1,0 +1,260 @@
+{
+  "dataset": "Transit Automated Passenger Counts",
+  "item": "https://www.arcgis.com/home/item.html?id=7ed59c91a92941adb38cc9c8bfd0af80",
+  "total_boardings": 26330612,
+  "routes": 80,
+  "peak_hour": {
+    "hour": 15.0,
+    "boardings": 1364547
+  },
+  "quietest_hour": {
+    "hour": 25.5,
+    "boardings": 57
+  },
+  "night_share": 0.0441,
+  "top_route": {
+    "route": "1",
+    "boardings": 2302084
+  },
+  "top10_route_share": 0.5115,
+  "hourly": [
+    {
+      "hour": 4.0,
+      "boardings": 906
+    },
+    {
+      "hour": 4.5,
+      "boardings": 2121
+    },
+    {
+      "hour": 5.0,
+      "boardings": 71759
+    },
+    {
+      "hour": 5.5,
+      "boardings": 298736
+    },
+    {
+      "hour": 6.0,
+      "boardings": 642052
+    },
+    {
+      "hour": 6.5,
+      "boardings": 819964
+    },
+    {
+      "hour": 7.0,
+      "boardings": 1006557
+    },
+    {
+      "hour": 7.5,
+      "boardings": 1062580
+    },
+    {
+      "hour": 8.0,
+      "boardings": 1009252
+    },
+    {
+      "hour": 8.5,
+      "boardings": 714787
+    },
+    {
+      "hour": 9.0,
+      "boardings": 599289
+    },
+    {
+      "hour": 9.5,
+      "boardings": 551832
+    },
+    {
+      "hour": 10.0,
+      "boardings": 621181
+    },
+    {
+      "hour": 10.5,
+      "boardings": 591001
+    },
+    {
+      "hour": 11.0,
+      "boardings": 735574
+    },
+    {
+      "hour": 11.5,
+      "boardings": 734389
+    },
+    {
+      "hour": 12.0,
+      "boardings": 828657
+    },
+    {
+      "hour": 12.5,
+      "boardings": 730515
+    },
+    {
+      "hour": 13.0,
+      "boardings": 820851
+    },
+    {
+      "hour": 13.5,
+      "boardings": 770323
+    },
+    {
+      "hour": 14.0,
+      "boardings": 987487
+    },
+    {
+      "hour": 14.5,
+      "boardings": 1042848
+    },
+    {
+      "hour": 15.0,
+      "boardings": 1364547
+    },
+    {
+      "hour": 15.5,
+      "boardings": 1354027
+    },
+    {
+      "hour": 16.0,
+      "boardings": 1344044
+    },
+    {
+      "hour": 16.5,
+      "boardings": 1187351
+    },
+    {
+      "hour": 17.0,
+      "boardings": 1067432
+    },
+    {
+      "hour": 17.5,
+      "boardings": 821568
+    },
+    {
+      "hour": 18.0,
+      "boardings": 731020
+    },
+    {
+      "hour": 18.5,
+      "boardings": 573727
+    },
+    {
+      "hour": 19.0,
+      "boardings": 506468
+    },
+    {
+      "hour": 19.5,
+      "boardings": 461775
+    },
+    {
+      "hour": 20.0,
+      "boardings": 426903
+    },
+    {
+      "hour": 20.5,
+      "boardings": 386806
+    },
+    {
+      "hour": 21.0,
+      "boardings": 370526
+    },
+    {
+      "hour": 21.5,
+      "boardings": 302986
+    },
+    {
+      "hour": 22.0,
+      "boardings": 267635
+    },
+    {
+      "hour": 22.5,
+      "boardings": 187531
+    },
+    {
+      "hour": 23.0,
+      "boardings": 154482
+    },
+    {
+      "hour": 23.5,
+      "boardings": 88699
+    },
+    {
+      "hour": 24.0,
+      "boardings": 67165
+    },
+    {
+      "hour": 24.5,
+      "boardings": 21139
+    },
+    {
+      "hour": 25.0,
+      "boardings": 2063
+    },
+    {
+      "hour": 25.5,
+      "boardings": 57
+    }
+  ],
+  "top_routes": [
+    {
+      "route": "1",
+      "boardings": 2302084
+    },
+    {
+      "route": "3",
+      "boardings": 2001735
+    },
+    {
+      "route": "2",
+      "boardings": 1501428
+    },
+    {
+      "route": "8",
+      "boardings": 1359278
+    },
+    {
+      "route": "4",
+      "boardings": 1293389
+    },
+    {
+      "route": "9A",
+      "boardings": 1185855
+    },
+    {
+      "route": "5",
+      "boardings": 1092873
+    },
+    {
+      "route": "10C",
+      "boardings": 1085973
+    },
+    {
+      "route": "90",
+      "boardings": 885266
+    },
+    {
+      "route": "29",
+      "boardings": 759032
+    },
+    {
+      "route": "7A",
+      "boardings": 705632
+    },
+    {
+      "route": "10B",
+      "boardings": 689986
+    },
+    {
+      "route": "9B",
+      "boardings": 686209
+    },
+    {
+      "route": "7B",
+      "boardings": 654691
+    },
+    {
+      "route": "24",
+      "boardings": 569176
+    }
+  ]
+}

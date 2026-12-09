@@ -9,6 +9,26 @@
       "rows": 48638,
       "sha256": "dec4207d28ef5d0df5bfda6ae98d24d351f276afe68f66da1fda35614d198a08",
       "bytes": 2538868
+    },
+    {
+      "name": "transit-apc-by-hour",
+      "url": "https://services2.arcgis.com/11XBiaBYA9Ep0yNJ/arcgis/rest/services/Transit_Automated_Passenger_Counts/FeatureServer/0",
+      "item": "https://www.arcgis.com/home/item.html?id=7ed59c91a92941adb38cc9c8bfd0af80",
+      "file": "transit-apc-by-hour.csv",
+      "rows": 44,
+      "sha256": "9474cd32f3857a4613cadc426539386325d5071f2e61ca39c288f1bbb65bad40",
+      "bytes": 481,
+      "query": "sum(Ridership_Total) group by Route_Hour"
+    },
+    {
+      "name": "transit-apc-by-route",
+      "url": "https://services2.arcgis.com/11XBiaBYA9Ep0yNJ/arcgis/rest/services/Transit_Automated_Passenger_Counts/FeatureServer/0",
+      "item": "https://www.arcgis.com/home/item.html?id=7ed59c91a92941adb38cc9c8bfd0af80",
+      "file": "transit-apc-by-route.csv",
+      "rows": 80,
+      "sha256": "67b3528d4d4ef97f57bdeb0b44e9738d0301724412bdbb63ef3983d96f8e49fb",
+      "bytes": 820,
+      "query": "sum(Ridership_Total) group by Route_Number"
     }
   ]
 }
