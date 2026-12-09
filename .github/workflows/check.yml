@@ -30,3 +30,5 @@ jobs:
         run: python tools/charter.py --check
       - name: Verify the open-data snapshots
         run: python tools/opendata.py --check
+      - name: Audit the axiom footprint
+        run: python tools/axioms.py --check

@@ -1,6 +1,6 @@
 # H19 - Axiom audit of headline theorems
 
-Status: open
+Status: done - `tools/axioms.py`, `HalifaxLaw/Axioms.lean`
 Depends on: H00
 
 ## Prompt
