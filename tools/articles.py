@@ -38,6 +38,10 @@ LEAN_PATH = ROOT / "HalifaxLaw" / "Articles.lean"
 PAGE_RE = re.compile(r"<<<PAGE (\d+)>>>")
 SCHEDULE_RE = re.compile(r"(?im)^\s*Schedule\s+[\"“]?[A-Z]")
 HEADING_RE = re.compile(r"(?m)^(\d+[A-Z]?)(?:\.\s|\s+\(\d+\))")
+# Multi-level dotted numbering, as used by F-100 ("3.5.2.1.(2)(a)").
+DOTTED_HEADING_RE = re.compile(
+    r"^(\d+(?:\.\d+)+)((?:\.?\([0-9A-Za-z]+\))*)\.?(?=\s|$)"
+)
 REF_RE = re.compile(
     r"(?i)\b(section|subsection|clause|article)\s+(\d+[A-Z]?)"
     r"(?=\s*\(|\s+of\b|\s+shall\b|\s+and\b|\s+or\b|[,;.)]|\s*$)"
@@ -75,6 +79,18 @@ def page_at(pages: list[tuple[int, int]], offset: int) -> int:
 def main_body(text: str) -> str:
     match = SCHEDULE_RE.search(text)
     return text[: match.start()] if match else text
+
+
+def dotted_heading(line: str) -> str | None:
+    """The leading dotted number of a line, if any (F-100 style)."""
+    match = DOTTED_HEADING_RE.match(line)
+    if not match:
+        return None
+    return match.group(1) + match.group(2)
+
+
+def dotted_headings(text: str) -> list[str]:
+    return [h for h in (dotted_heading(line) for line in text.splitlines()) if h]
 
 
 def classify(tail: str) -> str:

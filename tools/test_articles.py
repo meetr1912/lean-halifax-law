@@ -54,6 +54,22 @@ class ExtractTests(unittest.TestCase):
         self.assertEqual(refs[3]["page"], 3)
 
 
+class DottedTests(unittest.TestCase):
+    def test_levels(self):
+        text = "0.0 This by-law\n0.1  Adoption\n3.5.2.1.(2)(a) Clause\n(2) continuation\n"
+        self.assertEqual(articles.dotted_headings(text),
+                         ["0.0", "0.1", "3.5.2.1.(2)(a)"])
+
+    def test_plain_section_is_not_dotted(self):
+        self.assertEqual(articles.dotted_headings("18. (1) Unless otherwise\n"), [])
+
+    def test_bare_number_at_end_of_line(self):
+        self.assertEqual(articles.dotted_headings("3.5.2"), ["3.5.2"])
+
+    def test_single_level_is_not_dotted(self):
+        self.assertEqual(articles.dotted_headings("14. (1) Text\n"), [])
+
+
 class ClassifyTests(unittest.TestCase):
     def test_this_bylaw_is_internal(self):
         self.assertEqual(articles.classify(" of this By-law."), "internal")
