@@ -188,4 +188,20 @@ theorem no_self_conflict (r : PenaltyRule) (h : r.fine.lower ≤ r.fine.upper) :
   have notLt : ¬ r.fine.upper < r.fine.lower := by omega
   simp [penaltyConflict, FineRange.disjoint, notLt]
 
+/-- The three real N-200 tiers have well-formed ranges. -/
+theorem noise_tiers_well_formed :
+    noiseFirst.fine.lower ≤ noiseFirst.fine.upper ∧
+    noiseSecond.fine.lower ≤ noiseSecond.fine.upper ∧
+    noiseThird.fine.lower ≤ noiseThird.fine.upper := by decide
+
+/-- None of the real N-200 tiers conflicts with itself. -/
+theorem noise_tiers_no_self_conflict :
+    penaltyConflict noiseFirst noiseFirst = false ∧
+    penaltyConflict noiseSecond noiseSecond = false ∧
+    penaltyConflict noiseThird noiseThird = false := by
+  refine ⟨?_, ?_, ?_⟩
+  · exact no_self_conflict noiseFirst (by decide)
+  · exact no_self_conflict noiseSecond (by decide)
+  · exact no_self_conflict noiseThird (by decide)
+
 end HalifaxLaw.Conflicts

@@ -73,3 +73,13 @@
 - Not established: anything about two different instruments.
 - Next target: the first cross-instrument penalty pair (N-200 vs N-300 or a
   traffic by-law). Why: that is where disjoint ranges become a real finding.
+## 2026-12-09 - The real N-200 tiers are well formed
+
+- Slice: N-200 s. 8(1)-(3), the three real penalty tiers.
+- Proved: noise_tiers_well_formed (every lower <= upper) and
+  noise_tiers_no_self_conflict (each tier's range is not disjoint from
+  itself), by applying the general no_self_conflict theorem to real data.
+- Proved absence: no tier self-conflicts. This says nothing about pairs of
+  different tiers or different instruments.
+- Next target: cross-instrument penalty pair. Why: same-instrument tiers
+  are designed to overlap, so only two instruments can yield a real finding.
