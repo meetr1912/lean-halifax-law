@@ -144,6 +144,14 @@
       "bytes": 230799,
       "category": "Administrative Order Street Closures",
       "page": 1
+    },
+    {
+      "url": "https://www.halifax.ca/city-hall/legislation-by-laws/land-use-by-laws",
+      "file": "data/raw/land-use-catalogue-p0.html",
+      "sha256": "4104568603d1cd8acb7588d860500beff99e47f621634722f303f838abe254c0",
+      "bytes": 185031,
+      "category": "Land Use By-laws",
+      "page": 0
     }
   ]
 }

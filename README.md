@@ -8,7 +8,7 @@ This is an independent research repository. It is not an official consolidation 
 
 ## What we found
 
-1. **The catalogue has 312 instruments in 7 categories**: 78 Regional Municipality by-laws, 105 Administrative Orders, 95 street-closure orders, 16 old Halifax ordinances, 8 Dartmouth by-laws, 8 Halifax County by-laws, 2 Bedford by-laws. The lean catalogue snapshot is checked by Lean's kernel.
+1. **The catalogue has 334 entries in 8 categories**: 78 Regional Municipality by-laws, 105 Administrative Orders, 95 street-closure orders, 16 old Halifax ordinances, 8 Dartmouth by-laws, 8 Halifax County by-laws, 2 Bedford by-laws, and 22 Land Use By-law plan areas. The lean catalogue snapshot is checked by Lean's kernel.
 2. **By-law numbers are unique inside each category but collide across them**: 12 numbers occur twice (for example Dartmouth and the Regional Municipality both publish an `M-200`, and several Administrative Orders share numbers with old Halifax ordinances). The catalogue is a set of separate legal orders, so a number alone never identifies an instrument.
 3. **Noise By-law N-200, Schedule A: codes A and G print identical prohibited times.** Power tools (A) and concrete finishing/pouring (G) are therefore subject to the same clock windows, proved in Lean. The windows form a chain: C ⊆ A = G ⊆ B, and A ⊆ E and A ⊆ F. Boundary readings are strict: 7:00 a.m. and 9:30 p.m. exactly are allowed by code A.
 4. **The Winter Parking Order 2026-27 is declaration-based.** The season alone prohibits nothing; parking is banned only on a declared Special Condition Day inside December 15, 2026 - April 15, 2027 (both days inclusive, 122 days).
@@ -21,7 +21,7 @@ This is an independent research repository. It is not an official consolidation 
 
 | Source | Coverage and result |
 | --- | --- |
-| [Halifax legislation catalogue](https://www.halifax.ca/city-hall/legislation-by-laws), frozen 2026-12-08 | **312 records** from **18 stored pages** across 8 crawl sources (the unfiltered listing plus 7 category filters). Kernel-checked: per-category number uniqueness, every record has a URL, and all category totals. |
+| [Halifax legislation catalogue](https://www.halifax.ca/city-hall/legislation-by-laws), frozen 2026-12-08 | **334 records** from **19 stored pages** across 9 crawl sources (the unfiltered listing, 7 category filters, and the [Land Use By-laws](https://www.halifax.ca/city-hall/legislation-by-laws/land-use-by-laws) listing). Kernel-checked: per-category number uniqueness, every record has a URL, and all category totals. |
 | [Noise By-law N-200](https://www.halifax.ca/sites/default/files/documents/city-hall/legislation-by-laws/by-lawn-200.pdf) | Schedule A codes A-G encoded as clock windows. Proved: A = G, C ⊆ A, A ⊆ B, A ⊆ E, A ⊆ F, D ⊆ B, plus exact boundary and witness theorems. |
 | [HRM Charter](https://nslegislature.ca/sites/default/files/legc/statutes%20HTML/halifax%20regional%20municipality%20charter.htm) | Main body: **453 section starts, 452 distinct**, `79A` printed twice (second struck out and renumbered `79D`) - kernel-checked. ss. 17(1), 18(1)-(4), 20(1A) modelled as a tally: quorum 9 of 17, tie fails, majority-of-cast, and the two two-thirds denominators diverge. |
 | [Residential Occupancies M-200](https://www.halifax.ca/sites/default/files/documents/city-hall/legislation-by-laws/by-lawm-200.pdf) | ss. 16, 17(2)(b), 17(7)(a) at tenths of a degree. Proved: 21.0 °C boundary, average insufficiency, hot-water band endpoints, and the relief-valve margin. |
@@ -65,7 +65,7 @@ Lean can establish that a by-law number is unique within its category, that a re
 
 ## Limits, stated plainly
 
-- Only four PDFs have been extracted so far (N-200, both M-200 editions, A-700). The catalogue covers all 312 records; the article-level audit does not.
+- Only four PDFs have been extracted so far (N-200, both M-200 editions, A-700). The catalogue covers all 334 records; the article-level audit does not.
 - Several pre-amalgamation instruments are likely scanned images. OCR is not part of this build yet.
 - Rule models are bounded slices, not whole by-laws. They do not decide liability, enforcement discretion, exemptions, or court outcomes.
 - English/French equivalence is not checked; Nova Scotia publishes the Charter in English only.

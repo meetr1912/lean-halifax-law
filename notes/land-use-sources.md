@@ -83,7 +83,12 @@ Districts 1 & 3, and Timberlea/Lakeside/Beechville.
 Relative hrefs on the listing are of two shapes: `/about-halifax/...` (7
 entries) and `/index.php/about-halifax/...` (15 entries).
 
-## Spec for extending `tools/catalogue.py` (not implemented)
+## Spec for extending `tools/catalogue.py` (implemented)
+
+The plan-area listing is now merged into `data/catalogue.csv` by
+`tools/catalogue.py` (`parse_plan_areas`, `canonical_plan_area_url`). The
+document-level pass described below (MPS/LUB/PDF rows) is still not
+implemented; `prompts/H12-land-use-bylaws.md` records the remaining scope.
 
 `tools/catalogue.py` currently parses Drupal table rows. The land-use source
 needs a second parser because the listing is a plain `<ul>` and the documents

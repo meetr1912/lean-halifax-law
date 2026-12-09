@@ -323,6 +323,28 @@ def records : Records :=
     { number := "V-101", name := "Amendments to Various By-laws regarding Summary Offence Ticket Provisions", category := "Halifax Regional Municipality By-laws", url := "/city-hall/legislation-by-laws/by-law-v-101" },
     { number := "V-200", name := "Vehicle Immobilization By-law", category := "Halifax Regional Municipality By-laws", url := "/city-hall/legislation-by-laws/by-law-v-200" },
     { number := "W-101", name := "Wastewater Discharge By-law", category := "Halifax Regional Municipality By-laws", url := "/city-hall/legislation-by-laws/by-law-w-101" },
+    { number := "beaver-bank-hammonds-plains-upper", name := "Beaver Bank, Hammonds Plains and Upper Sackville", category := "Land Use By-laws", url := "/about-halifax/regional-community-planning/community-plan-areas/beaver-bank-hammonds-plains-upper" },
+    { number := "bedford-plan-area", name := "Bedford", category := "Land Use By-laws", url := "/about-halifax/regional-community-planning/community-plan-areas/bedford-plan-area" },
+    { number := "cole-harbourwestphal-plan-area", name := "Cole Harbour/Westphal", category := "Land Use By-laws", url := "/about-halifax/regional-community-planning/community-plan-areas/cole-harbourwestphal-plan-area" },
+    { number := "dartmouth-plan-area", name := "Dartmouth", category := "Land Use By-laws", url := "/about-halifax/regional-community-planning/community-plan-areas/dartmouth-plan-area" },
+    { number := "downtown-halifax-plan-area", name := "Downtown Halifax", category := "Land Use By-laws", url := "/about-halifax/regional-community-planning/community-plan-areas/downtown-halifax-plan-area" },
+    { number := "eastern-passagecow-bay-plan-area", name := "Eastern Passage/Cow Bay", category := "Land Use By-laws", url := "/about-halifax/regional-community-planning/community-plan-areas/eastern-passagecow-bay-plan-area" },
+    { number := "eastern-shore-east-plan-area", name := "Eastern Shore (East)", category := "Land Use By-laws", url := "/about-halifax/regional-community-planning/community-plan-areas/eastern-shore-east-plan-area" },
+    { number := "eastern-shore-west-plan-area", name := "Eastern Shore (West)", category := "Land Use By-laws", url := "/about-halifax/regional-community-planning/community-plan-areas/eastern-shore-west-plan-area" },
+    { number := "halifax-plan-area", name := "Halifax", category := "Land Use By-laws", url := "/about-halifax/regional-community-planning/community-plan-areas/halifax-plan-area" },
+    { number := "lawrencetown-plan-area", name := "Lawrencetown", category := "Land Use By-laws", url := "/about-halifax/regional-community-planning/community-plan-areas/lawrencetown-plan-area" },
+    { number := "musquodoboit-valleydutch-settlement", name := "Musquodoboit Valley/Dutch Settlement", category := "Land Use By-laws", url := "/about-halifax/regional-community-planning/community-plan-areas/musquodoboit-valleydutch-settlement" },
+    { number := "north-preston-lake-major-lake-loon", name := "North Preston, Lake Major, Lake Loon, Cherry Brook and East Preston", category := "Land Use By-laws", url := "/about-halifax/regional-community-planning/community-plan-areas/north-preston-lake-major-lake-loon" },
+    { number := "planning-district-4-prospect-plan", name := "Planning District 4 (Prospect)", category := "Land Use By-laws", url := "/about-halifax/regional-community-planning/community-plan-areas/planning-district-4-prospect-plan" },
+    { number := "planning-district-5-chebucto", name := "Planning District 5 (Chebucto Peninsula)", category := "Land Use By-laws", url := "/about-halifax/regional-community-planning/community-plan-areas/planning-district-5-chebucto" },
+    { number := "planning-districts-1-3-st-margarets", name := "Planning Districts 1 & 3 (St. Margaret's Bay)", category := "Land Use By-laws", url := "/about-halifax/regional-community-planning/community-plan-areas/planning-districts-1-3-st-margarets" },
+    { number := "planning-districts-14-17", name := "Planning Districts 14 & 17 (Shubenacadie Lakes)", category := "Land Use By-laws", url := "/about-halifax/regional-community-planning/community-plan-areas/planning-districts-14-17" },
+    { number := "planning-districts-8-9-lake", name := "Planning Districts 8 & 9 (Lake Echo/Porters Lake)", category := "Land Use By-laws", url := "/about-halifax/regional-community-planning/community-plan-areas/planning-districts-8-9-lake" },
+    { number := "regional-centre-plan-area", name := "Regional Centre Plan Area", category := "Land Use By-laws", url := "/about-halifax/regional-community-planning/community-plan-areas/regional-centre-plan-area" },
+    { number := "sackville-drive-area-plan", name := "Sackville Drive", category := "Land Use By-laws", url := "/about-halifax/regional-community-planning/community-plan-areas/sackville-drive-area-plan" },
+    { number := "sackville-plan-area", name := "Sackville", category := "Land Use By-laws", url := "/about-halifax/regional-community-planning/community-plan-areas/sackville-plan-area" },
+    { number := "suburban-housing-accelerator-plan", name := "Suburban Housing Accelerator Plan Area", category := "Land Use By-laws", url := "/about-halifax/regional-community-planning/community-plan-areas/suburban-housing-accelerator-plan" },
+    { number := "timberlealakesidebeechville-plan", name := "Timberlea/Lakeside/Beechville", category := "Land Use By-laws", url := "/about-halifax/regional-community-planning/community-plan-areas/timberlealakesidebeechville-plan" },
     { number := "24236", name := "Sewer and Water Extension By-law", category := "Town of Bedford By-laws", url := "/city-hall/legislation-by-laws/by-law-24236" },
     { number := "Street Closure", name := "Closing Public Street", category := "Town of Bedford By-laws", url := "/city-hall/legislation-by-laws/street-closure-town-bedford" },
   ]
@@ -330,14 +352,15 @@ def records : Records :=
 def expected : Audit :=
   { uniqueWithinCategory := true
     allHaveUrl := true
-    rows := 312
+    rows := 334
     hrm := 78
     dartmouth := 8
     halifaxOrdinances := 16
     bedford := 2
     halifaxCounty := 8
     administrativeOrders := 105
-    streetClosures := 95 }
+    streetClosures := 95
+    landUse := 22 }
 
 
 set_option maxRecDepth 100000 in

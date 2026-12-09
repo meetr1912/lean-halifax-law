@@ -1,6 +1,6 @@
 # H12 - Land Use By-laws
 
-Status: open
+Status: done - 22 plan areas merged into the catalogue snapshot
 Depends on: H01
 
 ## Prompt

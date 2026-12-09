@@ -25,6 +25,7 @@ CATEGORIES = {
     "Halifax County Municipality By-laws": "halifaxCounty",
     "Administrative Orders": "administrativeOrders",
     "Administrative Order Street Closures": "streetClosures",
+    "Land Use By-laws": "landUse",
 }
 
 HEADER = """\
@@ -87,7 +88,8 @@ def main() -> None:
         f"    bedford := {counts['bedford']}\n"
         f"    halifaxCounty := {counts['halifaxCounty']}\n"
         f"    administrativeOrders := {counts['administrativeOrders']}\n"
-        f"    streetClosures := {counts['streetClosures']} }}\n"
+        f"    streetClosures := {counts['streetClosures']}\n"
+        f"    landUse := {counts['landUse']} }}\n"
     )
     lines.append(audit)
     lines.append(FOOTER)

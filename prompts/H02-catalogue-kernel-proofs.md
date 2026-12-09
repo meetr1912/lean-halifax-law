@@ -15,4 +15,4 @@ with `tools/generate_catalogue_lean.py` and prove
 
 - `lake build` proves the snapshot theorem.
 - Every number in the Lean file comes from the generator, not by hand.
-- The theorem states the exact audit value (312 records, 78 HRM, ...).
+- The theorem states the exact audit value (334 records, 78 HRM, ...).

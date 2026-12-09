@@ -20,6 +20,7 @@ from __future__ import annotations
 import argparse
 import csv
 import hashlib
+import html
 import io
 import json
 import re
@@ -29,6 +30,8 @@ import urllib.request
 from pathlib import Path
 
 BASE = "https://www.halifax.ca/city-hall/legislation-by-laws"
+LAND_USE_URL = f"{BASE}/land-use-by-laws"
+LAND_USE_CATEGORY = "Land Use By-laws"
 ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "data" / "raw"
 CSV_PATH = ROOT / "data" / "catalogue.csv"
@@ -53,12 +56,15 @@ LINK_RE = re.compile(
     r'(?s)<a href="(/city-hall/legislation-by-laws/[^"#?]+)"[^>]*>(.*?)</a>'
 )
 TD_RE = re.compile(r"(?s)<td[^>]*>(.*?)</td>")
+PLAN_AREA_RE = re.compile(
+    r'(?s)<a href="((?:/index\.php)?/about-halifax/[^"]*community-plan-areas/[^"]+)"[^>]*>(.*?)</a>'
+)
 TAG_RE = re.compile(r"<[^>]+>")
 
 
 def clean(text: str) -> str:
     text = TAG_RE.sub("", text)
-    text = text.replace("&#039;", "'").replace("&amp;", "&").replace("&quot;", '"')
+    text = html.unescape(text)
     return re.sub(r"\s+", " ", text).strip()
 
 
@@ -75,6 +81,30 @@ def parse_rows(html: str) -> list[dict[str, str]]:
         category = clean(cells[-1]) if cells else ""
         out.append({"number": number, "name": name, "category": category, "url": url})
     return out
+
+
+def canonical_plan_area_url(href: str) -> str:
+    """Drop the /index.php prefix so both published forms are one record."""
+    return href.replace("/index.php/about-halifax/", "/about-halifax/", 1)
+
+
+def parse_plan_areas(html: str) -> list[dict[str, str]]:
+    """Extract the Land Use By-laws plan-area entries.
+
+    The listing is a plain list, not a table. Each record is keyed by the
+    plan-area slug, which is stable when entries are reordered.
+    """
+    seen: dict[str, dict[str, str]] = {}
+    for href, text in PLAN_AREA_RE.findall(html):
+        url = canonical_plan_area_url(href)
+        if url.rstrip("/").endswith("community-plan-areas"):
+            continue
+        number = url.rstrip("/").rsplit("/", 1)[-1]
+        seen.setdefault(
+            url,
+            {"number": number, "name": clean(text), "category": LAND_USE_CATEGORY, "url": url},
+        )
+    return list(seen.values())
 
 
 def fetch(url: str) -> str:
@@ -114,6 +144,24 @@ def crawl() -> None:
                 records.setdefault(row["url"], row)
             print(f"{label} page {page}: {len(rows)} rows", file=sys.stderr)
             time.sleep(0.25)
+    # Land Use By-laws: a separate listing, a plain list rather than a table.
+    html = fetch(LAND_USE_URL)
+    path = RAW / "land-use-catalogue-p0.html"
+    path.write_text(html, encoding="utf-8", newline="\n")
+    manifest.append(
+        {
+            "url": LAND_USE_URL,
+            "file": str(path.relative_to(ROOT)).replace("\\", "/"),
+            "sha256": hashlib.sha256(html.encode("utf-8")).hexdigest(),
+            "bytes": len(html.encode("utf-8")),
+            "category": LAND_USE_CATEGORY,
+            "page": 0,
+        }
+    )
+    plan_areas = parse_plan_areas(html)
+    for row in plan_areas:
+        records.setdefault(row["url"], row)
+    print(f"{LAND_USE_CATEGORY}: {len(plan_areas)} plan areas", file=sys.stderr)
     write_csv(sorted(records.values(), key=lambda r: (r["category"], r["number"], r["url"])))
     MANIFEST.write_text(
         json.dumps({"fetched_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
@@ -138,12 +186,13 @@ def check() -> int:
     records: dict[str, dict[str, str]] = {}
     for entry in manifest["sources"]:
         path = ROOT / entry["file"]
-        html = path.read_text(encoding="utf-8")
+        html = path.read_bytes().decode("utf-8")
         digest = hashlib.sha256(html.encode("utf-8")).hexdigest()
         if digest != entry["sha256"]:
             print(f"hash mismatch: {entry['file']}", file=sys.stderr)
             return 1
-        for row in parse_rows(html):
+        rows = parse_plan_areas(html) if "land-use-catalogue" in entry["file"] else parse_rows(html)
+        for row in rows:
             records.setdefault(row["url"], row)
     expected = CSV_PATH.read_text(encoding="utf-8")
     buffer = io.StringIO()

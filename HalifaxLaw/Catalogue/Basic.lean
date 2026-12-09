@@ -56,6 +56,7 @@ structure Audit where
   halifaxCounty : Nat
   administrativeOrders : Nat
   streetClosures : Nat
+  landUse : Nat
   deriving DecidableEq, Repr
 
 def audit (rs : Records) : Audit :=
@@ -68,6 +69,7 @@ def audit (rs : Records) : Audit :=
     bedford := countIn "Town of Bedford By-laws" rs
     halifaxCounty := countIn "Halifax County Municipality By-laws" rs
     administrativeOrders := countIn "Administrative Orders" rs
-    streetClosures := countIn "Administrative Order Street Closures" rs }
+    streetClosures := countIn "Administrative Order Street Closures" rs
+    landUse := countIn "Land Use By-laws" rs }
 
 end HalifaxLaw.Catalogue

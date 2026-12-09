@@ -16,8 +16,11 @@ URL, byte count and SHA-256. `data/catalogue.csv` is the parsed projection.
    table rows.
 2. Parse each table row: the number link, the title link, the trailing
    category cell.
-3. De-duplicate by detail URL. 312 records remain.
-4. `python tools/catalogue.py --check` reparses the stored HTML, verifies
+3. Crawl the separate Land Use By-laws listing. It is a plain list, not a
+   table: each entry is a plan area whose slug is used as its number.
+   `/index.php` and plain hrefs are normalized to one URL.
+4. De-duplicate by detail URL. 334 records remain.
+5. `python tools/catalogue.py --check` reparses the stored HTML, verifies
    every hash, and diffs the result against the committed CSV.
 
 ## Numbers
@@ -31,11 +34,12 @@ URL, byte count and SHA-256. `data/catalogue.csv` is the parsed projection.
 | City of Dartmouth By-laws | 8 |
 | Halifax County Municipality By-laws | 8 |
 | Town of Bedford By-laws | 2 |
-| **Total** | **312** |
+| Land Use By-laws (plan areas) | 22 |
+| **Total** | **334** |
 
 ## What the kernel checks
 
-`HalifaxLaw/Catalogue/Snapshot.lean` contains the 312 records as Lean data
+`HalifaxLaw/Catalogue/Snapshot.lean` contains the 334 records as Lean data
 and one theorem, `snapshot_checked`, proved by `decide`:
 
 - by-law numbers are unique within each category,
@@ -52,6 +56,8 @@ record list.
   keeps both, since they are different instruments.
 - The catalogue is the Municipality's web publication, not a legal
   consolidation. It has no in-force field and no article text.
-- Land Use By-laws are on a separate page and are not in this snapshot.
+- The Land Use By-laws entry is a plan-area listing keyed by slug, not an
+  instrument number. Each plan area's MPS and LUB documents live one hop
+  deeper and are not part of this snapshot.
 - The pre-amalgamation categories are much smaller than historical reality;
   repealed instruments are not listed.

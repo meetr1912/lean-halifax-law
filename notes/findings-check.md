@@ -1,5 +1,10 @@
 # Numeric claims check
 
+Checked 2026-12-08 against the repository as it stood then. Some counts below
+have since changed: the catalogue grew from 312 to 334 entries when the Land
+Use By-laws listing was added (H12). This file is kept as the audit record of
+that date; later corrections are in the commit history.
+
 Independent recomputation of the numeric claims in `README.md`, `notes/*.md` and the
 module docstrings of `HalifaxLaw/*.lean` against the frozen data. Python 3.14
 (`$HOME\AppData\Local\Python\bin\python.exe`) was used to recount `data/catalogue.csv`,
