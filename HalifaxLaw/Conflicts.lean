@@ -126,4 +126,14 @@ def exampleB : PenaltyRule :=
 /-- The two example ranges are disjoint, so the example pair conflicts. -/
 theorem example_penalties_conflict : penaltyConflict exampleA exampleB = true := by decide
 
+/-- A third illustrative rule whose range overlaps example A's. -/
+def exampleC : PenaltyRule :=
+  { provision := "example C", conduct := "same conduct",
+    fine := { lower := 15000, upper := 25000 } }
+
+/-- Overlap is not disjointness: the pair with overlapping ranges is NOT
+flagged. The predicate proves conflicts, it does not prove their absence
+from mere overlap. -/
+theorem overlapping_ranges_not_flagged : penaltyConflict exampleA exampleC = false := by decide
+
 end HalifaxLaw.Conflicts

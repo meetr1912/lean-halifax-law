@@ -35,3 +35,13 @@
 - Next target: extract the offence and penalty clauses of N-200 (s. 9 and
   any schedule fines) and of one traffic-style by-law, then compare their
   ranges for one conduct. Why: that is the first real competing-penalty test.
+## 2026-12-09 - Overlap is not conflict
+
+- Slice: the illustrative penalty rules in HalifaxLaw/Conflicts.lean.
+- Proved: exampleA and exampleB (disjoint ranges) conflict; exampleA and
+  exampleC (overlapping ranges 100-200 and 150-250) do NOT. So the predicate
+  is a sufficient detector, not a decision procedure for "no real conflict".
+- Not established: that overlapping penalties are lawful or consistent -
+  only that this predicate does not flag them.
+- Next target: extract the real offence/penalty provisions from N-200 and
+  one traffic by-law, then compare their ranges for one conduct.
