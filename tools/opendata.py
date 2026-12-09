@@ -12,9 +12,9 @@ ArcGIS Online under org 11XBiaBYA9Ep0yNJ:
   python tools/opendata.py --analyse   write results and SVG charts
 
 No third-party packages. Dates are stored as epoch milliseconds by the
-service, but the epoch encodes wall-clock local time (see
-`notes/opendata-traffic-collisions.md` for the season test that decides
-this), so hour analysis reads the encoded clock directly.
+service and read here as wall-clock local time - an explicit inference, not
+a documented format (see notes/opendata-traffic-collisions.md) - so hour
+analysis reads the encoded clock directly.
 """
 
 from __future__ import annotations
@@ -146,12 +146,13 @@ def check() -> int:
 # --- analysis -------------------------------------------------------------
 
 def local(epoch_ms: int) -> datetime:
-    """The wall-clock time the service encoded.
+    """The wall-clock time the service is read as having encoded.
 
-    The epoch's UTC fields are the reported local clock: the peak hour is
-    16 in both winter and summer, while applying the Atlantic offset would
-    move the peak from 12 to 13 with DST. A true UTC encoding would keep
-    the *shifted* peak stable, not the raw one.
+    We read the epoch's UTC fields as the reported local clock. This is an
+    inference from plausibility, not a documented format: shifting by the
+    Atlantic offset preserves the shape of the day and only relabels it, so
+    no purely internal test can settle the question. Both readings are in
+    notes/opendata-traffic-collisions.md.
     """
     return datetime.fromtimestamp(epoch_ms / 1000, tz=timezone.utc).replace(tzinfo=None)
 

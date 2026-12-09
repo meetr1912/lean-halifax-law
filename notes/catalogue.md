@@ -11,7 +11,7 @@ URL, byte count and SHA-256. `data/catalogue.csv` is the parsed projection.
 
 ## Method
 
-1. Crawl the unfiltered listing and each of the eight category views
+1. Crawl the unfiltered listing and each of the seven category views
    (124, 121, 122, 123, 120, 901, 911), page by page, until a page has no
    table rows.
 2. Parse each table row: the number link, the title link, the trailing

@@ -34,8 +34,12 @@ Every internal reference in these main bodies names a printed heading.
 ## Proved in Lean (`HalifaxLaw/Articles.lean`)
 
 For each by-law, `faults_exact` states the exact list of internal reference
-targets that name no heading, and `no_duplicate_headings` states the distinct
-heading count. All four fault lists are empty.
+targets that name no heading, `distinct_heading_count` states the distinct
+heading count, and `repeated_heading_numbers` names every number that occurs
+more than once. All four fault lists are empty. N-200 repeats 2, 3, 6 and 7
+(amendment inserts and numbered list items), so its heading list is an upper
+bound and its fault list a lower bound; the other three editions have no
+repeats.
 
 ## Limits
 

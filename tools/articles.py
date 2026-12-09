@@ -193,7 +193,10 @@ def generate_lean() -> None:
         "",
         "For each by-law, `faults` lists the distinct internal reference",
         "targets that name no main-body heading. The theorem states the exact",
-        "list, so a regression cannot pass silently.",
+        "list, so a regression cannot pass silently. `repeated_heading_numbers`",
+        "makes repeats visible: a number can occur twice because of an amendment",
+        "insert or a numbered list item, so headings are an upper bound and the",
+        "fault lists a lower bound.",
         "-/",
         "",
         "namespace HalifaxLaw.Articles",
@@ -203,6 +206,9 @@ def generate_lean() -> None:
     for stem, path in stems():
         headings, references = extract_one(stem, path)
         known = {h["number"] for h in headings}
+        numbers = [h["number"] for h in headings]
+        repeated = [n for n in dict.fromkeys(numbers) if numbers.count(n) > 1]
+        repeated_literal = "[" + ", ".join(f'"{n}"' for n in repeated) + "]"
         internal = [r["target"] for r in references if r["scope"] == "internal"]
         faults = list(dict.fromkeys(t for t in internal if t not in known))
         name = lean_name(stem)
@@ -224,7 +230,9 @@ def generate_lean() -> None:
             "",
             f"theorem faults_exact : faults internalTargets headings = {faults} := by decide",
             "",
-            f"theorem no_duplicate_headings : headings.eraseDups.length = {len(known)} := by decide",
+            f"theorem distinct_heading_count : headings.eraseDups.length = {len(known)} := by decide",
+            "",
+            f"theorem repeated_heading_numbers : headings.eraseDups.filter (fun x => 1 < (headings.filter (fun y => y == x)).length) = {repeated_literal} := by decide",
             "",
             f"end {name}",
             "",

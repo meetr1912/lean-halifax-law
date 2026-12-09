@@ -32,9 +32,9 @@ Proved:
 - 9 yes, 0 no, 9 present and silent fails, though it would pass if
   non-voters were ignored;
 - two-thirds of members implies two-thirds of cast;
-- 9-8 meets quorum and passes simply, but fails two-thirds of members while
-  passing two-thirds of cast (12-6 with 3 non-voters demonstrates the same
-  divergence).
+- 9-8 meets quorum and passes simply, but fails two-thirds of members;
+  a 12-6 vote with 3 present non-voters passes two-thirds of cast while
+  failing two-thirds of members.
 
 ## Limits
 

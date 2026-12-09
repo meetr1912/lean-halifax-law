@@ -8,23 +8,28 @@
   https://www.arcgis.com/home/item.html?id=e0293fd4721e41d7be4d7386c3c59c16
 - Service: https://services2.arcgis.com/11XBiaBYA9Ep0yNJ/arcgis/rest/services/Traffic_Collisions/FeatureServer/0
 
-Captured 2026-12-09 by `python tools/opendata.py --fetch`:
+Captured 2026-12-08 Halifax time (2026-12-09 UTC) by
+`python tools/opendata.py --fetch`:
 **48,638 records**, frozen as `data/opendata/traffic-collisions.csv` with its
 SHA-256 in `data/opendata/manifest.json`.
 
 ## The timestamp trap
 
-The service stores dates as epoch milliseconds. Applying the Atlantic
-offset would be wrong: it moves the peak hour with daylight saving.
+The service stores dates as epoch milliseconds but does not say in which
+clock. A constant shift preserves the shape of the day, so no purely
+internal test can settle it - the peak under each candidate offset is the
+same modulo the shift:
 
-| Reading | Winter peak | Summer peak |
-| --- | ---: | ---: |
-| Encoded clock, no shift | 16:00 | 16:00 |
-| Atlantic local time | 12:00 | 13:00 |
+| Reading | Modal peak | Pedestrian peak | Impaired peak |
+| --- | ---: | ---: | ---: |
+| Encoded clock, no shift | 16:00 | 17:00 | 20:00 |
+| Atlantic local time (-3/-4) | 12:00-13:00 | 13:00-14:00 | 16:00-17:00 |
 
-A true UTC encoding would keep the *shifted* peak stable, not the raw one.
-The epoch therefore encodes wall-clock local time, and the analysis reads
-it directly. This is an inference from the data, not a documented format.
+The analysis reads the encoded clock. That is an inference from
+plausibility, not a documented format: a 16:00 collision peak with a 17:00
+pedestrian peak matches ordinary traffic patterns, whereas the shifted
+reading would put them at lunchtime and put flagged impaired driving at
+16:00-17:00. Every hour result below inherits this choice.
 
 ## What the 48,638 records show
 
@@ -34,14 +39,15 @@ Coverage: 2018-01-01 to 2026-10-31 (2026 is partial).
   5,061, 5,114, 5,343, 6,105 (2024), 5,759 (2025), 4,297 (2026 to Oct 31).
   2020 is **27.1 percent below 2019**, and the level had recovered to the
   2019 range by 2024.
-- **Injury and death**: 7,853 records with a non-fatal injury flag (16.15
-  percent), 114 fatal (0.23 percent).
+- **Injury and death**: 7,853 records with an injury flag, non-fatal or fatal
+  (16.15 percent). The non-fatal flag alone covers 7,739 (15.91 percent);
+  114 records are fatal (0.23 percent).
 - **Vulnerable road users**: 1,450 pedestrian-involved (2.98 percent), 640
   bicycle-involved (1.32 percent).
 - **Flags**: 1,562 impaired driving (3.21 percent), 10,052 in darkness
   (20.67 percent).
-- **Hour of day**: collisions peak at **16:00 (4,465)** and bottom at 04:00
-  (271). Pedestrian collisions peak at **17:00 (126)**.
+- **Hour of day**: collisions peak at **16:00 (4,465)** and bottom at 03:00
+  (269). Pedestrian collisions peak at **17:00 (126)**.
 - **Impaired driving is a night phenomenon by share**: 21.6 percent of
   collisions at 03:00 (58 of 269), 18.2 percent at 00:00, 6.9 percent at
   20:00, 1.7 percent at 16:00, 1.2 percent at 08:00. The absolute impaired

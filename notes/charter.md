@@ -2,10 +2,12 @@
 
 ## Source
 
-Halifax Regional Municipality Charter, S.N.S. 2008, c. 39, consolidated to
-November 17, 2026, published by the Office of the Legislative Counsel:
+Halifax Regional Municipality Charter, S.N.S. 2008, c. 39, published by the
+Office of the Legislative Counsel:
 https://nslegislature.ca/sites/default/files/legc/statutes%20HTML/halifax%20regional%20municipality%20charter.htm
 
+The Consolidated Public Statutes index was dated November 17, 2026 when it
+was read; the Charter HTML itself does not carry a consolidation date.
 Frozen 2026-12-09 in `data/raw/charter.html`; URL, byte count and SHA-256 are
 in `data/charter-manifest.json`.
 
@@ -27,12 +29,12 @@ hash and regenerates the CSV from the frozen HTML.
 - 452 distinct numbers
 - one repeated number: `79A`
 
-The second occurrence is at offset 129,535 and reads
+The second occurrence is at offset 129,533 and reads
 `<b>79A</b></s>[<b>79D</b>] <b>(1)</b>`: the old number is struck out and a
 bracketed `79D` replaces it. It is a renumbering artifact in the consolidation,
 not two operative sections. The parser records both tokens (the second `79A`
 and the `79D`), which is why there are 453 starts but 452 distinct numbers:
-`79A` is the only number printed twice. The first occurrence at offset 126,367
+`79A` is the only number printed twice. The first occurrence at offset 126,365
 is the operative `79A (1)`.
 
 ## Proved in Lean (`HalifaxLaw/Charter.lean`)
