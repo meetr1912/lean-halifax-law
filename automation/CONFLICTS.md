@@ -62,3 +62,14 @@
 - Next target: two different instruments penalising one conduct (for
   example N-200 and a nuisance by-law), where disjoint ranges would be a
   real conflict. Why: same-instrument tiers are designed to overlap.
+## 2026-12-09 - Self-conflict soundness
+
+- Slice: the penalty predicate itself.
+- Proved: no_self_conflict - a rule whose range is well formed (lower <= upper)
+  never conflicts with itself. This pins down the predicate's behaviour on
+  the diagonal and complements disjoint_penalties_conflict.
+- Proved absence: no self-conflict for well-formed rules. Ill-formed ranges
+  (lower > upper) are not covered and would be a data error.
+- Not established: anything about two different instruments.
+- Next target: the first cross-instrument penalty pair (N-200 vs N-300 or a
+  traffic by-law). Why: that is where disjoint ranges become a real finding.

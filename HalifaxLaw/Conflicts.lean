@@ -181,4 +181,11 @@ theorem five_thousand_fits_every_tier :
     noiseSecond.fine.lower ≤ 500000 ∧ 500000 ≤ noiseSecond.fine.upper ∧
     noiseThird.fine.lower ≤ 500000 ∧ 500000 ≤ noiseThird.fine.upper := by decide
 
+/-- A rule with a well-formed range (`lower ≤ upper`) never conflicts with
+itself: disjointness of a range with itself is impossible. -/
+theorem no_self_conflict (r : PenaltyRule) (h : r.fine.lower ≤ r.fine.upper) :
+    penaltyConflict r r = false := by
+  have notLt : ¬ r.fine.upper < r.fine.lower := by omega
+  simp [penaltyConflict, FineRange.disjoint, notLt]
+
 end HalifaxLaw.Conflicts
