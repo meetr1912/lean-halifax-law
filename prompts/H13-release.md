@@ -1,6 +1,6 @@
 # H13 - Release v0.1.0
 
-Status: open
+Status: done - v0.1.0 and v0.2.0 published; CI green
 Depends on: H02, H05-H09 (done); CI
 
 ## Prompt
