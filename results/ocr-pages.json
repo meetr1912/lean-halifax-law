@@ -1,0 +1,27 @@
+{
+  "engine": "tesseract 5.4.0.20240606",
+  "render_dpi": 300,
+  "pages": [
+    {
+      "file": "data/pdfs/by-lawm-200.pdf",
+      "page": 19,
+      "chars": 13,
+      "excerpt": "Page 19 of 20",
+      "text_file": "data/text/by-lawm-200-p19-ocr.txt"
+    },
+    {
+      "file": "data/pdfs/winter-parking-order.pdf",
+      "page": 2,
+      "chars": 1979,
+      "excerpt": "5. A Special Condition Day shall be declared and Publicized at least 12 hours before the parking prohibition takes effect. Parking Prohibition 6. During a Special Condition Day, no person shall park a",
+      "text_file": "data/text/winter-parking-order-p2-ocr.txt"
+    },
+    {
+      "file": "data/pdfs/winter-parking-order.pdf",
+      "page": 3,
+      "chars": 173,
+      "excerpt": "Schedule A WINTER PARKING BAN - Halifax Peninsula, Downtown Dartmouth and Surrounding Area ' NS Ly \u00bb \\DARTM i \\ SHEARWATER jp\" \\ MCNABS ISLAND \\ \\ \u2014 @- EASTERN PASSAGE",
+      "text_file": "data/text/winter-parking-order-p3-ocr.txt"
+    }
+  ]
+}

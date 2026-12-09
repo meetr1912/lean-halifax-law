@@ -34,6 +34,25 @@ Proved:
 - the window is 122 days: 17 + 31 + 28 + 31 + 15, February 2027 having 28
   days because 2027 is not a leap year.
 
+## Pages 2-3, recovered by OCR
+
+Page 2 has no text layer. Tesseract 5.4.0 on a 300 dpi render recovered the
+operative provisions, which are now in the model:
+
+- s. 5: a Special Condition Day must be declared and publicized at least
+  **12 hours** before the prohibition takes effect.
+- s. 6: during a Special Condition Day, no unattended vehicle may park on a
+  highway **between 1:00 a.m. and 6:00 a.m.** in the declared area.
+- s. 8: exceptions (emergency workers, commercial loading up to 30 minutes).
+- s. 9: contravening the order is an offence.
+- Page 3 is Schedule A, a map labelled "Winter Parking Ban - Halifax
+  Peninsula, Downtown Dartmouth and Surrounding Area".
+
+`HalifaxLaw/WinterParking.lean` now also encodes `inOvernightBan`
+(1:00 inclusive to 6:00 exclusive) with boundary theorems, and
+`noticeSatisfied` (12 hours) with `notice_means_twelve_hours` and two
+worked declarations.
+
 ## Limits
 
 The order is declaration-based. The model does not cover which area is

@@ -85,4 +85,51 @@ theorem season_alone_prohibits_nothing (d : Date) :
     ¬ parkingProhibited d false := by
   simp [parkingProhibited]
 
+/-! ## The overnight hours and the notice requirement
+
+Read from the OCR of page 2, which has no text layer:
+
+* s. 5: "A Special Condition Day shall be declared and Publicized at
+  least 12 hours before the parking prohibition takes effect."
+* s. 6: "During a Special Condition Day, no person shall park an
+  unattended vehicle upon any highway between the hours of 1:00 am and
+  6:00 am in an area for which a Special Condition Day has been declared."
+-/
+
+/-- 1:00 a.m., in minutes since midnight. -/
+def banStart : Nat := 60
+
+/-- 6:00 a.m., in minutes since midnight. -/
+def banEnd : Nat := 360
+
+/-- The s. 6 interval, read as 1:00 inclusive to 6:00 exclusive. -/
+def inOvernightBan (t : Nat) : Prop := banStart ≤ t ∧ t < banEnd
+
+/-- The endpoints and their neighbours. -/
+theorem ban_boundaries :
+    inOvernightBan banStart ∧ inOvernightBan (banEnd - 1) ∧
+      ¬ inOvernightBan (banStart - 1) ∧ ¬ inOvernightBan banEnd := by
+  simp [inOvernightBan, banStart, banEnd]
+
+/-- s. 5: the declaration must precede the effective time by 12 hours.
+Both are minutes on one timeline; a second day may exceed 1440. -/
+def noticeSatisfied (declaredAt effectiveAt : Nat) : Prop :=
+  declaredAt + 720 ≤ effectiveAt
+
+/-- Satisfying the notice requirement implies at least 720 minutes of
+lead time. -/
+theorem notice_means_twelve_hours (declared effective : Nat) :
+    noticeSatisfied declared effective → 720 ≤ effective - declared := by
+  intro h
+  simp only [noticeSatisfied] at h
+  omega
+
+/-- Declared at 6:00 p.m., effective at 6:00 a.m.: exactly 12 hours, allowed. -/
+theorem declaration_1800_effective_0600 : noticeSatisfied 1080 1800 := by
+  simp [noticeSatisfied]
+
+/-- Declared at 10:00 p.m., effective at 6:00 a.m.: 8 hours, too late. -/
+theorem declaration_2200_effective_0600 : ¬ noticeSatisfied 1320 1800 := by
+  simp [noticeSatisfied]
+
 end HalifaxLaw.WinterParking

@@ -25,6 +25,20 @@ and the sample contains only these three pages rather than a fully scanned
 instrument. The detection half is complete and would list every page of a
 scanned document if one were added.
 
+## OCR
+
+The three pages were OCR'd with tesseract 5.4.0 on 300 dpi renders
+(PyMuPDF), recorded in `results/ocr-pages.json`:
+
+| File | Page | Characters | Content |
+| --- | ---: | ---: | --- |
+| M-200 (Regional) | 19 | 13 | "Page 19 of 20" |
+| Winter Parking Order | 2 | 1,979 | operative ss. 5-9 |
+| Winter Parking Order | 3 | 173 | Schedule A map labels |
+
+The OCR text is cached under `data/text/` (git-ignored); only the engine,
+page, character count and a short excerpt are committed.
+
 ## Proved in Lean (`HalifaxLaw/TextLayer.lean`)
 
 Generated from the scan:
