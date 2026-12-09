@@ -1,0 +1,7 @@
+.lake/
+build/
+data/pdfs/
+data/text/
+__pycache__/
+*.pyc
+.DS_Store

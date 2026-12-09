@@ -1,0 +1,6 @@
+name = "lean-halifax-law"
+version = "0.1.0"
+defaultTargets = ["HalifaxLaw"]
+
+[[lean_lib]]
+name = "HalifaxLaw"
