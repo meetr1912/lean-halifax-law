@@ -14,8 +14,11 @@ insert or a numbered list item, so headings are an upper bound and the
 fault lists a lower bound.
 -- by-law-m-200-city-dartmouth: 32 headings, 0 internal refs, 0 fault(s)
 -- by-lawa-700: 40 headings, 13 internal refs, 0 fault(s)
+-- by-lawc-501: 43 headings, 8 internal refs, 0 fault(s)
 -- by-lawm-200: 53 headings, 1 internal refs, 0 fault(s)
 -- by-lawn-200: 19 headings, 10 internal refs, 0 fault(s)
+-- by-lawo-109: 13 headings, 4 internal refs, 0 fault(s)
+-- by-lawp-1200: 80 headings, 7 internal refs, 0 fault(s)
 
 -/
 
@@ -74,6 +77,33 @@ theorem repeated_heading_numbers : headings.eraseDups.filter (fun x => 1 < (head
 
 end ByLawa700
 
+namespace ByLawc501
+
+def headings : List String :=
+  [
+    "1", "2", "3", "4", "5", "6", "7", "8", "9", "10",
+    "11", "12", "13", "14", "15", "16", "17", "18", "19", "20",
+    "21", "22", "23", "24", "25", "26", "27", "28", "29", "30",
+    "31", "32", "33", "34", "35", "36", "37", "38", "39", "40",
+    "41", "42", "43",
+  ]
+
+def internalTargets : List String :=
+  [
+    "3", "7", "35", "4", "20", "4", "21", "18",
+  ]
+
+def faults (xs headings : List String) : List String :=
+  xs.eraseDups.filter (fun x => !headings.contains x)
+
+theorem faults_exact : faults internalTargets headings = [] := by decide
+
+theorem distinct_heading_count : headings.eraseDups.length = 43 := by decide
+
+theorem repeated_heading_numbers : headings.eraseDups.filter (fun x => 1 < (headings.filter (fun y => y == x)).length) = [] := by decide
+
+end ByLawc501
+
 namespace ByLawm200
 
 def headings : List String :=
@@ -125,5 +155,59 @@ theorem distinct_heading_count : headings.eraseDups.length = 15 := by decide
 theorem repeated_heading_numbers : headings.eraseDups.filter (fun x => 1 < (headings.filter (fun y => y == x)).length) = ["2", "3", "6", "7"] := by decide
 
 end ByLawn200
+
+namespace ByLawo109
+
+def headings : List String :=
+  [
+    "1", "2", "3", "4", "5", "6", "7", "8", "9", "10",
+    "11", "12", "13",
+  ]
+
+def internalTargets : List String :=
+  [
+    "4", "5", "6", "6",
+  ]
+
+def faults (xs headings : List String) : List String :=
+  xs.eraseDups.filter (fun x => !headings.contains x)
+
+theorem faults_exact : faults internalTargets headings = [] := by decide
+
+theorem distinct_heading_count : headings.eraseDups.length = 13 := by decide
+
+theorem repeated_heading_numbers : headings.eraseDups.filter (fun x => 1 < (headings.filter (fun y => y == x)).length) = [] := by decide
+
+end ByLawo109
+
+namespace ByLawp1200
+
+def headings : List String :=
+  [
+    "1", "2", "3", "4", "5", "6", "7", "7A", "8", "9",
+    "10", "11", "12", "13", "14", "15", "16", "17", "18", "19",
+    "20", "21", "22", "23", "24", "25", "26", "27", "28", "29",
+    "30", "31", "32", "33", "34", "35", "36", "37", "38", "39",
+    "39A", "39B", "39C", "39D", "40", "41", "42", "43", "44", "45",
+    "46", "47", "48", "49", "49A", "49B", "49C", "49D", "49E", "50",
+    "51", "51A", "51B", "52", "53", "54", "55", "56", "57", "58",
+    "59", "60", "61", "62", "63", "64", "65", "66", "67", "68",
+  ]
+
+def internalTargets : List String :=
+  [
+    "9", "23", "23", "8", "43", "9", "54",
+  ]
+
+def faults (xs headings : List String) : List String :=
+  xs.eraseDups.filter (fun x => !headings.contains x)
+
+theorem faults_exact : faults internalTargets headings = [] := by decide
+
+theorem distinct_heading_count : headings.eraseDups.length = 80 := by decide
+
+theorem repeated_heading_numbers : headings.eraseDups.filter (fun x => 1 < (headings.filter (fun y => y == x)).length) = [] := by decide
+
+end ByLawp1200
 
 end HalifaxLaw.Articles

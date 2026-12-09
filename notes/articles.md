@@ -28,6 +28,9 @@ M-200, and Animal A-700. The main body only, before the first Schedule.
 | M-200 Residential (HRM) | 53 | 2 | 1 | 0 |
 | M-200 Residential (Dartmouth) | 32 | 0 | 0 | 0 |
 | A-700 Animal | 40 | 16 | 13 | 0 |
+| C-501 Vending on Municipal Lands | 43 | 10 | 8 | 0 |
+| O-109 Open Air Burning | 13 | 4 | 4 | 0 |
+| P-1200 On-Street Parking Permits | 80 | 10 | 7 | 0 |
 
 Every internal reference in these main bodies names a printed heading.
 
@@ -36,9 +39,9 @@ Every internal reference in these main bodies names a printed heading.
 For each by-law, `faults_exact` states the exact list of internal reference
 targets that name no heading, `distinct_heading_count` states the distinct
 heading count, and `repeated_heading_numbers` names every number that occurs
-more than once. All four fault lists are empty. N-200 repeats 2, 3, 6 and 7
+more than once. All seven fault lists are empty. N-200 repeats 2, 3, 6 and 7
 (amendment inserts and numbered list items), so its heading list is an upper
-bound and its fault list a lower bound; the other three editions have no
+bound and its fault list a lower bound; the other six editions have no
 repeats.
 
 ## Limits

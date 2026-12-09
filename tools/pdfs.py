@@ -111,11 +111,17 @@ def refresh(numbers: list[str], everything: bool, sleep: float = 0.25) -> None:
             print(f"{row['number']}: {pdf_url} -> {pdf_path.name} ({pages} pages)",
                   file=sys.stderr)
             time.sleep(sleep)
+    old: list[dict[str, object]] = []
+    fresh = {str(row["pdf_file"]) for row in manifest}
+    if MANIFEST.exists():
+        with MANIFEST.open(encoding="utf-8", newline="") as handle:
+            old = [row for row in csv.DictReader(handle) if row["pdf_file"] not in fresh]
+    combined = sorted(old + manifest, key=lambda row: str(row["pdf_file"]))
     with MANIFEST.open("w", encoding="utf-8", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=FIELDS, lineterminator="\n")
         writer.writeheader()
-        writer.writerows(manifest)
-    print(f"wrote {MANIFEST.relative_to(ROOT)}: {len(manifest)} files", file=sys.stderr)
+        writer.writerows(combined)
+    print(f"wrote {MANIFEST.relative_to(ROOT)}: {len(combined)} files", file=sys.stderr)
 
 
 def check() -> int:
