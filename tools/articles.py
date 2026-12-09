@@ -227,6 +227,7 @@ def generate_lean() -> None:
         repeated_literal = "[" + ", ".join(f'"{n}"' for n in repeated) + "]"
         internal = [r["target"] for r in references if r["scope"] == "internal"]
         faults = list(dict.fromkeys(t for t in internal if t not in known))
+        faults_literal = "[" + ", ".join(f'"{f}"' for f in faults) + "]"
         name = lean_name(stem)
         blocks += [
             f"namespace {name}",
@@ -244,7 +245,7 @@ def generate_lean() -> None:
             "def faults (xs headings : List String) : List String :=",
             "  xs.eraseDups.filter (fun x => !headings.contains x)",
             "",
-            f"theorem faults_exact : faults internalTargets headings = {faults} := by decide",
+            f"theorem faults_exact : faults internalTargets headings = {faults_literal} := by decide",
             "",
             f"theorem distinct_heading_count : headings.eraseDups.length = {len(known)} := by decide",
             "",

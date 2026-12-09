@@ -32,8 +32,13 @@ M-200, and Animal A-700. The main body only, before the first Schedule.
 | O-109 Open Air Burning | 13 | 4 | 4 | 0 |
 | P-1200 On-Street Parking Permits | 80 | 10 | 7 | 0 |
 | B-400 Alarm By-law | 14 | 0 | 0 | 0 |
+| A-100 Appeals Committee | 6 | 1 | 1 | 1 |
 
-Every internal reference in these main bodies names a printed heading.
+Every internal reference in these main bodies names a printed heading except
+A-100's single reference to s. 188(2), which reproduces a Charter provision:
+the scope classifier reads only the text after the number, so it files the
+target as internal-unresolved. That is a classifier limitation, not a legal
+finding.
 
 ## Excluded: numbering the parser does not model
 
@@ -58,10 +63,10 @@ by-laws; the F-100 and H-200 PDFs stay in the local cache.
 For each by-law, `faults_exact` states the exact list of internal reference
 targets that name no heading, `distinct_heading_count` states the distinct
 heading count, and `repeated_heading_numbers` names every number that occurs
-more than once. All eight fault lists are empty. N-200 repeats 2, 3, 6 and 7
-(amendment inserts and numbered list items), so its heading list is an upper
-bound and its fault list a lower bound; the other seven editions have no
-repeats.
+more than once. Every fault list is empty except A-100's documented s. 188
+reference. N-200 repeats 2, 3, 6 and 7 (amendment inserts and numbered list
+items), so its heading list is an upper bound and its fault list a lower
+bound; the other eight editions have no repeats.
 
 ## Limits
 

@@ -13,6 +13,7 @@ makes repeats visible: a number can occur twice because of an amendment
 insert or a numbered list item, so headings are an upper bound and the
 fault lists a lower bound.
 -- by-law-m-200-city-dartmouth: 32 headings, 0 internal refs, 0 fault(s)
+-- by-lawa-100: 6 headings, 1 internal refs, 1 fault(s)
 -- by-lawa-700: 40 headings, 13 internal refs, 0 fault(s)
 -- by-lawb-400: 14 headings, 0 internal refs, 0 fault(s)
 -- by-lawc-501: 43 headings, 8 internal refs, 0 fault(s)
@@ -50,6 +51,29 @@ theorem distinct_heading_count : headings.eraseDups.length = 32 := by decide
 theorem repeated_heading_numbers : headings.eraseDups.filter (fun x => 1 < (headings.filter (fun y => y == x)).length) = [] := by decide
 
 end ByLawM200CityDartmouth
+
+namespace ByLawa100
+
+def headings : List String :=
+  [
+    "1", "2", "3", "4", "5", "6",
+  ]
+
+def internalTargets : List String :=
+  [
+    "188",
+  ]
+
+def faults (xs headings : List String) : List String :=
+  xs.eraseDups.filter (fun x => !headings.contains x)
+
+theorem faults_exact : faults internalTargets headings = ["188"] := by decide
+
+theorem distinct_heading_count : headings.eraseDups.length = 6 := by decide
+
+theorem repeated_heading_numbers : headings.eraseDups.filter (fun x => 1 < (headings.filter (fun y => y == x)).length) = [] := by decide
+
+end ByLawa100
 
 namespace ByLawa700
 
