@@ -1,6 +1,6 @@
 # H18 - Mechanical chart QA in CI
 
-Status: open
+Status: done - `tools/chart_qa.py`, `tools/test_chart_qa.py`
 Depends on: H14
 Sources: `charts/*.svg`, `tools/opendata.py`
 

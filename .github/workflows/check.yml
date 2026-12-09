@@ -32,3 +32,5 @@ jobs:
         run: python tools/opendata.py --check
       - name: Audit the axiom footprint
         run: python tools/axioms.py --check
+      - name: Validate the generated charts
+        run: python tools/chart_qa.py
