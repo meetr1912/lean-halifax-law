@@ -31,17 +31,36 @@ M-200, and Animal A-700. The main body only, before the first Schedule.
 | C-501 Vending on Municipal Lands | 43 | 10 | 8 | 0 |
 | O-109 Open Air Burning | 13 | 4 | 4 | 0 |
 | P-1200 On-Street Parking Permits | 80 | 10 | 7 | 0 |
+| B-400 Alarm By-law | 14 | 0 | 0 | 0 |
 
 Every internal reference in these main bodies names a printed heading.
+
+## Excluded: numbering the parser does not model
+
+Two sampled by-laws are deliberately **not** in the inventory yet:
+
+- **F-100 Fire Prevention**: its text uses a hierarchical dotted scheme
+  (`0.0`, `3.5.2.1.(2)(a)`) explained by its own s. 0.2 "Numbering System".
+  The current parser found **0 headings** while the text contains 34 numbered
+  references, so including it would report every reference as unresolved - a
+  parser artifact, not a legal finding.
+- **H-200 Heritage Property**: 31 pages but only 6 line-initial headings were
+  found, leaving 1 apparently unresolved reference to section 12. That count
+  is not trustworthy until the heading extraction is verified against the
+  text.
+
+Supporting multi-level dotted numbering (with the schedule/context trap)
+is the next parser task. `data/pdf-manifest.csv` keeps only the eight modelled
+by-laws; the F-100 and H-200 PDFs stay in the local cache.
 
 ## Proved in Lean (`HalifaxLaw/Articles.lean`)
 
 For each by-law, `faults_exact` states the exact list of internal reference
 targets that name no heading, `distinct_heading_count` states the distinct
 heading count, and `repeated_heading_numbers` names every number that occurs
-more than once. All seven fault lists are empty. N-200 repeats 2, 3, 6 and 7
+more than once. All eight fault lists are empty. N-200 repeats 2, 3, 6 and 7
 (amendment inserts and numbered list items), so its heading list is an upper
-bound and its fault list a lower bound; the other six editions have no
+bound and its fault list a lower bound; the other seven editions have no
 repeats.
 
 ## Limits

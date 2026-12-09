@@ -14,6 +14,7 @@ insert or a numbered list item, so headings are an upper bound and the
 fault lists a lower bound.
 -- by-law-m-200-city-dartmouth: 32 headings, 0 internal refs, 0 fault(s)
 -- by-lawa-700: 40 headings, 13 internal refs, 0 fault(s)
+-- by-lawb-400: 14 headings, 0 internal refs, 0 fault(s)
 -- by-lawc-501: 43 headings, 8 internal refs, 0 fault(s)
 -- by-lawm-200: 53 headings, 1 internal refs, 0 fault(s)
 -- by-lawn-200: 19 headings, 10 internal refs, 0 fault(s)
@@ -76,6 +77,30 @@ theorem distinct_heading_count : headings.eraseDups.length = 40 := by decide
 theorem repeated_heading_numbers : headings.eraseDups.filter (fun x => 1 < (headings.filter (fun y => y == x)).length) = [] := by decide
 
 end ByLawa700
+
+namespace ByLawb400
+
+def headings : List String :=
+  [
+    "1", "2", "3", "4", "5", "5A", "6", "7", "8", "9",
+    "10", "11", "12", "1999",
+  ]
+
+def internalTargets : List String :=
+  [
+
+  ]
+
+def faults (xs headings : List String) : List String :=
+  xs.eraseDups.filter (fun x => !headings.contains x)
+
+theorem faults_exact : faults internalTargets headings = [] := by decide
+
+theorem distinct_heading_count : headings.eraseDups.length = 14 := by decide
+
+theorem repeated_heading_numbers : headings.eraseDups.filter (fun x => 1 < (headings.filter (fun y => y == x)).length) = [] := by decide
+
+end ByLawb400
 
 namespace ByLawc501
 
