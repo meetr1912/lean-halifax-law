@@ -16,7 +16,6 @@ This is an independent research repository. It is not an official consolidation 
 6. **Residential standards M-200 are weakest-link rules.** A 22 °C and 20 °C pair averages 21 °C yet fails s. 16 because one occupied area is below 21 °C. The hot-water band of 43-60 °C sits 39 degrees below the s. 17(7) relief-valve threshold of 99 °C.
 7. **The HRM Charter prints section 79A twice.** The main body has 453 section starts and 452 distinct numbers; the second `79A` is struck out and replaced by a bracketed `79D`. Lean proves the exact repeated list. The Charter's voting rules are modelled separately: quorum, tie-goes-negative and the two two-thirds denominators.
 8. **Traffic collisions peak at 16:00, but impaired driving peaks after dark.** Across 48,638 police-reported collisions (2018 to October 2026), 16:00 is the busiest hour (4,465) and pedestrian-involved collisions peak at 17:00 (126). The impaired-driving flag is 21.6 percent of collisions at 03:00 but 1.7 percent at 16:00. Collisions in 2020 fell 27.1 percent below 2019, then recovered.
-9. **The non-central winter parking zone is 24.4 times the central one.** Both published polygons use the same MTM 5 projection: Zone 1 is 44.7 km² and Zone 2 is 1,090.5 km². Lean proves Zone 2 is more than 24 times Zone 1.
 
 ## What is covered?
 
@@ -29,16 +28,17 @@ This is an independent research repository. It is not an official consolidation 
 | [Animal By-law A-700](https://www.halifax.ca/sites/default/files/documents/city-hall/legislation-by-laws/By-lawA-700.pdf) | s. 2(h)(iii) leash limit and s. 2(s)(iii) snake/lizard length limits. Proved: exact boundaries for "does not exceed" and "exceeding", and monotonicity. |
 | [Winter Parking Order 2026-27](https://www.halifax.ca/sites/default/files/documents/city-hall/legislation-by-laws/2026-dec-15-2027-apr-15-winter-parking-ban-regulations.pdf) | Date window and declaration gate. Proved: both endpoints inclusive, one day outside on either side, 122-day length, and that no declaration can prohibit parking outside the window. |
 | [Open data: Traffic Collisions](https://www.arcgis.com/home/item.html?id=e0293fd4721e41d7be4d7386c3c59c16) | **48,638 records** frozen 2026-12-09. Hour, year, month, injury, pedestrian, bicycle and impaired summaries in `results/traffic-collisions-summary.json`, with three SVG charts. |
-| [Open data: winter parking zones](https://data-hrm.hub.arcgis.com/) | Zone 1 (Central) and Zone 2 (Non-Central) polygons in one projection. Areas compared in `HalifaxLaw/WinterParking.lean`. |
 | Article inventories (N-200, M-200 both editions, A-700) | 19 / 53 / 32 / 40 main-body headings. Every internal reference resolves; Lean proves the exact (empty) fault lists in `HalifaxLaw/Articles.lean`. |
 
 ## Open data
 
-Halifax publishes its data at the [Data Mapping and Analytics Hub](https://data-hrm.hub.arcgis.com/). The collision snapshot is taken from the [Traffic Collisions](https://www.arcgis.com/home/item.html?id=e0293fd4721e41d7be4d7386c3c59c16) service; the two parking zones are [Zone 1](https://www.arcgis.com/home/item.html?id=236a966107a24dd3a13f1f254a5afd74) and [Zone 2](https://www.arcgis.com/home/item.html?id=ef3b5ed0b7db4517bcdbe3a1e5dd7814).
+Halifax publishes its data at the [Data Mapping and Analytics Hub](https://data-hrm.hub.arcgis.com/). The collision snapshot is taken from the [Traffic Collisions](https://www.arcgis.com/home/item.html?id=e0293fd4721e41d7be4d7386c3c59c16) service. It is used under the [Open Government Licence - Halifax](https://data-hrm.hub.arcgis.com/pages/open-data-licence): *Contains information licenced under the Open Government Licence—Halifax.*
+
+The overnight winter parking ban zone layers are **not** redistributed here: their item terms limit use to the user's own internal business and personal purposes. Their item pages are [Zone 1](https://www.arcgis.com/home/item.html?id=236a966107a24dd3a13f1f254a5afd74) and [Zone 2](https://www.arcgis.com/home/item.html?id=ef3b5ed0b7db4517bcdbe3a1e5dd7814).
 
 [![Collisions by hour](charts/collisions-by-hour.svg)](charts/collisions-by-hour.svg)
 
-[By year](charts/collisions-by-year.svg) · [By hour](charts/collisions-by-hour.svg) · [By month](charts/collisions-by-month.svg) · [Full write-up](notes/opendata-traffic-collisions.md)
+[By year](charts/collisions-by-year.svg) · [By hour](charts/collisions-by-hour.svg) · [By month](charts/collisions-by-month.svg) · [Full write-up](notes/opendata-traffic-collisions.md) · [Licence provenance](notes/opendata-licence.md)
 
 ## Reproduce the checks
 

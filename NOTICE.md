@@ -24,6 +24,20 @@ PDFs. It stores:
 derived from the Municipality's public catalogue. Rights in the underlying
 text remain with the Municipality.
 
+## Halifax open data
+
+Traffic Collisions data from the Halifax Data Mapping and Analytics Hub
+(https://data-hrm.hub.arcgis.com/) is used under the Open Government
+Licence - Halifax, version 1.0
+(https://data-hrm.hub.arcgis.com/pages/open-data-licence):
+
+> Contains information licenced under the Open Government Licence—Halifax.
+
+The analysis and Lean models built on it are this repository's own work.
+The overnight winter parking ban zone layers are not redistributed: their
+item terms limit use to the user's own internal business and personal
+purposes (see `notes/opendata-licence.md`).
+
 ## Nova Scotia statute text
 
 The Halifax Regional Municipality Charter, S.N.S. 2008, c. 39, is published

@@ -50,16 +50,6 @@ LAYERS = {
             "WEATHER_CONDITION",
         ],
     },
-    "winter-parking-zone1": {
-        "item": "https://www.arcgis.com/home/item.html?id=236a966107a24dd3a13f1f254a5afd74",
-        "url": f"{BASE}/Zone1_Central/FeatureServer/22",
-        "fields": ["REGION", "Shape__Area"],
-    },
-    "winter-parking-zone2": {
-        "item": "https://www.arcgis.com/home/item.html?id=ef3b5ed0b7db4517bcdbe3a1e5dd7814",
-        "url": f"{BASE}/Zone2_NonCentralArea/FeatureServer/23",
-        "fields": ["Id", "Shape__Area"],
-    },
 }
 
 

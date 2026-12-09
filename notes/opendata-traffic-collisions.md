@@ -56,19 +56,9 @@ Charts (generated SVG): [by year](../charts/collisions-by-year.svg),
 [by hour](../charts/collisions-by-hour.svg),
 [by month](../charts/collisions-by-month.svg).
 
-## Overnight winter parking zones
+## Not included: winter parking zone polygons
 
-Same portal, two more services:
-
-- Zone 1 (Central): https://www.arcgis.com/home/item.html?id=236a966107a24dd3a13f1f254a5afd74
-- Zone 2 (Non-Central): https://www.arcgis.com/home/item.html?id=ef3b5ed0b7db4517bcdbe3a1e5dd7814
-
-Both are in NAD83(CSRS) MTM zone 5 (metres), so the shape areas compare
-directly: Zone 1 is **44,680,337.25 m²** (44.7 km²) and Zone 2 is
-**1,090,467,348.61 m²** (1,090.5 km²), a ratio of **24.4**. The non-central
-zone is more than 24 times the central zone, which is checked in Lean in
-`HalifaxLaw/WinterParking.lean`. This is a ratio of the two zones only, not
-of the Municipality's total area.
+The two overnight parking ban zone layers are published as [Zone 1](https://www.arcgis.com/home/item.html?id=236a966107a24dd3a13f1f254a5afd74) and [Zone 2](https://www.arcgis.com/home/item.html?id=ef3b5ed0b7db4517bcdbe3a1e5dd7814). Their item terms restrict use to the user's own internal business and personal purposes, so no geometry or derived area figures are committed here. See `notes/opendata-licence.md`.
 
 ## Limits
 
