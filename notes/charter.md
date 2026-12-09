@@ -43,6 +43,12 @@ is the operative `79A (1)`.
 - `distinct_sections : sections.eraseDups.length = 452`
 - `repeated_sections : duplicates sections = ["79A"]`
 
+The cross-reference inventory in `data/charter-links.csv` (187 references)
+is audited in `HalifaxLaw/CharterLinks.lean`: the exact resolved (76
+distinct), external (20 distinct) and unresolved (0) target lists are proved,
+every status is one of the three classes, and every resolved target is proved
+to be a section printed in the inventory above.
+
 These are kernel-checked by `decide` with raised `maxRecDepth` and
 `maxHeartbeats`; the file takes about three minutes to check on first build.
 The `sections` list is generated data: the proof checks facts about the
@@ -52,5 +58,7 @@ snapshot, while `tools/charter.py` is trusted for the extraction.
 
 - Schedules are excluded: their numbering restarts and they are a separate
   context.
-- Cross-references in the Charter are not yet audited (open task H10).
 - Definitions, subsection structure and repealed markers are not modelled.
+- Statuses in the cross-reference inventory are assigned by the Python
+  parser; Lean checks their exact aggregates, not the classification of each
+  individual row.
