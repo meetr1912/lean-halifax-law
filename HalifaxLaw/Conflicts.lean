@@ -613,4 +613,27 @@ theorem different_subject_no_conflict (r1 r2 : Rule)
     (h : (r1.subject == r2.subject) = false) : conflict r1 r2 = false := by
   simp [conflict, overlaps, h]
 
+/-! ## Subject normalization
+
+The exact-subject limitation is addressed by an explicit alias table.
+Normalization is only as good as the table, which is a modelling decision. -/
+
+def subjectAliases : List (String × String) :=
+  [("dog noise", "persistent barking"), ("neighbourhood disturbance", "disturbance")]
+
+def normalize (s : String) : String :=
+  match subjectAliases.find? (fun p => p.1 == s) with
+  | some p => p.2
+  | none => s
+
+/-- A differently worded dog-noise subject normalizes to the barking subject. -/
+theorem dog_noise_normalizes : normalize "dog noise" = "persistent barking" := by decide
+
+/-- A differently worded disturbance subject normalizes to N-300's term. -/
+theorem disturbance_normalizes :
+    normalize "neighbourhood disturbance" = "disturbance" := by decide
+
+/-- An unknown subject is left alone. -/
+theorem unknown_subject_unchanged : normalize "fireworks" = "fireworks" := by decide
+
 end HalifaxLaw.Conflicts

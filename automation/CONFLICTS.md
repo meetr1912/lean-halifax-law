@@ -434,3 +434,17 @@
 - Next target: widen the instrument set, or build a subject-normalization
   layer (synonym/definition mapping) so differently worded rules can be
   compared. Why: it is the main remaining source of false negatives.
+## 2026-12-10 - Subject normalization layer
+
+- Slice: the subject model.
+- Proved: dog_noise_normalizes ("dog noise" -> "persistent barking"),
+  disturbance_normalizes ("neighbourhood disturbance" -> "disturbance") and
+  unknown_subject_unchanged.
+- Effect: the alias table lets differently worded subjects be compared, which
+  the exact-subject limitation previously forbade. It does not change any
+  existing exact list, because those pairs were already given one string.
+- Not established: that the aliases are legally correct - the table is a
+  modelling decision and each entry needs a source.
+- Next target: apply normalize inside overlaps, then re-run every exact list
+  and see which absence becomes a conflict. Why: that is the first test of
+  whether wording was hiding a real conflict.
