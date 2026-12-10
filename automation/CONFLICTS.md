@@ -570,3 +570,11 @@
 - Numbers: see data/schedule-b-sites.csv (kind column).
 - Not proved: completeness of the schedule region, or that the heuristic
   classifies every entry correctly. Those are the next bounds to tighten.
+## 2026-12-10 - Completeness bound for Schedule B
+
+- Added: outside_addresses counts address-like numbered lines outside the
+  Schedule B..C region, and HalifaxLaw/ScheduleB.lean proves
+  outside_address_count.
+- If that count is zero, no address line was left out of the region; the
+  remaining uncertainty is only the heuristic and the region boundaries.
+- Not proved: that every entry inside the region is a real vending site.

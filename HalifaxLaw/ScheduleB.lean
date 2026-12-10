@@ -74,4 +74,10 @@ theorem flag_count : addressFlags.length = 117 := by decide
 
 theorem address_count : (addressFlags.filter id).length = 108 := by decide
 
+/-- Address-like numbered lines outside the Schedule B..C region. -/
+def outsideAddresses : List String :=
+  []
+
+theorem outside_address_count : outsideAddresses.length = 0 := by decide
+
 end HalifaxLaw.ScheduleB

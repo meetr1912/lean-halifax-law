@@ -103,9 +103,24 @@ def write_csv(rows: list[dict[str, object]]) -> None:
     CSV_PATH.write_text(buffer.getvalue(), encoding="utf-8", newline="")
 
 
+def outside_addresses() -> list[str]:
+    """Address-like numbered lines outside the Schedule B..C region."""
+    lines = TEXT.read_text(encoding="utf-8").splitlines()
+    region = schedule_region(lines)
+    inside = set(range(region[0], region[1])) if region else set()
+    return [
+        m.group(2).strip()
+        for index, line in enumerate(lines)
+        if index not in inside
+        and (m := ENTRY_RE.match(line))
+        and is_address(m.group(2))
+    ]
+
+
 def generate_lean(rows: list[dict[str, object]]) -> None:
     addresses = [str(row["address"]) for row in rows]
     flags = ["true" if row["kind"] == "address" else "false" for row in rows]
+    outside = outside_addresses()
     lines = [
         "import Std",
         "",
@@ -140,6 +155,12 @@ def generate_lean(rows: list[dict[str, object]]) -> None:
         f"theorem flag_count : addressFlags.length = {len(flags)} := by decide",
         "",
         f"theorem address_count : (addressFlags.filter id).length = {flags.count('true')} := by decide",
+        "",
+        "/-- Address-like numbered lines outside the Schedule B..C region. -/",
+        "def outsideAddresses : List String :=",
+        "  [" + ", ".join('"' + a.replace('"', '\\"') + '"' for a in outside) + "]",
+        "",
+        f"theorem outside_address_count : outsideAddresses.length = {len(outside)} := by decide",
         "",
         "end HalifaxLaw.ScheduleB",
         "",
