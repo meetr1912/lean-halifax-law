@@ -539,4 +539,18 @@ theorem required_prohibition_conflicts (r1 r2 : Rule)
     (h : overlaps r1 r2 = true) : conflict r1 r2 = true := by
   simp [conflict, modalityConflict, h1, h2, h]
 
+/-- A rule never conflicts with itself. -/
+theorem no_self_rule_conflict (r : Rule) : conflict r r = false :=
+  same_modality_no_conflict r r rfl
+
+/-- The corollary on the real N-200 fireworks rule. -/
+theorem fireworks_no_self :
+    conflict fireworksProhibition fireworksProhibition = false :=
+  no_self_rule_conflict _
+
+/-- The corollary on the real Winter Parking prohibition. -/
+theorem winter_no_self :
+    conflict winterProhibition winterProhibition = false :=
+  no_self_rule_conflict _
+
 end HalifaxLaw.Conflicts

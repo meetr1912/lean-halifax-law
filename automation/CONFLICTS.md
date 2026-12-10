@@ -378,3 +378,13 @@
   Municipal Conflict of Interest Act provisions incorporated by Charter
   s. 18(2). Why: the model now covers the taxonomy; the missing ingredient
   is a real opposite-modality pair it has not seen.
+## 2026-12-10 - A rule never conflicts with itself
+
+- Slice: the self-pair, on the real fireworks and winter-parking rules.
+- Proved: no_self_rule_conflict (corollary of same_modality_no_conflict),
+  fireworks_no_self, winter_no_self.
+- Proved absence: self-conflict is impossible by this predicate.
+- Not established: anything about distinct rules.
+- Next target: widen the corpus, or the Municipal Conflict of Interest Act
+  incorporated by Charter s. 18(2). Why: the model's taxonomy is complete;
+  only new source material can produce a new kind of finding.
