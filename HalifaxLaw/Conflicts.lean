@@ -771,4 +771,48 @@ theorem vending_and_winter_days_disjoint (d : Nat) :
   simp only [vendingDay] at hv
   rcases hw with h | h <;> omega
 
+/-! ## A place dimension
+
+`Rule` has no place, so the C-501 site overlap could not be expressed.
+`PlacedRule` wraps a rule with a place. A place named "municipality" is
+municipality-wide and overlaps every place; otherwise places must match.
+This is a model choice, not a legal definition of location. -/
+
+structure PlacedRule where
+  rule : Rule
+  place : String
+  deriving DecidableEq, Repr
+
+def placeOverlaps (p1 p2 : String) : Bool :=
+  p1 == p2 || p1 == "municipality" || p2 == "municipality"
+
+def placedConflict (r1 r2 : PlacedRule) : Bool :=
+  placeOverlaps r1.place r2.place && conflict r1.rule r2.rule
+
+/-- A municipality-wide rule overlaps every place. -/
+theorem municipality_overlaps (p : String) : placeOverlaps "municipality" p = true := by
+  simp [placeOverlaps]
+
+/-- Different, non-municipality places never conflict. -/
+theorem different_place_no_conflict (r1 r2 : PlacedRule)
+    (h : placeOverlaps r1.place r2.place = false) : placedConflict r1 r2 = false := by
+  simp [placedConflict, h]
+
+def c501PermissionOnStreet : PlacedRule :=
+  { rule := c501StreetVendingPermission, place := "street" }
+
+def c501BicycleOnStreet : PlacedRule :=
+  { rule := c501BicycleWagonSaleProhibition, place := "street" }
+
+def c501PermissionInPark : PlacedRule :=
+  { rule := c501StreetVendingPermission, place := "park" }
+
+/-- On a street the two C-501 rules conflict, place included. -/
+theorem c501_placed_conflict :
+    placedConflict c501PermissionOnStreet c501BicycleOnStreet = true := by decide
+
+/-- A park permission does not conflict with a street prohibition. -/
+theorem c501_park_vs_street_no_conflict :
+    placedConflict c501PermissionInPark c501BicycleOnStreet = false := by decide
+
 end HalifaxLaw.Conflicts

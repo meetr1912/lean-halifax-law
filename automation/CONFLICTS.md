@@ -601,3 +601,17 @@
   dimension the Rule type does not have.
 - Next target: add a place field to the rule model (a larger change), or
   return to an instrument pair with opposite modalities.
+## 2026-12-10 - Place dimension added
+
+- Model: PlacedRule wraps a Rule with a place; placeOverlaps treats
+  "municipality" as overlapping everywhere, otherwise requires equality.
+- Proved: municipality_overlaps, different_place_no_conflict,
+  c501_placed_conflict (the C-501 pair on a street) and
+  c501_park_vs_street_no_conflict.
+- This expresses the site question the old Rule could not: the C-501 overlap
+  holds at street sites, and a park permission does not conflict with a
+  street prohibition.
+- Not established: that the string places match the real Schedule B sites;
+  each site would need its own place value.
+- Next target: assign each extracted Schedule B site a place and compute the
+  placed conflict list over all of them.
