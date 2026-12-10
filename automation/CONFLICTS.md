@@ -695,3 +695,11 @@
 - Not established: the dropped placed-conflict corollary, still open.
 - Next target: retry that corollary with explicit unfolding of the placed
   rule, or take a fresh instrument pair.
+## 2026-12-10 - Street place instance
+
+- Proved: street_overlaps_itself, the instance of street_place_overlaps at
+  "street".
+- Still open: the placed-conflict corollary dropped two runs ago.
+- Next target: prove that corollary with the placed rule unfolded first
+  (c501BicycleOnStreet, placeOverlaps, placedConflict), or move to a fresh
+  instrument pair.

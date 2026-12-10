@@ -855,4 +855,8 @@ theorem street_place_overlaps (p : String) (h : p = "street") :
 theorem municipality_overlaps_right (p : String) : placeOverlaps p "municipality" = true := by
   simp [placeOverlaps]
 
+/-- The street place overlaps itself, as the general lemma says. -/
+theorem street_overlaps_itself : placeOverlaps "street" "street" = true :=
+  street_place_overlaps "street" rfl
+
 end HalifaxLaw.Conflicts
