@@ -654,3 +654,14 @@
 - Not proved: that the heuristic is right for every address. It is a
   documented heuristic; "South Park" style names are handled by testing the
   street suffix first.
+## 2026-12-10 - Hand-check judgments as tests
+
+- Added tools/test_schedule_b.py: the place judgments for the two real sites
+  (Black Rock Beach parking lot -> park; Spring Garden Rd between South Park
+  -> street, because the street suffix wins) and the prose/repealed cases are
+  now unit tests, along with is_address cases.
+- Proved: nothing new in Lean; this locks the heuristic's intended behaviour.
+- Not established: that every one of the 108 street sites is right. The tests
+  cover the known edge cases only.
+- Next target: spot-check a random sample of the remaining entries by hand and
+  add each surprising one as a test.
