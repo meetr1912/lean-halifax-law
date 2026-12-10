@@ -756,4 +756,19 @@ theorem scheduleB_example_designated : scheduleBExample.designated = true := rfl
 /-- The transcribed example is a street address. -/
 theorem scheduleB_example_nonempty : scheduleBExample.address ≠ "" := by decide
 
+/-- Non-leap day-of-year interval for the vending season: May 1 (121) to
+October 31 (304). -/
+def vendingDay (d : Nat) : Prop := 121 ≤ d ∧ d ≤ 304
+
+/-- The winter order wraps the year end: December 15 (349) onward, or up to
+April 15 (105) of the following year. -/
+def winterDay (d : Nat) : Prop := 349 ≤ d ∨ d ≤ 105
+
+/-- No day of the year is both a vending day and a winter-ban day. -/
+theorem vending_and_winter_days_disjoint (d : Nat) :
+    vendingDay d → winterDay d → False := by
+  intro hv hw
+  simp only [vendingDay] at hv
+  rcases hw with h | h <;> omega
+
 end HalifaxLaw.Conflicts

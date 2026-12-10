@@ -590,3 +590,14 @@
   outside_address_count) in HalifaxLaw/ScheduleB.lean.
 - Not proved: that the heuristic is right for every entry; "Repealed" entries
   are excluded from sites but still counted in the raw entry list.
+## 2026-12-10 - Day-level seasonal separation
+
+- Slice: C-501 vending season against the winter parking ban, at day level.
+- Proved: vending_and_winter_days_disjoint - vending May 1-Oct 31 (days
+  121-304) and the ban Dec 15-Apr 15 (349+ or <=105) share no day.
+- This strengthens the month-level result. Day numbers assume a non-leap
+  year; the ban's wrap is modelled as a disjunction.
+- Not established: any site-level coincidence, which needs a place
+  dimension the Rule type does not have.
+- Next target: add a place field to the rule model (a larger change), or
+  return to an instrument pair with opposite modalities.
