@@ -281,3 +281,14 @@
   which provision prevails, or any court outcome.
 - Next target: a by-law against the Charter's dangerous-premises powers.
   Why: it is the only remaining higher-order pair not yet modelled.
+## 2026-12-10 - Fireworks conflict derived from the general theorem
+
+- Slice: the same N-200 fireworks prohibition/exemption pair.
+- Proved: fireworks_conflict_via_general - the concrete conflict follows
+  from prohibition_exempt_conflicts, not only from whole-term evaluation.
+  This ties the real-data result to the general lemma.
+- Proved absence: nothing new; the conflict was already established.
+- Not established: which provision prevails or any court outcome.
+- Next target: a by-law against the Charter's dangerous-premises powers.
+  It needs a longer read of the Charter, which this run did not have room
+  for; it is the last higher-order pair.

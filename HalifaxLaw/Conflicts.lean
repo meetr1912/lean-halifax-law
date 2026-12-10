@@ -454,4 +454,10 @@ theorem fireworks_conflict :
 theorem fireworks_slice_exact :
     conflictPairs [fireworksProhibition, festiveFireworksExemption] = [(0, 1)] := by decide
 
+/-- The same fireworks conflict, derived from the general theorem rather
+than by evaluating the whole term. -/
+theorem fireworks_conflict_via_general :
+    conflict fireworksProhibition festiveFireworksExemption = true :=
+  prohibition_exempt_conflicts _ _ rfl rfl (by decide)
+
 end HalifaxLaw.Conflicts
