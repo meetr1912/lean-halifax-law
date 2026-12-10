@@ -1,6 +1,11 @@
 {
   "proved": [
     {
+      "slice": "HRM Charter s. 18(2) voting duty vs Municipal Conflict of Interest Act s. 6(1)(c) abstention",
+      "theorem": "HalifaxLaw.Conflicts.charter_mcia_slice_exact",
+      "result": "conflictPairs = [(0, 1)] - the real required/prohibited pair"
+    },
+    {
       "slice": "N-200 construction prohibition vs s. 4(2)(c) construction exemption",
       "theorem": "HalifaxLaw.Conflicts.emergency_slice_exact",
       "result": "conflictPairs = [(0, 1), (0, 2)]"

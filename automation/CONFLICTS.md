@@ -458,3 +458,11 @@
   yet, and a made-up pair would be a fake finding.
 - Next target: find a sourced alias pair, i.e. two real provisions that name
   one conduct in different words, then re-run the exact lists with normalize.
+## 2026-12-10 - Real Charter/MCIA pair added to the report
+
+- Slice: none new. The published summary now includes the real
+  required/prohibited pair: Charter s. 18(2) against MCIA s. 6(1)(c).
+- No new theorem: the alias test needs a sourced differently-worded pair
+  with opposite modalities, and the corpus has none.
+- Next target: add instruments until such a pair exists, or normalize inside
+  overlaps once it does.
