@@ -224,3 +224,17 @@
 - Next target: N-300 Nuisance (not yet cached) against N-200, or a
   building/fire by-law against the Charter. Why: a real opposite-modality
   pair outside N-200 and Winter Parking is still missing.
+## 2026-12-09 - N-300 Nuisance against N-200 Noise
+
+- Slice: N-300 s. 11 penalty ($100-$1,000) against N-200 s. 8(1) first tier
+  ($300-$10,000). N-300 was downloaded and added to the article inventory.
+- Proved in HalifaxLaw/Conflicts.lean:
+  - nuisance_and_noise_overlap: the two ranges are not disjoint.
+  - five_hundred_in_both: a $500 fine lies inside both ranges.
+- Proved absence: no disjoint-range conflict; the amount cannot identify the
+  instrument.
+- Not established: that the same conduct falls under both by-laws, or which
+  one applies.
+- Next target: read N-300's street-nuisance prohibition (Part 1) against
+  N-200's general prohibition (s. 3(1)). Why: both are open-ended
+  prohibitions and may name the same conduct.

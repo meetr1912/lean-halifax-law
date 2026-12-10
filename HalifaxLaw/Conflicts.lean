@@ -371,4 +371,23 @@ theorem same_modality_no_conflict (r1 r2 : Rule) (h : r1.modality = r2.modality)
     cases r2.modality <;> rfl
   simp [conflict, hm]
 
+/-! ## N-300 against N-200
+
+N-300 s. 11: "Every person who violates the provisions of this Part shall be
+liable to a penalty of not less than One Hundred Dollars ($100.00) dollars
+and not exceeding One Thousand Dollars ($1,000.00)". Amounts are cents. -/
+
+def nuisance11 : PenaltyRule :=
+  { provision := "N-300 s. 11", conduct := "nuisance offence",
+    fine := { lower := 10000, upper := 100000 } }
+
+/-- The N-300 range and the N-200 first tier overlap. -/
+theorem nuisance_and_noise_overlap :
+    FineRange.disjoint nuisance11 noiseFirst = false := by decide
+
+/-- A $500 fine lies inside both instruments' ranges. -/
+theorem five_hundred_in_both :
+    nuisance11.fine.lower ≤ 50000 ∧ 50000 ≤ nuisance11.fine.upper ∧
+    noiseFirst.fine.lower ≤ 50000 ∧ 50000 ≤ noiseFirst.fine.upper := by decide
+
 end HalifaxLaw.Conflicts

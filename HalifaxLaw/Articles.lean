@@ -19,6 +19,7 @@ fault lists a lower bound.
 -- by-lawc-501: 43 headings, 8 internal refs, 0 fault(s)
 -- by-lawm-200: 53 headings, 1 internal refs, 0 fault(s)
 -- by-lawn-200: 19 headings, 10 internal refs, 0 fault(s)
+-- by-lawn-300: 19 headings, 4 internal refs, 0 fault(s)
 -- by-lawo-109: 13 headings, 4 internal refs, 0 fault(s)
 -- by-lawp-1200: 80 headings, 7 internal refs, 0 fault(s)
 
@@ -204,6 +205,30 @@ theorem distinct_heading_count : headings.eraseDups.length = 15 := by decide
 theorem repeated_heading_numbers : headings.eraseDups.filter (fun x => 1 < (headings.filter (fun y => y == x)).length) = ["2", "3", "6", "7"] := by decide
 
 end ByLawn200
+
+namespace ByLawn300
+
+def headings : List String :=
+  [
+    "1", "2", "3", "4", "3A", "3B", "5", "6", "7", "8",
+    "9", "10", "11", "12", "12A", "12B", "12C", "12D", "13",
+  ]
+
+def internalTargets : List String :=
+  [
+    "6", "8", "6", "2",
+  ]
+
+def faults (xs headings : List String) : List String :=
+  xs.eraseDups.filter (fun x => !headings.contains x)
+
+theorem faults_exact : faults internalTargets headings = [] := by decide
+
+theorem distinct_heading_count : headings.eraseDups.length = 19 := by decide
+
+theorem repeated_heading_numbers : headings.eraseDups.filter (fun x => 1 < (headings.filter (fun y => y == x)).length) = [] := by decide
+
+end ByLawn300
 
 namespace ByLawo109
 
