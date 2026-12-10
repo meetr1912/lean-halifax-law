@@ -708,4 +708,10 @@ theorem c501_vending_slice_exact :
     conflictPairs [c501StreetVendingPermission, c501BicycleWagonSaleProhibition] =
       [(0, 1)] := by decide
 
+/-- The normalized predicate agrees on the real pair: the subjects are
+already the same string, so normalization changes nothing here. -/
+theorem c501_normalized_conflict :
+    normalizedConflict c501StreetVendingPermission c501BicycleWagonSaleProhibition =
+      true := by decide
+
 end HalifaxLaw.Conflicts

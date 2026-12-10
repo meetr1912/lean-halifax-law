@@ -504,3 +504,14 @@
   not parked curbside, which rule prevails, or any court outcome.
 - Next target: read Schedule B and the s. 37(2) site criteria to see whether
   designated sites are ever on streets, which would make the overlap concrete.
+## 2026-12-10 - C-501 conflict under normalization
+
+- Proved: c501_normalized_conflict - the normalized predicate agrees with
+  the exact one on the C-501 vending pair, because both subjects are already
+  "street vending". Normalization adds nothing here; it matters only for
+  differently worded pairs.
+- Schedule B: referenced at lines 355, 588, 610, 717, 782 and 819 of the
+  extracted text. Whether designated sites are on streets needs the schedule
+  itself, which was not read in this run.
+- Next target: read Schedule B and s. 37(2), then decide whether the
+  bicycle-wagon overlap is concrete.
