@@ -644,3 +644,13 @@
   site count. It needs its own tested change, not a tail-end edit.
 - Why this matters: it is the last step needed to turn Schedule B's 117
   entries into a site-level conflict number.
+## 2026-12-10 - Per-site places
+
+- Change: tools/schedule_b.py now has place_of (street suffix wins, then a
+  park mention, else other) and HalifaxLaw/ScheduleB.lean proves place_count,
+  street_site_count and park_site_count.
+- The street count is the number of Schedule B sites where the C-501
+  bicycle-wagon prohibition (street) concretely meets the vending permission.
+- Not proved: that the heuristic is right for every address. It is a
+  documented heuristic; "South Park" style names are handled by testing the
+  street suffix first.

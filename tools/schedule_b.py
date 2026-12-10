@@ -51,6 +51,24 @@ def is_address(text: str) -> bool:
     return STREET_RE.search(stripped) is not None
 
 
+def place_of(text: str) -> str:
+    """Street suffix wins, then a park mention, else other.
+
+    Street names can contain "Park" (South Park), so the street test runs
+    first. This is a heuristic, not a legal definition of location.
+    """
+    if re.search(
+        r"(?i)\b(rd|st|road|street|drive|avenue|ave|lane|boulevard|blvd|way|court"
+        r"|place|terrace|parkway|highway|hwy|trail|circle|crescent|close|gate|row"
+        r"|square|esplanade)\b",
+        text,
+    ):
+        return "street"
+    if re.search(r"(?i)\bpark\b", text):
+        return "park"
+    return "other"
+
+
 def numbered_runs(lines: list[str]) -> list[list[tuple[int, str]]]:
     runs: list[list[tuple[int, str]]] = []
     current: list[tuple[int, str]] = []
@@ -133,6 +151,7 @@ def outside_addresses() -> list[str]:
 def generate_lean(rows: list[dict[str, object]]) -> None:
     addresses = [str(row["address"]) for row in rows]
     flags = ["true" if row["kind"] == "address" else "false" for row in rows]
+    places = [place_of(str(row["address"])) for row in rows]
     outside = outside_addresses()
     lines = [
         "import Std",
@@ -168,6 +187,21 @@ def generate_lean(rows: list[dict[str, object]]) -> None:
         f"theorem flag_count : addressFlags.length = {len(flags)} := by decide",
         "",
         f"theorem address_count : (addressFlags.filter id).length = {flags.count('true')} := by decide",
+        "",
+        "/-- One place per site: street, park or other. -/",
+        "def sitePlaces : List String :=",
+        "  [",
+    ]
+    for index in range(0, len(places), 12):
+        lines.append("    " + ", ".join(f'\"{p}\"' for p in places[index:index + 12]) + ",")
+    lines += [
+        "  ]",
+        "",
+        f"theorem place_count : sitePlaces.length = {len(places)} := by decide",
+        "",
+        f"theorem street_site_count : (sitePlaces.filter (· == \"street\")).length = {places.count('street')} := by decide",
+        "",
+        f"theorem park_site_count : (sitePlaces.filter (· == \"park\")).length = {places.count('park')} := by decide",
         "",
         "/-- Address-like numbered lines outside the Schedule B..C region. -/",
         "def outsideAddresses : List String :=",

@@ -74,6 +74,27 @@ theorem flag_count : addressFlags.length = 117 := by decide
 
 theorem address_count : (addressFlags.filter id).length = 110 := by decide
 
+/-- One place per site: street, park or other. -/
+def sitePlaces : List String :=
+  [
+    "other", "other", "other", "street", "street", "street", "street", "street", "street", "other", "street", "street",
+    "street", "park", "street", "street", "street", "other", "street", "other", "other", "street", "street", "street",
+    "street", "street", "street", "street", "street", "street", "park", "street", "street", "street", "street", "street",
+    "street", "street", "street", "street", "street", "street", "street", "street", "street", "street", "street", "street",
+    "street", "street", "street", "street", "street", "street", "street", "street", "street", "street", "street", "street",
+    "street", "street", "street", "street", "street", "street", "street", "street", "street", "street", "street", "street",
+    "street", "street", "street", "street", "street", "street", "street", "street", "street", "street", "street", "street",
+    "street", "street", "street", "street", "street", "street", "street", "street", "street", "street", "street", "street",
+    "street", "street", "street", "street", "street", "street", "street", "street", "street", "street", "street", "street",
+    "street", "street", "street", "street", "street", "street", "street", "street", "street",
+  ]
+
+theorem place_count : sitePlaces.length = 117 := by decide
+
+theorem street_site_count : (sitePlaces.filter (· == "street")).length = 108 := by decide
+
+theorem park_site_count : (sitePlaces.filter (· == "park")).length = 2 := by decide
+
 /-- Address-like numbered lines outside the Schedule B..C region. -/
 def outsideAddresses : List String :=
   []
