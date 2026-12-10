@@ -34,6 +34,13 @@ class PlaceTests(unittest.TestCase):
     def test_prose_line_is_other(self):
         self.assertEqual(schedule_b.place_of("A newspaper box shall:"), "other")
 
+    def test_footnote_marker_still_street(self):
+        # "*" marks sites where the box must sit behind the sidewalk.
+        self.assertEqual(
+            schedule_b.place_of("Dresden Row, East Side, 34 metres North of Spring Garden Road *"),
+            "street",
+        )
+
 
 class AddressTests(unittest.TestCase):
     def test_repealed_is_not_address(self):

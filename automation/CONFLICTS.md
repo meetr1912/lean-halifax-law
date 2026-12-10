@@ -665,3 +665,16 @@
   cover the known edge cases only.
 - Next target: spot-check a random sample of the remaining entries by hand and
   add each surprising one as a test.
+## 2026-12-10 - Hand sample of the classified entries
+
+- Sample: every step-th entry of data/schedule-b-sites.csv (12 rows).
+  All 10 sampled address rows are genuine street locations (Grafton Street,
+  Barrington Street, Wyse Road, Agricola Street, Robie Street, Beaverbank
+  Road, Waverley Rd, Old Sambro Road, ...), and both sampled "other" rows are
+  a prose paragraph and a Repealed marker.
+- Added test: the footnote asterisk on designated sites does not change the
+  classification.
+- Not established: the full list. The sample is 12 of 117.
+- Next target: keep sampling, or move to a fresh instrument pair; the
+  Schedule B layer now has a count, a completeness bound, a place split and
+  pinned edge cases.
