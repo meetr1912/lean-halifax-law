@@ -388,3 +388,14 @@
 - Next target: widen the corpus, or the Municipal Conflict of Interest Act
   incorporated by Charter s. 18(2). Why: the model's taxonomy is complete;
   only new source material can produce a new kind of finding.
+## 2026-12-10 - Remaining consistent modality pairs
+
+- Slice: the modality table.
+- Proved: required_permission_no_conflict ("you must" with "you may") and
+  permitted_exempt_no_conflict.
+- Together with same_modality_no_conflict, every non-conflicting modality
+  pair now has a general theorem; the conflicting pairs have theirs.
+- Not established: anything about instruments; this completes the model.
+- Next target: with the taxonomy complete, only new source material can add
+  a finding: widen the corpus or read the Municipal Conflict of Interest Act
+  incorporated by Charter s. 18(2).

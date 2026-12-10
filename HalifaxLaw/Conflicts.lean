@@ -553,4 +553,16 @@ theorem winter_no_self :
     conflict winterProhibition winterProhibition = false :=
   no_self_rule_conflict _
 
+/-- A requirement and a permission are consistent ("you must" and "you may"). -/
+theorem required_permission_no_conflict (r1 r2 : Rule)
+    (h1 : r1.modality = .required) (h2 : r2.modality = .permitted) :
+    conflict r1 r2 = false := by
+  simp [conflict, modalityConflict, h1, h2]
+
+/-- A permission and an exemption are consistent. -/
+theorem permitted_exempt_no_conflict (r1 r2 : Rule)
+    (h1 : r1.modality = .permitted) (h2 : r2.modality = .exempt) :
+    conflict r1 r2 = false := by
+  simp [conflict, modalityConflict, h1, h2]
+
 end HalifaxLaw.Conflicts
