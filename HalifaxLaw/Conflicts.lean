@@ -429,4 +429,29 @@ theorem five_hundred_in_both_disturbance_penalties :
     nuisance4.fine.lower ≤ 50000 ∧ 50000 ≤ nuisance4.fine.upper ∧
     noiseFirst.fine.lower ≤ 50000 ∧ 50000 ≤ noiseFirst.fine.upper := by decide
 
+/-! ## Fireworks: all-times prohibition against the festive exemption
+
+Schedule A Part 2 item 1 prohibits "the detonation of fireworks or explosive
+devices not used in construction or quarrying" at all times. s. 4(2)(a)
+says the by-law does not apply on the days listed in Schedule "B" to sound
+in connection with traditional, festive or religious activities. Schedule B
+lists Canada Day, Natal Day, New Year's Eve and Recognized Religious
+Holidays. The exemption is modelled as day-long. -/
+
+def fireworksProhibition : Rule :=
+  { instrument := "N-200", provision := "Schedule A Part 2 item 1",
+    modality := .prohibited, subject := "fireworks", start := 0, stop := 1440 }
+
+def festiveFireworksExemption : Rule :=
+  { instrument := "N-200", provision := "s. 4(2)(a) with Schedule B",
+    modality := .exempt, subject := "fireworks", start := 0, stop := 1440 }
+
+/-- The all-times prohibition and the festive exemption conflict. -/
+theorem fireworks_conflict :
+    conflict fireworksProhibition festiveFireworksExemption = true := by decide
+
+/-- The exact pair list for the fireworks slice. -/
+theorem fireworks_slice_exact :
+    conflictPairs [fireworksProhibition, festiveFireworksExemption] = [(0, 1)] := by decide
+
 end HalifaxLaw.Conflicts

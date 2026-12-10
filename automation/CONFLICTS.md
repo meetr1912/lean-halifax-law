@@ -266,3 +266,18 @@
   officer would lay, or any court outcome.
 - Next target: a by-law against the Charter's dangerous-premises powers, or
   the fireworks prohibition against another instrument that permits them.
+## 2026-12-10 - Fireworks: all-times prohibition against the festive exemption
+
+- Slice inside N-200: Schedule A Part 2 item 1 (detonation of fireworks,
+  prohibited at all times) against s. 4(2)(a) with Schedule B (by-law does
+  not apply on Canada Day, Natal Day, New Year's Eve and Recognized Religious
+  Holidays for festive activities).
+- Proved: fireworks_conflict (the two rules conflict) and
+  fireworks_slice_exact (conflictPairs = [(0, 1)]).
+- This is a real rule-level conflict inside one instrument: the exemption
+  carves out days the prohibition covers all day. Normal exception design,
+  but now explicit.
+- Not established: whether the exemption really covers private fireworks,
+  which provision prevails, or any court outcome.
+- Next target: a by-law against the Charter's dangerous-premises powers.
+  Why: it is the only remaining higher-order pair not yet modelled.
