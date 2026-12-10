@@ -688,3 +688,10 @@
   as c501_placed_conflict.
 - Next target: a fresh instrument pair, or a proof of the dropped corollary
   with the definitions unfolded explicitly.
+## 2026-12-10 - Municipality overlap from the right
+
+- Proved: municipality_overlaps_right - a municipality-wide rule overlaps
+  every place from either side, completing the left-side lemma.
+- Not established: the dropped placed-conflict corollary, still open.
+- Next target: retry that corollary with explicit unfolding of the placed
+  rule, or take a fresh instrument pair.

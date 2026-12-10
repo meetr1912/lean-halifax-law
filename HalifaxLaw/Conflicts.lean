@@ -851,4 +851,8 @@ theorem street_place_overlaps (p : String) (h : p = "street") :
   subst h
   simp [placeOverlaps]
 
+/-- A municipality-wide rule overlaps every place from either side. -/
+theorem municipality_overlaps_right (p : String) : placeOverlaps p "municipality" = true := by
+  simp [placeOverlaps]
+
 end HalifaxLaw.Conflicts
