@@ -180,3 +180,17 @@
   cross-instrument class), or model the 30-minute cap against the 5-hour
   prohibition window. Why: the cap is a numeric threshold that can be
   checked exactly.
+## 2026-12-09 - Loading cap against the ban window
+
+- Slice: Winter Parking Order s. 8(c) 30-minute cap against the s. 6
+  1:00-6:00 a.m. prohibition (300 minutes).
+- Proved: loading_cap_fraction (ten maximal stops equal the ban window) and
+  loading_cap_less_than_ban (one stop is shorter).
+- Reading: the exception cannot swallow the prohibition in one stop, but it
+  is not bounded across stops; the order does not say whether consecutive
+  stops may chain. That gap is recorded, not resolved.
+- Not established: whether chained stops are lawful, or how an officer
+  would treat them.
+- Next target: a Charter power against a by-law duty, the last
+  cross-instrument class. Why: it is the only remaining rule pair with a
+  higher-order authority on one side.

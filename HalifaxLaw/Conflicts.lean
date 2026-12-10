@@ -332,4 +332,13 @@ theorem winter_loading_conflicts :
 theorem winter_slice_exact :
     conflictPairs [winterProhibition, winterLoadingExemption] = [(0, 1)] := by decide
 
+/-- The 30-minute loading cap is exactly one tenth of the five-hour ban:
+ten maximal stops would fill the whole prohibition window. -/
+theorem loading_cap_fraction :
+    10 * 30 = winterProhibition.stop - winterProhibition.start := by decide
+
+/-- A single maximal loading stop covers less than the ban window. -/
+theorem loading_cap_less_than_ban :
+    30 < winterProhibition.stop - winterProhibition.start := by decide
+
 end HalifaxLaw.Conflicts
