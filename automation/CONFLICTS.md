@@ -492,3 +492,15 @@
   rules.
 - Next target: read C-501 ss. 30-35 fully and model the vending permission
   against the s. 33 street-sale prohibition - a same-instrument opposite pair.
+## 2026-12-10 - C-501: designated-site permission against bicycle-wagon street rule
+
+- Slice: C-501 s. 37(1) (vending permitted at sites designated by Council and
+  set out in Schedule B) against s. 32(3) (bicycle wagon shall not make a
+  sale on any street except where parked curbside).
+- Proved: c501_vending_conflict and c501_vending_slice_exact ([(0, 1)]).
+- Reading: both are modelled as "street vending". s. 32(3) is specific to
+  bicycle wagons, s. 37(1) general; that difference is not encoded.
+- Not established: whether a designated site can be used by a bicycle wagon
+  not parked curbside, which rule prevails, or any court outcome.
+- Next target: read Schedule B and the s. 37(2) site criteria to see whether
+  designated sites are ever on streets, which would make the overlap concrete.

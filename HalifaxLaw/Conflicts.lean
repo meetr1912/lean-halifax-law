@@ -679,4 +679,33 @@ theorem normalization_preserves_guard (r1 r2 : Rule)
     normalizedConflict r1 r2 = false := by
   simp [normalizedConflict, normalizedOverlaps, h]
 
+/-! ## C-501: designated-site permission against the bicycle-wagon street rule
+
+* s. 37(1): "The sites at which vending is permitted are those designated
+  from time to time by Council and set out in Schedule B to this By-law."
+* s. 32(3): a person vending from a bicycle wagon "shall not ... make a sale
+  on any street except where the bicycle wagon is parked curbside."
+
+Both are modelled with the subject "street vending". s. 32(3) is specific to
+bicycle wagons while s. 37(1) is general; that difference is a reading this
+model does not encode. -/
+
+def c501StreetVendingPermission : Rule :=
+  { instrument := "C-501", provision := "s. 37(1)", modality := .permitted,
+    subject := "street vending", start := 0, stop := 1440 }
+
+def c501BicycleWagonSaleProhibition : Rule :=
+  { instrument := "C-501", provision := "s. 32(3)", modality := .prohibited,
+    subject := "street vending", start := 0, stop := 1440 }
+
+/-- The designated-site permission and the bicycle-wagon street prohibition
+conflict at the rule level. -/
+theorem c501_vending_conflict :
+    conflict c501StreetVendingPermission c501BicycleWagonSaleProhibition = true := by decide
+
+/-- The exact pair list for the slice. -/
+theorem c501_vending_slice_exact :
+    conflictPairs [c501StreetVendingPermission, c501BicycleWagonSaleProhibition] =
+      [(0, 1)] := by decide
+
 end HalifaxLaw.Conflicts
