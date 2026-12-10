@@ -815,4 +815,16 @@ theorem c501_placed_conflict :
 theorem c501_park_vs_street_no_conflict :
     placedConflict c501PermissionInPark c501BicycleOnStreet = false := by decide
 
+/-- The bicycle-wagon prohibition, read as municipality-wide, overlaps the
+street place of every designated site. -/
+def c501BicycleMunicipal : PlacedRule :=
+  { rule := c501BicycleWagonSaleProhibition, place := "municipality" }
+
+theorem c501_bicycle_overlaps_street :
+    placeOverlaps c501BicycleMunicipal.place c501PermissionOnStreet.place = true := by decide
+
+/-- And it still conflicts with the street permission, since the rules conflict. -/
+theorem c501_bicycle_municipal_conflict :
+    placedConflict c501PermissionOnStreet c501BicycleMunicipal = true := by decide
+
 end HalifaxLaw.Conflicts

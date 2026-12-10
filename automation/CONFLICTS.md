@@ -615,3 +615,14 @@
   each site would need its own place value.
 - Next target: assign each extracted Schedule B site a place and compute the
   placed conflict list over all of them.
+## 2026-12-10 - Municipality-wide rule against site places
+
+- Proved: c501_bicycle_overlaps_street (a municipality-wide place overlaps
+  a street site's place) and c501_bicycle_municipal_conflict (it still
+  conflicts with the street permission).
+- Consequence for the site-by-site list: a municipality-wide prohibition
+  overlaps every site place, so a per-site list would only repeat the
+  address count already proved (110 address-like, 7 non-sites). It would add
+  no information until each site gets a distinct place value.
+- Next target: assign per-site places (park, terminal, street) from the
+  address text, then count the sites where the conflict concretely holds.
