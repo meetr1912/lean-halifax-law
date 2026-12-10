@@ -162,3 +162,21 @@
   loading exception against the s. 6 overnight prohibition) or a Charter
   power against a by-law duty. Why: a second real prohibition/permission pair
   tests whether the pattern repeats outside N-200.
+## 2026-12-09 - Winter Parking Order: prohibition against loading exception
+
+- Slice: s. 6 overnight parking prohibition (1:00-6:00 a.m.) against s. 8(c)
+  commercial loading exception (stop not to exceed 30 minutes).
+- Proved in HalifaxLaw/Conflicts.lean:
+  - prohibition_exempt_conflicts: general, prohibition + exemption of one
+    subject at overlapping times conflict.
+  - winter_loading_conflicts: the two rules conflict.
+  - winter_slice_exact: conflictPairs [...] = [(0, 1)].
+- The conflict is real at the rule level: the exception carves out conduct
+  the prohibition covers. That is how exceptions normally work; the proof
+  shows the overlap is explicit, not that anything is wrong.
+- Not established: whether a given stop qualifies, which rule an enforcement
+  officer applies, or any court outcome.
+- Next target: a Charter power against a by-law duty (the only remaining
+  cross-instrument class), or model the 30-minute cap against the 5-hour
+  prohibition window. Why: the cap is a numeric threshold that can be
+  checked exactly.

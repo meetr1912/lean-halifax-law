@@ -301,4 +301,35 @@ theorem emergency_slice_exact :
         [constructionProhibition, constructionExemption, emergencyConstructionPermission] =
       [(0, 1), (0, 2)] := by decide
 
+/-! ## Winter Parking Order: prohibition against its loading exception
+
+s. 6 bans unattended parking on a highway between 1:00 a.m. and 6:00 a.m.
+during a Special Condition Day. s. 8(c) excepts "a commercial vehicle
+parked by an operator for a period of time no longer than is necessary for
+the expeditious loading or unloading of passengers or materials, and in no
+case shall the stop ... exceed thirty minutes". -/
+
+def winterProhibition : Rule :=
+  { instrument := "Winter Parking Order", provision := "s. 6", modality := .prohibited,
+    subject := "commercial loading", start := 60, stop := 360 }
+
+def winterLoadingExemption : Rule :=
+  { instrument := "Winter Parking Order", provision := "s. 8(c)", modality := .exempt,
+    subject := "commercial loading", start := 60, stop := 360 }
+
+/-- General: a prohibition and an exemption of the same subject at
+overlapping times conflict. -/
+theorem prohibition_exempt_conflicts (r1 r2 : Rule)
+    (h1 : r1.modality = .prohibited) (h2 : r2.modality = .exempt)
+    (h : overlaps r1 r2 = true) : conflict r1 r2 = true := by
+  simp [conflict, modalityConflict, h1, h2, h]
+
+/-- The overnight parking ban and the loading exception conflict. -/
+theorem winter_loading_conflicts :
+    conflict winterProhibition winterLoadingExemption = true := by decide
+
+/-- The exact pair list for the slice. -/
+theorem winter_slice_exact :
+    conflictPairs [winterProhibition, winterLoadingExemption] = [(0, 1)] := by decide
+
 end HalifaxLaw.Conflicts
