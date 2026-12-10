@@ -341,4 +341,24 @@ theorem loading_cap_fraction :
 theorem loading_cap_less_than_ban :
     30 < winterProhibition.stop - winterProhibition.start := by decide
 
+/-! ## Charter against Council policy
+
+s. 18(1): a question is decided by a majority "unless otherwise prescribed
+by statute or policy". s. 20(1A) lets Council prescribe a greater majority.
+The two rules therefore share a subject but both impose a requirement; the
+Charter authorizes the policy rather than opposing it. Threshold strength
+is modelled in `HalifaxLaw.Governance`. -/
+
+def charterMajority : Rule :=
+  { instrument := "HRM Charter", provision := "s. 18(1)", modality := .required,
+    subject := "council decision", start := 0, stop := 1440 }
+
+def policyGreaterMajority : Rule :=
+  { instrument := "Council policy", provision := "s. 20(1A)", modality := .required,
+    subject := "council decision", start := 0, stop := 1440 }
+
+/-- The exact pair list for the Charter/policy slice is empty. -/
+theorem charter_policy_exact :
+    conflictPairs [charterMajority, policyGreaterMajority] = [] := by decide
+
 end HalifaxLaw.Conflicts

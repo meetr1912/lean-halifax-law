@@ -194,3 +194,18 @@
 - Next target: a Charter power against a by-law duty, the last
   cross-instrument class. Why: it is the only remaining rule pair with a
   higher-order authority on one side.
+## 2026-12-09 - Charter against Council policy
+
+- Slice: HRM Charter s. 18(1) majority rule against a Council policy made
+  under s. 20(1A) prescribing a greater majority.
+- Proved: charter_policy_exact - the exact pair list is empty, because both
+  rules impose a requirement and the Charter expressly authorizes the policy
+  ("unless otherwise prescribed by statute or policy").
+- Proved absence: no rule-level conflict in this class. The threshold
+  difference is real and is modelled separately in HalifaxLaw/Governance
+  (a 9-8 vote passes simply but fails two-thirds of members).
+- Not established: whether a particular policy was validly made or applied.
+- Next target: keep widening the real-corpus conflict search, e.g. the
+  fireworks and firearm prohibitions in N-200 against other instruments, or
+  a building/fire by-law against the Charter's dangerous-premises powers.
+  Why: each new instrument pair tests a different part of the model.
