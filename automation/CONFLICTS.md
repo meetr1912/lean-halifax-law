@@ -366,3 +366,15 @@
 - Next target: add instruments until a required/prohibited pair appears, or
   read the Municipal Conflict of Interest Act provisions incorporated by
   Charter s. 18(2).
+## 2026-12-10 - Two real prohibitions, derived generally
+
+- Slice: N-200 fireworks prohibition (Schedule A Part 2 item 1) against
+  N-200 construction prohibition (Schedule A Part 3 item 11).
+- Proved: fireworks_construction_no_conflict, derived from
+  same_modality_no_conflict, and fireworks_construction_pairs ([]).
+- Proved absence: two prohibitions cannot conflict by this predicate.
+- Not established: anything about the conduct definitions.
+- Next target: widen the corpus for a required/prohibited pair, or read the
+  Municipal Conflict of Interest Act provisions incorporated by Charter
+  s. 18(2). Why: the model now covers the taxonomy; the missing ingredient
+  is a real opposite-modality pair it has not seen.

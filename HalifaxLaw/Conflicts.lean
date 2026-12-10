@@ -516,6 +516,16 @@ def emergencyFireworksPermission : Rule :=
   { instrument := "N-200", provision := "s. 4(1)", modality := .permitted,
     subject := "fireworks", start := 0, stop := 1440 }
 
+/-- Two real prohibitions from different parts of N-200 do not conflict,
+derived from the general same-modality theorem. -/
+theorem fireworks_construction_no_conflict :
+    conflict fireworksProhibition constructionProhibition = false :=
+  same_modality_no_conflict _ _ rfl
+
+/-- The exact pair list for that two-prohibition slice. -/
+theorem fireworks_construction_pairs :
+    conflictPairs [fireworksProhibition, constructionProhibition] = [] := by decide
+
 /-- The prohibition opposes both the festive exemption and the emergency
 permission; the exemption and the permission do not conflict together. -/
 theorem fireworks_three_rule_exact :
