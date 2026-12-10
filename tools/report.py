@@ -74,6 +74,14 @@ td.num { text-align:right; font-variant-numeric:tabular-nums; }
 footer { padding:40px 24px 64px; color:var(--muted); font-size:13px; }
 footer .wrap { max-width:1080px; margin:0 auto; border-top:1px solid var(--line); padding-top:20px; }
 @media (max-width:640px){ .card{padding:22px 18px} .hero{padding:48px 18px 80px} }
+.conflict { border:1px solid var(--line); border-radius:14px; padding:18px 20px;
+            margin:14px 0; background:#fcfbf7; }
+.conflict h3 { margin:0 0 10px; font-size:16px; }
+.rule { margin:0 0 8px; font-size:14px; }
+.quote { color:#4a463c; font-style:italic; }
+.result { margin:10px 0 0; font-size:13px; color:var(--muted); }
+.general { background:#f4f1e8; }
+code { font-family:Consolas, monospace; font-size:12px; color:#3c3a34; }
 """
 
 
@@ -112,6 +120,20 @@ def chart(name: str) -> str:
 
 def source(text: str, href: str) -> str:
     return f'<p class="source">Source: <a href="{href}">{text}</a></p>'
+
+
+def conflict_entry(entry: dict) -> str:
+    if "left" not in entry:
+        return (f'<div class="conflict general"><h3>{entry["title"]}</h3>'
+                f'<p>{entry["result"]}</p></div>')
+    return (
+        f'<div class="conflict"><h3>{entry["title"]}</h3>'
+        f'<p class="rule"><strong>{entry["left"]}</strong><br>'
+        f'<span class="quote">“{entry["quoteLeft"]}”</span></p>'
+        f'<p class="rule"><strong>{entry["right"]}</strong><br>'
+        f'<span class="quote">“{entry["quoteRight"]}”</span></p>'
+        f'<p class="result">{entry["result"]}<br><code>{entry["theorem"]}</code></p></div>'
+    )
 
 
 def build() -> str:
@@ -195,9 +217,12 @@ def build() -> str:
             "</section>",
             '<section class="card"><h2>Conflicts proved</h2>',
             "<p>Rule conflicts are encoded as a decidable predicate over instrument, "
-            "section, modality, subject and time, and proved in Lean - not asserted.</p>",
+            "section, modality, subject and time, and proved in Lean - not asserted. "
+            "Every entry below is a kernel-checked theorem, with both provisions quoted.</p>",
+            "".join(conflict_entry(c) for c in conflicts["proved"]),
+            '<h3>Proved absences</h3>',
             '<ul class="facts">'
-            + "".join(f'<li>{c["slice"]}</li>' for c in conflicts["proved"])
+            + "".join(f"<li>{a}</li>" for a in conflicts["provedAbsence"])
             + "</ul>",
             f'<p class="source">What this does not establish: {conflicts["notEstablished"]} '
             f'Full log: <a href="{REPO}/blob/main/{conflicts["log"]}">{conflicts["log"]}</a>.</p>',

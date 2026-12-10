@@ -1,34 +1,53 @@
 {
   "proved": [
     {
-      "slice": "HRM Charter s. 18(2) voting duty vs Municipal Conflict of Interest Act s. 6(1)(c) abstention",
+      "title": "Charter voting duty vs conflict-of-interest abstention",
+      "left": "HRM Charter s. 18(2) - required to vote",
+      "quoteLeft": "all Council members present, including the person presiding, shall vote on a question",
+      "right": "Municipal Conflict of Interest Act s. 6(1)(c) - prohibited from voting",
+      "quoteRight": "refrain from ... voting on any question relating to the matter",
       "theorem": "HalifaxLaw.Conflicts.charter_mcia_slice_exact",
-      "result": "conflictPairs = [(0, 1)] - the real required/prohibited pair"
+      "result": "conflictPairs = [(0, 1)] - the real required/prohibited pair; the Charter's own 'Subject to' is the resolution"
     },
     {
-      "slice": "N-200 construction prohibition vs s. 4(2)(c) construction exemption",
+      "title": "Construction prohibition vs municipal construction exemption",
+      "left": "N-200 Schedule A Part 3 item 11 - prohibited",
+      "quoteLeft": "construction and the operation of any equipment in connection with construction",
+      "right": "N-200 s. 4(2)(c) - exempt",
+      "quoteRight": "this By-law shall not apply to ... employees, contractors, or agents of ... the Municipality",
       "theorem": "HalifaxLaw.Conflicts.emergency_slice_exact",
-      "result": "conflictPairs = [(0, 1), (0, 2)]"
+      "result": "conflictPairs = [(0, 1), (0, 2)] - the exemption and the emergency permission both oppose the prohibition"
     },
     {
-      "slice": "N-200 fireworks prohibition vs Schedule B festive exemption",
+      "title": "Fireworks prohibition vs festive-day exemption",
+      "left": "N-200 Schedule A Part 2 item 1 - prohibited at all times",
+      "quoteLeft": "the detonation of fireworks or explosive devices not used in construction or quarrying",
+      "right": "N-200 s. 4(2)(a) with Schedule B - exempt",
+      "quoteRight": "the days listed in Schedule B ... traditional, festive, religious or other activities listed therein",
+      "theorem": "HalifaxLaw.Conflicts.fireworks_slice_exact",
+      "result": "conflictPairs = [(0, 1)] - an all-times ban against day-long festive days"
+    },
+    {
+      "title": "Fireworks prohibition vs emergency permission",
+      "left": "N-200 Schedule A Part 2 item 1 - prohibited",
+      "quoteLeft": "the detonation of fireworks or explosive devices",
+      "right": "N-200 s. 4(1) - permitted",
+      "quoteRight": "it shall be lawful to emit ... sound in connection with emergency measures taken",
       "theorem": "HalifaxLaw.Conflicts.fireworks_three_rule_exact",
-      "result": "conflictPairs = [(0, 1), (0, 2)]"
+      "result": "conflictPairs = [(0, 1), (0, 2)] - the exemption and the permission do not conflict with each other"
     },
     {
-      "slice": "N-200 fireworks prohibition vs s. 4(1) emergency permission",
-      "theorem": "HalifaxLaw.Conflicts.fireworks_three_rule_exact",
-      "result": "same exact list as the exemption pair"
-    },
-    {
-      "slice": "Winter Parking s. 6 overnight ban vs s. 8(c) loading exception",
+      "title": "Winter Parking overnight ban vs loading exception",
+      "left": "Winter Parking Order s. 6 - prohibited (1:00-6:00 a.m.)",
+      "quoteLeft": "no person shall park an unattended vehicle ... between the hours of 1:00 am and 6:00 am",
+      "right": "Winter Parking Order s. 8(c) - exempt",
+      "quoteRight": "a commercial vehicle parked ... in no case shall the stop ... exceed thirty minutes",
       "theorem": "HalifaxLaw.Conflicts.winter_slice_exact",
-      "result": "conflictPairs = [(0, 1)]"
+      "result": "conflictPairs = [(0, 1)] - both quotes recovered by OCR from a page with no text layer"
     },
     {
-      "slice": "General theorems: every modality pair classified - prohibition+permission, prohibition+exemption, requirement+prohibition conflict; same modality, requirement+permission and permission+exemption do not; disjoint penalty ranges conflict",
-      "theorem": "HalifaxLaw.Conflicts.prohibition_permission_conflicts and others",
-      "result": "general"
+      "title": "General theorems over the whole taxonomy",
+      "result": "conflicting: prohibition+permission, prohibition+exemption, requirement+prohibition; consistent: same modality, requirement+permission, permission+exemption; disjoint penalty ranges for one conduct conflict"
     }
   ],
   "provedAbsence": [
