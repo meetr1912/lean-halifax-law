@@ -2,19 +2,36 @@
   "proved": [
     {
       "slice": "N-200 construction prohibition vs s. 4(2)(c) construction exemption",
-      "theorem": "HalifaxLaw.Conflicts.conflicts_exact",
-      "result": "conflictPairs rules = [(0, 1)]"
+      "theorem": "HalifaxLaw.Conflicts.emergency_slice_exact",
+      "result": "conflictPairs = [(0, 1), (0, 2)]"
     },
     {
-      "slice": "Prohibition plus permission of one subject at overlapping times",
-      "theorem": "HalifaxLaw.Conflicts.prohibition_permission_conflicts",
-      "result": "general theorem"
+      "slice": "N-200 fireworks prohibition vs Schedule B festive exemption",
+      "theorem": "HalifaxLaw.Conflicts.fireworks_three_rule_exact",
+      "result": "conflictPairs = [(0, 1), (0, 2)]"
     },
     {
-      "slice": "Disjoint penalty ranges for one conduct",
-      "theorem": "HalifaxLaw.Conflicts.disjoint_penalties_conflict",
-      "result": "general theorem"
+      "slice": "N-200 fireworks prohibition vs s. 4(1) emergency permission",
+      "theorem": "HalifaxLaw.Conflicts.fireworks_three_rule_exact",
+      "result": "same exact list as the exemption pair"
+    },
+    {
+      "slice": "Winter Parking s. 6 overnight ban vs s. 8(c) loading exception",
+      "theorem": "HalifaxLaw.Conflicts.winter_slice_exact",
+      "result": "conflictPairs = [(0, 1)]"
+    },
+    {
+      "slice": "General theorems: prohibition+permission, prohibition+exemption, requirement+prohibition, disjoint penalty ranges, same modality, conflict characterization",
+      "theorem": "HalifaxLaw.Conflicts.prohibition_permission_conflicts and others",
+      "result": "general"
     }
+  ],
+  "provedAbsence": [
+    "Barking: N-200 Schedule A and A-700 s. 12 are both prohibitions",
+    "Street nuisance against neighbourhood noise (N-300 / N-200)",
+    "Charter majority rule against a greater-majority policy",
+    "Charter property duty against M-200 maintenance duty",
+    "Penalty ranges: N-200 tiers, A-700, N-300 and Charter s. 358(4) all overlap"
   ],
   "notEstablished": "Which provision prevails, how a court would resolve a conflict, or that anyone acted unlawfully.",
   "log": "automation/CONFLICTS.md"

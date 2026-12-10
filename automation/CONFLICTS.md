@@ -353,3 +353,16 @@
 - Next target: search the corpus for a real required/prohibited pair, e.g.
   Charter s. 18(2) (members shall vote) against a by-law that prohibits
   voting in some circumstance, or an M-200 repair duty against a prohibition.
+## 2026-12-10 - Consolidated the proved conflict record
+
+- Slice: none new. This run gathered the proved conflicts and proved
+  absences into results/conflicts-summary.json and regenerated the published
+  report (site/index.html).
+- The modality table now covers the full taxonomy: permission/exemption
+  against prohibition, and requirement against prohibition.
+- Why no new theorem: the remaining target (a real required/prohibited pair)
+  does not exist in the modelled corpus, so the honest next step is to widen
+  the corpus, not to add filler lemmas.
+- Next target: add instruments until a required/prohibited pair appears, or
+  read the Municipal Conflict of Interest Act provisions incorporated by
+  Charter s. 18(2).
