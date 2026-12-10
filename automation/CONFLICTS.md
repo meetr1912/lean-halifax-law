@@ -626,3 +626,12 @@
   no information until each site gets a distinct place value.
 - Next target: assign per-site places (park, terminal, street) from the
   address text, then count the sites where the conflict concretely holds.
+## 2026-12-10 - Concrete place cases
+
+- Proved: terminal_vs_street_no_conflict (a terminal place and a street
+  prohibition do not conflict by place) and municipality_overlaps_park.
+- Why not a per-site list yet: a substring heuristic for places misfires on
+  street names containing "Park" (South Park), so per-site places need a real
+  parser, not string matching. That is recorded rather than papered over.
+- Next target: parse each site's place from its structured address parts
+  (street name vs parenthetical park), then count site-level conflicts.

@@ -827,4 +827,17 @@ theorem c501_bicycle_overlaps_street :
 theorem c501_bicycle_municipal_conflict :
     placedConflict c501PermissionOnStreet c501BicycleMunicipal = true := by decide
 
+/-- A designated-site permission at a transit terminal. -/
+def c501PermissionTerminal : PlacedRule :=
+  { rule := c501StreetVendingPermission, place := "terminal" }
+
+/-- A terminal place and a street prohibition do not conflict by place. -/
+theorem terminal_vs_street_no_conflict :
+    placedConflict c501PermissionTerminal c501BicycleOnStreet = false := by decide
+
+/-- The municipality-wide instantiation at a park place. -/
+theorem municipality_overlaps_park :
+    placeOverlaps "municipality" "park" = true :=
+  municipality_overlaps "park"
+
 end HalifaxLaw.Conflicts
