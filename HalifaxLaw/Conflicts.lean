@@ -460,4 +460,10 @@ theorem fireworks_conflict_via_general :
     conflict fireworksProhibition festiveFireworksExemption = true :=
   prohibition_exempt_conflicts _ _ rfl rfl (by decide)
 
+/-- The modality table is symmetric: checking a pair in either order gives
+the same answer. -/
+theorem modalityConflict_comm (m1 m2 : Modality) :
+    modalityConflict m1 m2 = modalityConflict m2 m1 := by
+  cases m1 <;> cases m2 <;> rfl
+
 end HalifaxLaw.Conflicts

@@ -292,3 +292,14 @@
 - Next target: a by-law against the Charter's dangerous-premises powers.
   It needs a longer read of the Charter, which this run did not have room
   for; it is the last higher-order pair.
+## 2026-12-10 - Symmetry of the modality table
+
+- Slice: the modalityConflict table.
+- Proved: modalityConflict_comm - checking a pair of modalities in either
+  order gives the same answer, by exhaustive cases.
+- Proved absence: nothing about instruments; this is a property of the model.
+- Not established: full symmetry of `conflict`, which also needs the subject
+  equality and the interval comparisons to commute.
+- Next target: a by-law against the Charter's dangerous-premises powers.
+  Why: it is the last higher-order pair, and it needs a dedicated run with
+  a longer Charter read.
