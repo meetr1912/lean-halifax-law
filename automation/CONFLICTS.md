@@ -399,3 +399,12 @@
 - Next target: with the taxonomy complete, only new source material can add
   a finding: widen the corpus or read the Municipal Conflict of Interest Act
   incorporated by Charter s. 18(2).
+## 2026-12-10 - Taxonomy completion recorded in the report
+
+- Slice: none new. The published conflicts summary now states that every
+  modality pair is classified.
+- No new theorem: the model is complete for the current corpus, and filler
+  lemmas would not advance the mission.
+- Next target: new source material - the Municipal Conflict of Interest Act
+  incorporated by Charter s. 18(2), or more instruments - so a real
+  required/prohibited pair can be tested.

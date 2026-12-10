@@ -21,7 +21,7 @@
       "result": "conflictPairs = [(0, 1)]"
     },
     {
-      "slice": "General theorems: prohibition+permission, prohibition+exemption, requirement+prohibition, disjoint penalty ranges, same modality, conflict characterization",
+      "slice": "General theorems: every modality pair classified - prohibition+permission, prohibition+exemption, requirement+prohibition conflict; same modality, requirement+permission and permission+exemption do not; disjoint penalty ranges conflict",
       "theorem": "HalifaxLaw.Conflicts.prohibition_permission_conflicts and others",
       "result": "general"
     }
