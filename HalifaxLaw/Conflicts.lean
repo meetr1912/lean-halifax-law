@@ -565,4 +565,39 @@ theorem permitted_exempt_no_conflict (r1 r2 : Rule)
     conflict r1 r2 = false := by
   simp [conflict, modalityConflict, h1, h2]
 
+/-! ## Charter voting duty against the Conflict of Interest Act
+
+* HRM Charter s. 18(2): "Subject to the Municipal Conflict of Interest Act,
+  all Council members present, including the person presiding, shall vote on
+  a question."
+* Municipal Conflict of Interest Act s. 6(1)(c): a member with a pecuniary
+  interest shall "refrain from taking any part in the consideration or
+  discussion of the matter and from voting on any question relating to the
+  matter".
+
+The Charter's own "Subject to" is the resolution; the model proves the
+opposition and does not choose between them. -/
+
+def charterVotingDuty : Rule :=
+  { instrument := "HRM Charter", provision := "s. 18(2)", modality := .required,
+    subject := "council voting", start := 0, stop := 1440 }
+
+def mciaAbstention : Rule :=
+  { instrument := "Municipal Conflict of Interest Act", provision := "s. 6(1)(c)",
+    modality := .prohibited, subject := "council voting", start := 0, stop := 1440 }
+
+/-- A real required/prohibited conflict: the Charter requires the vote, the
+Act forbids it for a conflicted member. -/
+theorem charter_mcia_conflict :
+    conflict charterVotingDuty mciaAbstention = true := by decide
+
+/-- The same conflict, derived from the general theorem. -/
+theorem charter_mcia_conflict_general :
+    conflict charterVotingDuty mciaAbstention = true :=
+  required_prohibition_conflicts _ _ rfl rfl (by decide)
+
+/-- The exact pair list for the slice. -/
+theorem charter_mcia_slice_exact :
+    conflictPairs [charterVotingDuty, mciaAbstention] = [(0, 1)] := by decide
+
 end HalifaxLaw.Conflicts

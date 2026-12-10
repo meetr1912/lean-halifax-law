@@ -408,3 +408,17 @@
 - Next target: new source material - the Municipal Conflict of Interest Act
   incorporated by Charter s. 18(2), or more instruments - so a real
   required/prohibited pair can be tested.
+## 2026-12-10 - The real required/prohibited pair: Charter s. 18(2) vs MCIA s. 6(1)(c)
+
+- Slice: HRM Charter s. 18(2) ("Subject to the Municipal Conflict of Interest
+  Act, all Council members present ... shall vote") against Municipal
+  Conflict of Interest Act s. 6(1)(c) (a member with a pecuniary interest
+  shall refrain from voting). MCIA text obtained from nslegislature.ca.
+- Proved: charter_mcia_conflict, charter_mcia_conflict_general (from
+  required_prohibition_conflicts) and charter_mcia_slice_exact ([(0, 1)]).
+- This closes the last modality class with a real pair. The Charter's own
+  "Subject to" resolves it; the model does not choose.
+- Not established: how a court applies the MCIA, or which rule prevails in a
+  given case.
+- Next target: none in the current corpus - the taxonomy is now exercised on
+  every class with real text. Further runs should widen the instrument set.
