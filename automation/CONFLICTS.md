@@ -422,3 +422,15 @@
   given case.
 - Next target: none in the current corpus - the taxonomy is now exercised on
   every class with real text. Further runs should widen the instrument set.
+## 2026-12-10 - Proved limitation: exact subject matching
+
+- Slice: the predicate itself.
+- Proved: overlaps_false_of_subject_ne and different_subject_no_conflict - the
+  model can only flag rules whose subject strings are equal.
+- Consequence: every proved absence is relative to how the subject was
+  modelled. Two instruments describing one conduct in different words are
+  never compared, so absences are lower bounds on real conflicts.
+- Not established: any instrument finding; this is a limit of the method.
+- Next target: widen the instrument set, or build a subject-normalization
+  layer (synonym/definition mapping) so differently worded rules can be
+  compared. Why: it is the main remaining source of false negatives.

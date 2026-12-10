@@ -600,4 +600,17 @@ theorem charter_mcia_conflict_general :
 theorem charter_mcia_slice_exact :
     conflictPairs [charterVotingDuty, mciaAbstention] = [(0, 1)] := by decide
 
+/-- Different subject strings never overlap in this model. -/
+theorem overlaps_false_of_subject_ne (r1 r2 : Rule)
+    (h : (r1.subject == r2.subject) = false) : overlaps r1 r2 = false := by
+  simp [overlaps, h]
+
+/-- A structural limitation: the predicate can only flag rules whose subject
+strings are equal. Two instruments that describe one conduct in different
+words are never compared, so a proved absence is always relative to the
+modelling of the subject. -/
+theorem different_subject_no_conflict (r1 r2 : Rule)
+    (h : (r1.subject == r2.subject) = false) : conflict r1 r2 = false := by
+  simp [conflict, overlaps, h]
+
 end HalifaxLaw.Conflicts
