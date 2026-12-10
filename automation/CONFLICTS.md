@@ -340,3 +340,16 @@
 - Next target: the Charter s. 356 remedy order against an M-200 repair duty,
   or a fresh instrument pair. Why: the N-200 fireworks cluster is now fully
   analysed.
+## 2026-12-10 - Modelling gap fixed: required against prohibited
+
+- Slice: the modality table itself.
+- Change: modalityConflict now reports required/prohibited as incompatible
+  ("you must" against "you must not"). Every earlier exact list still proves
+  unchanged, which the build re-checked.
+- Proved: required_prohibition_conflicts - general theorem for overlapping
+  rules of those two modalities; modalityConflict_comm still holds.
+- Not established: any new instrument finding; this makes the model able to
+  detect a contradiction class it previously missed.
+- Next target: search the corpus for a real required/prohibited pair, e.g.
+  Charter s. 18(2) (members shall vote) against a by-law that prohibits
+  voting in some circumstance, or an M-200 repair duty against a prohibition.

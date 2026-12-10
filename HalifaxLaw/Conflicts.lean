@@ -40,11 +40,13 @@ def overlaps (r1 r2 : Rule) : Bool :=
   r1.subject == r2.subject && r1.start < r2.stop && r2.start < r1.stop
 
 /-- Incompatible modalities. A permission and an exemption do not
-conflict with each other; each conflicts with a prohibition. -/
+conflict with each other; each conflicts with a prohibition, and a
+requirement conflicts with a prohibition. -/
 def modalityConflict : Modality → Modality → Bool
   | .prohibited, .permitted | .permitted, .prohibited => true
   | .prohibited, .exempt | .exempt, .prohibited => true
   | .required, .exempt | .exempt, .required => true
+  | .required, .prohibited | .prohibited, .required => true
   | _, _ => false
 
 def conflict (r1 r2 : Rule) : Bool :=
@@ -519,5 +521,12 @@ permission; the exemption and the permission do not conflict together. -/
 theorem fireworks_three_rule_exact :
     conflictPairs [fireworksProhibition, festiveFireworksExemption,
         emergencyFireworksPermission] = [(0, 1), (0, 2)] := by decide
+
+/-- General: a requirement and a prohibition of the same subject at
+overlapping times conflict ("you must" against "you must not"). -/
+theorem required_prohibition_conflicts (r1 r2 : Rule)
+    (h1 : r1.modality = .required) (h2 : r2.modality = .prohibited)
+    (h : overlaps r1 r2 = true) : conflict r1 r2 = true := by
+  simp [conflict, modalityConflict, h1, h2, h]
 
 end HalifaxLaw.Conflicts
