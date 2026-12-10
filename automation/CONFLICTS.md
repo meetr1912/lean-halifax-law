@@ -635,3 +635,12 @@
   parser, not string matching. That is recorded rather than papered over.
 - Next target: parse each site's place from its structured address parts
   (street name vs parenthetical park), then count site-level conflicts.
+## 2026-12-10 - Terminal place instantiation
+
+- Proved: municipality_overlaps_terminal - a municipality-wide place overlaps
+  a transit terminal place, extending the earlier park instantiation.
+- Queued unit of work: a per-site place parser (street suffix wins, then a
+  parenthetical park, else other) with unit tests, then a proved per-place
+  site count. It needs its own tested change, not a tail-end edit.
+- Why this matters: it is the last step needed to turn Schedule B's 117
+  entries into a site-level conflict number.

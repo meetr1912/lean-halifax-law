@@ -840,4 +840,9 @@ theorem municipality_overlaps_park :
     placeOverlaps "municipality" "park" = true :=
   municipality_overlaps "park"
 
+/-- And at a transit terminal place. -/
+theorem municipality_overlaps_terminal :
+    placeOverlaps "municipality" "terminal" = true :=
+  municipality_overlaps "terminal"
+
 end HalifaxLaw.Conflicts
