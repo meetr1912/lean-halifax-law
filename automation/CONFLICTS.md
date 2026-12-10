@@ -544,3 +544,12 @@
   machine-verified.
 - Next target: a machine-checkable schedule parser for Schedule B, so the
   site list is data rather than a transcription.
+## 2026-12-10 - Schedule B parsed into data and Lean
+
+- Tool: tools/schedule_b.py extracts the longest consecutive numbered run
+  from the C-501 text (the schedule block), writes
+  data/schedule-b-sites.csv and HalifaxLaw/ScheduleB.lean.
+- Proved: site_count, the exact number of extracted sites.
+- The addresses are extracted data; Lean checks the count, not the wording.
+- Next target: use the site list to decide at which sites the bicycle-wagon
+  prohibition and the vending permission concretely coincide.

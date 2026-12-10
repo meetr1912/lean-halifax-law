@@ -13,3 +13,4 @@ import HalifaxLaw.BillLint
 import HalifaxLaw.Bilingual
 import HalifaxLaw.TextLayer
 import HalifaxLaw.Conflicts
+import HalifaxLaw.ScheduleB
