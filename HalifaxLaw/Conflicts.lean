@@ -466,4 +466,27 @@ theorem modalityConflict_comm (m1 m2 : Modality) :
     modalityConflict m1 m2 = modalityConflict m2 m1 := by
   cases m1 <;> cases m2 <;> rfl
 
+/-! ## Charter property duty against the M-200 maintenance duty
+
+* HRM Charter s. 354: "Every property in the Municipality must be maintained
+  so as not to be dangerous or unsightly." s. 356(1) adds that Council may
+  order the owner to remedy the condition.
+* M-200 s. 5 (partial quote): "the owner of a building shall maintain the
+  building to at least the ..." standards of the by-law.
+
+Both impose a requirement about property maintenance, so the model expects
+no conflict. It does not compare the substantive standards. -/
+
+def charter354 : Rule :=
+  { instrument := "HRM Charter", provision := "s. 354", modality := .required,
+    subject := "property maintenance", start := 0, stop := 1440 }
+
+def m200Maintenance : Rule :=
+  { instrument := "M-200", provision := "s. 5", modality := .required,
+    subject := "property maintenance", start := 0, stop := 1440 }
+
+/-- The exact pair list for the Charter/M-200 property slice is empty. -/
+theorem property_duties_align :
+    conflictPairs [charter354, m200Maintenance] = [] := by decide
+
 end HalifaxLaw.Conflicts

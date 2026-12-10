@@ -303,3 +303,17 @@
 - Next target: a by-law against the Charter's dangerous-premises powers.
   Why: it is the last higher-order pair, and it needs a dedicated run with
   a longer Charter read.
+## 2026-12-10 - Charter property duty against M-200 maintenance duty
+
+- Slice: HRM Charter s. 354 ("Every property ... must be maintained so as not
+  to be dangerous or unsightly", with s. 356 remedy orders) against M-200 s. 5
+  (owner shall maintain the building to the by-law standards).
+- Proved: property_duties_align - conflictPairs [...] = [].
+- Proved absence: the two required duties do not conflict at the modality
+  level. The substantive standards are not compared.
+- Not established: whether M-200 meets the Charter's minimum, or how a remedy
+  order interacts with a by-law order.
+- Next target: compare the Charter s. 356 remedy order (permitted) with an
+  M-200 order to repair (required) for one subject, or the penalty ranges:
+  Charter s. 358(4) is $100-$5,000. Why: an order power against a duty is the
+  closest pair to a real procedural conflict.
