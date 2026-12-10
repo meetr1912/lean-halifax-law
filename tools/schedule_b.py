@@ -44,8 +44,38 @@ def numbered_runs(lines: list[str]) -> list[list[tuple[int, str]]]:
     return runs
 
 
+def schedule_region(lines: list[str]) -> tuple[int, int] | None:
+    """Line range between the Schedule B and Schedule C headings, if found.
+
+    The extracted headings are sometimes garbled ("Schedule �?oC�??"), so the
+    pattern tolerates a few non-word characters around the letter.
+    """
+    def find(letter: str, after: int = 0) -> int:
+        pattern = re.compile(rf"^\s*Schedule\W{{0,10}}{letter}\b", re.IGNORECASE)
+        for index in range(after, len(lines)):
+            if pattern.match(lines[index]):
+                return index
+        return -1
+
+    start = find("B")
+    if start < 0:
+        return None
+    end = find("C", start + 1)
+    return (start, end) if end > start else None
+
+
 def entries() -> list[dict[str, object]]:
     lines = TEXT.read_text(encoding="utf-8").splitlines()
+    region = schedule_region(lines)
+    if region:
+        candidates = lines[region[0]:region[1]]
+        rows = [
+            {"order": int(m.group(1)), "address": m.group(2).strip()}
+            for line in candidates
+            if (m := ENTRY_RE.match(line))
+        ]
+        if rows:
+            return rows
     runs = numbered_runs(lines)
     if not runs:
         raise SystemExit("no numbered run found")

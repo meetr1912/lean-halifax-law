@@ -553,3 +553,12 @@
 - The addresses are extracted data; Lean checks the count, not the wording.
 - Next target: use the site list to decide at which sites the bicycle-wagon
   prohibition and the vending permission concretely coincide.
+## 2026-12-10 - Schedule-aware extraction
+
+- Change: tools/schedule_b.py now finds the Schedule B..Schedule C region first
+  (tolerating garbled headings) and falls back to the longest numbered run.
+- Proved: site_count for the regenerated list.
+- Completeness is still not proved: the count theorem says how many entries
+  were extracted, not that the schedule has no more.
+- Next target: a check that no numbered address line sits outside the region,
+  which would bound completeness.
