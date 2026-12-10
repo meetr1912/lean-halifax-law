@@ -636,4 +636,14 @@ theorem disturbance_normalizes :
 /-- An unknown subject is left alone. -/
 theorem unknown_subject_unchanged : normalize "fireworks" = "fireworks" := by decide
 
+/-- The canonical term is a fixed point: aliasing is one level, not a
+transitive closure. -/
+theorem canonical_subject_fixed :
+    normalize "persistent barking" = "persistent barking" ∧
+    normalize "disturbance" = "disturbance" := by decide
+
+/-- Normalization respects equality of subjects. -/
+theorem normalize_congr {a b : String} (h : a = b) : normalize a = normalize b := by
+  rw [h]
+
 end HalifaxLaw.Conflicts

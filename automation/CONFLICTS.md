@@ -448,3 +448,13 @@
 - Next target: apply normalize inside overlaps, then re-run every exact list
   and see which absence becomes a conflict. Why: that is the first test of
   whether wording was hiding a real conflict.
+## 2026-12-10 - Normalization structure
+
+- Slice: the alias table.
+- Proved: canonical_subject_fixed (aliasing is one level, not a transitive
+  closure) and normalize_congr (normalization respects equality).
+- Not done: applying normalize inside overlaps. That needs a real
+  differently-worded rule pair to show a changed result; the corpus has none
+  yet, and a made-up pair would be a fake finding.
+- Next target: find a sourced alias pair, i.e. two real provisions that name
+  one conduct in different words, then re-run the exact lists with normalize.
