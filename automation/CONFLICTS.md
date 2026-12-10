@@ -530,3 +530,17 @@
   read; the extracted text references it at six places. If the schedule is
   absent from the text layer, it must be obtained another way or the
   bicycle-wagon overlap stays interpretive.
+## 2026-12-10 - Schedule B located: sites are street locations
+
+- Found: Schedule B lists designated sites as street locations, e.g.
+  "Crestfield Drive, North Side, 88 metres West of Hammonds Plains Road",
+  plus newspaper box clusters at transit terminals. It is in the extracted
+  text (the tail shows Schedule C after it).
+- Consequence: the C-501 bicycle-wagon overlap (s. 37(1) permission against
+  s. 32(3) street-sale prohibition) is concrete, not hypothetical, because
+  designated sites are on streets. The Lean proof is c501_vending_slice_exact.
+- Added: a VendingSite record with the transcribed example, and two trivial
+  theorems about the recorded flag. The flag is my transcription, not
+  machine-verified.
+- Next target: a machine-checkable schedule parser for Schedule B, so the
+  site list is data rather than a transcription.

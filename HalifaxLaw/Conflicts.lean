@@ -733,4 +733,27 @@ theorem vending_and_winter_months_disjoint (m : Nat) :
   simp only [vendingMonth] at hv
   rcases hw with h | h | h | h | h <;> omega
 
+/-! ## Schedule B site evidence
+
+Schedule B lists designated sites as street locations, for example
+"Crestfield Drive, North Side, 88 metres West of Hammonds Plains Road", and
+newspaper box clusters at transit terminals. The entry below is transcribed
+from the schedule; `designated` is a recorded flag, not something Lean
+derives from the text. -/
+
+structure VendingSite where
+  address : String
+  designated : Bool
+  deriving DecidableEq, Repr
+
+def scheduleBExample : VendingSite :=
+  { address := "Crestfield Drive, North Side, 88 metres West of Hammonds Plains Road",
+    designated := true }
+
+/-- The transcribed example is a designated site. -/
+theorem scheduleB_example_designated : scheduleBExample.designated = true := rfl
+
+/-- The transcribed example is a street address. -/
+theorem scheduleB_example_nonempty : scheduleBExample.address ≠ "" := by decide
+
 end HalifaxLaw.Conflicts
