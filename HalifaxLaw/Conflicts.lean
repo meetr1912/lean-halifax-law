@@ -714,4 +714,23 @@ theorem c501_normalized_conflict :
     normalizedConflict c501StreetVendingPermission c501BicycleWagonSaleProhibition =
       true := by decide
 
+/-! ## Seasonal separation: C-501 vending months against the winter ban
+
+C-501 s. 40(5)(a): a person who vends "shall ... only vend during the months
+of May through October in any year". The Winter Parking Order runs from
+December 15 to April 15, i.e. December, January, February, March and April
+at month granularity. The two seasons cannot share a month. -/
+
+def vendingMonth (m : Nat) : Prop := 5 ≤ m ∧ m ≤ 10
+
+def winterMonth (m : Nat) : Prop :=
+  m = 12 ∨ m = 1 ∨ m = 2 ∨ m = 3 ∨ m = 4
+
+/-- No month is both a vending month and a winter-ban month. -/
+theorem vending_and_winter_months_disjoint (m : Nat) :
+    vendingMonth m → winterMonth m → False := by
+  intro hv hw
+  simp only [vendingMonth] at hv
+  rcases hw with h | h | h | h | h <;> omega
+
 end HalifaxLaw.Conflicts

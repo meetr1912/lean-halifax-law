@@ -515,3 +515,18 @@
   itself, which was not read in this run.
 - Next target: read Schedule B and s. 37(2), then decide whether the
   bicycle-wagon overlap is concrete.
+## 2026-12-10 - Vending season against the winter ban
+
+- Slice: C-501 s. 40(5)(a) (vend only May through October) against the Winter
+  Parking Order s. 2 (December 15 to April 15).
+- Proved: vending_and_winter_months_disjoint - no month is both a vending
+  month and a winter-ban month.
+- At month granularity the two regimes never co-occur; the boundary days
+  (April 15/16, December 15/16) do not change that because vending is not
+  allowed in April or December anyway.
+- Not established: anything about a specific site or day; this is a calendar
+  separation, not a conflict.
+- Next target: find Schedule B's actual content. It was not in the region
+  read; the extracted text references it at six places. If the schedule is
+  absent from the text layer, it must be obtained another way or the
+  bicycle-wagon overlap stays interpretive.
