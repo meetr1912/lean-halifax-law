@@ -390,4 +390,10 @@ theorem five_hundred_in_both :
     nuisance11.fine.lower ≤ 50000 ∧ 50000 ≤ nuisance11.fine.upper ∧
     noiseFirst.fine.lower ≤ 50000 ∧ 50000 ≤ noiseFirst.fine.upper := by decide
 
+/-- The N-300 and N-200 rules name different conduct, so no conflict is
+flagged even though their ranges overlap. -/
+theorem nuisance_noise_no_conflict :
+    penaltyConflict nuisance11 noiseFirst = false :=
+  different_conduct_not_flagged nuisance11 noiseFirst (by decide)
+
 end HalifaxLaw.Conflicts

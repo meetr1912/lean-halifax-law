@@ -238,3 +238,16 @@
 - Next target: read N-300's street-nuisance prohibition (Part 1) against
   N-200's general prohibition (s. 3(1)). Why: both are open-ended
   prohibitions and may name the same conduct.
+## 2026-12-09 - N-300/N-200: different conduct, no flagged conflict
+
+- Slice: N-300 s. 11 ($100-$1,000) against N-200 s. 8(1) ($300-$10,000).
+- Proved: nuisance_noise_no_conflict - the two rules name different conduct
+  ("nuisance offence" against "noise offence"), so the guard returns false
+  even though the ranges overlap.
+- Proved absence: no conflict is flaggable for this pair. Combined with the
+  overlap theorem, the amount and the range both fail to separate the
+  instruments.
+- Not established: that no person could ever be charged under both, which
+  would need the actual conduct definitions read side by side.
+- Next target: read N-300 Part 1 (street nuisance) against N-200 s. 3(1)
+  (unreasonable disturbance) and decide whether they name one conduct.
