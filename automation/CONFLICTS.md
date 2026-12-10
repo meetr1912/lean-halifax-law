@@ -480,3 +480,15 @@
 - Next target: a differently worded pair with OPPOSITE modalities, e.g. a
   vending permission against a street-nuisance prohibition, so normalization
   can turn a proved absence into a proved conflict.
+## 2026-12-10 - Normalized guard, and the C-501 lead
+
+- Proved: normalization_preserves_guard - the normalized predicate never
+  flags rules whose normalized subjects differ.
+- Lead recorded, not modelled: C-501 permits vending only at designated
+  sites (text line 587) while s. 33 prohibits selling on a street except a
+  curbside bicycle wagon (line 526). The permission's section number was not
+  read, so no rule is asserted.
+- Why stop there: citing a section I did not read would break the sourcing
+  rules.
+- Next target: read C-501 ss. 30-35 fully and model the vending permission
+  against the s. 33 street-sale prohibition - a same-instrument opposite pair.

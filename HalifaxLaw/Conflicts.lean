@@ -672,4 +672,11 @@ conflict: wording was hiding an overlap, not a contradiction. -/
 theorem normalized_still_consistent :
     normalizedConflict a700QuietWording n200Barking = false := by decide
 
+/-- The normalized predicate keeps the subject guard: different normalized
+subjects are never flagged. -/
+theorem normalization_preserves_guard (r1 r2 : Rule)
+    (h : (normalize r1.subject == normalize r2.subject) = false) :
+    normalizedConflict r1 r2 = false := by
+  simp [normalizedConflict, normalizedOverlaps, h]
+
 end HalifaxLaw.Conflicts
