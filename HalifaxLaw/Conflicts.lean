@@ -361,4 +361,14 @@ def policyGreaterMajority : Rule :=
 theorem charter_policy_exact :
     conflictPairs [charterMajority, policyGreaterMajority] = [] := by decide
 
+/-- General: rules with the same modality never conflict, whatever their
+subjects, times or amounts. This is why same-modality slices return an empty
+pair list. -/
+theorem same_modality_no_conflict (r1 r2 : Rule) (h : r1.modality = r2.modality) :
+    conflict r1 r2 = false := by
+  have hm : modalityConflict r1.modality r2.modality = false := by
+    rw [h]
+    cases r2.modality <;> rfl
+  simp [conflict, hm]
+
 end HalifaxLaw.Conflicts

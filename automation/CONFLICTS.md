@@ -209,3 +209,18 @@
   fireworks and firearm prohibitions in N-200 against other instruments, or
   a building/fire by-law against the Charter's dangerous-premises powers.
   Why: each new instrument pair tests a different part of the model.
+## 2026-12-09 - Same-modality theorem and the fireworks search
+
+- Searched: N-200 Schedule A Part 2 items 1-2 (fireworks/explosives and
+  firearms, prohibited at all times) against O-109 Open Air Burning.
+  O-109's extracted text has no fireworks, pyrotechnics or display
+  provision, so there is no real cross-instrument pair to model.
+- Proved: same_modality_no_conflict - rules with the same modality never
+  conflict, whatever their subjects, times or amounts. This explains why
+  every same-modality slice returns an empty list.
+- Proved absence: no conflict is possible for same-modality pairs by this
+  predicate; the fireworks pair could not be tested.
+- Not established: anything about N-300 or other instruments not read.
+- Next target: N-300 Nuisance (not yet cached) against N-200, or a
+  building/fire by-law against the Charter. Why: a real opposite-modality
+  pair outside N-200 and Winter Parking is still missing.
