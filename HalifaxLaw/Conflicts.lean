@@ -859,4 +859,12 @@ theorem municipality_overlaps_right (p : String) : placeOverlaps p "municipality
 theorem street_overlaps_itself : placeOverlaps "street" "street" = true :=
   street_place_overlaps "street" rfl
 
+/-- Any rule at a street site conflicts with the street-placed bicycle
+prohibition whenever the underlying rules conflict. -/
+theorem street_site_conflict (r : Rule)
+    (h : conflict r c501BicycleWagonSaleProhibition = true) :
+    placedConflict ⟨r, "street"⟩ c501BicycleOnStreet = true := by
+  unfold placedConflict c501BicycleOnStreet placeOverlaps
+  simp [h]
+
 end HalifaxLaw.Conflicts

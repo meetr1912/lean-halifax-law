@@ -703,3 +703,15 @@
 - Next target: prove that corollary with the placed rule unfolded first
   (c501BicycleOnStreet, placeOverlaps, placedConflict), or move to a fresh
   instrument pair.
+## 2026-12-10 - The placed-conflict corollary, proved
+
+- Proved: street_site_conflict - any rule at a street site conflicts with the
+  street-placed bicycle prohibition whenever the underlying rules conflict.
+  The previous attempt failed because the structure projections were not
+  reduced; unfolding placedConflict, c501BicycleOnStreet and placeOverlaps
+  first fixed it.
+- This closes the corollary dropped three runs ago and connects the per-site
+  place counts to the conflict predicate.
+- Not established: that every Schedule B address really is a street (heuristic
+  plus hand sample), or any court outcome.
+- Next target: a fresh instrument pair; the C-501 place thread is complete.
