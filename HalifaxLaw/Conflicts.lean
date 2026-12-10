@@ -508,4 +508,16 @@ theorem charter_animal_ceiling_equal :
 theorem charter_noise_overlap :
     FineRange.disjoint charterPenalty358.fine noiseFirst.fine = false := by decide
 
+/-- s. 4(1): sound in connection with emergency measures is lawful,
+modelled for the fireworks subject. -/
+def emergencyFireworksPermission : Rule :=
+  { instrument := "N-200", provision := "s. 4(1)", modality := .permitted,
+    subject := "fireworks", start := 0, stop := 1440 }
+
+/-- The prohibition opposes both the festive exemption and the emergency
+permission; the exemption and the permission do not conflict together. -/
+theorem fireworks_three_rule_exact :
+    conflictPairs [fireworksProhibition, festiveFireworksExemption,
+        emergencyFireworksPermission] = [(0, 1), (0, 2)] := by decide
+
 end HalifaxLaw.Conflicts

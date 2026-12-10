@@ -328,3 +328,15 @@
 - Not established: that the same conduct falls under these instruments.
 - Next target: the Charter s. 356 remedy order against an M-200 repair duty,
   or keep widening the instrument set.
+## 2026-12-10 - Fireworks: prohibition against exemption and permission
+
+- Slice: N-200 fireworks prohibition (Schedule A Part 2 item 1) with the
+  festive exemption (s. 4(2)(a), Schedule B) and the emergency permission
+  (s. 4(1), modelled for the fireworks subject).
+- Proved: fireworks_three_rule_exact - conflictPairs = [(0, 1), (0, 2)].
+  The exemption and the permission do not conflict with each other.
+- Not established: whether private fireworks count as a festive activity,
+  which rule prevails, or any court outcome.
+- Next target: the Charter s. 356 remedy order against an M-200 repair duty,
+  or a fresh instrument pair. Why: the N-200 fireworks cluster is now fully
+  analysed.
