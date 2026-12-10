@@ -845,4 +845,10 @@ theorem municipality_overlaps_terminal :
     placeOverlaps "municipality" "terminal" = true :=
   municipality_overlaps "terminal"
 
+/-- Any place equal to "street" overlaps the street place. -/
+theorem street_place_overlaps (p : String) (h : p = "street") :
+    placeOverlaps p "street" = true := by
+  subst h
+  simp [placeOverlaps]
+
 end HalifaxLaw.Conflicts

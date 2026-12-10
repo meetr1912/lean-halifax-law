@@ -678,3 +678,13 @@
 - Next target: keep sampling, or move to a fresh instrument pair; the
   Schedule B layer now has a count, a completeness bound, a place split and
   pinned edge cases.
+## 2026-12-10 - Street place overlap lemma
+
+- Proved: street_place_overlaps - any place equal to "street" overlaps the
+  street place.
+- Attempted and dropped: a placed-conflict corollary whose structure
+  projections did not reduce under simp. It was removed rather than committed
+  half-proved; the exact placed conflict for the C-501 pair is already proved
+  as c501_placed_conflict.
+- Next target: a fresh instrument pair, or a proof of the dropped corollary
+  with the definitions unfolded explicitly.
