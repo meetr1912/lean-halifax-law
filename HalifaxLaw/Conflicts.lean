@@ -271,4 +271,34 @@ theorem conflict_iff (r1 r2 : Rule) :
       overlaps r1 r2 = true ∧ modalityConflict r1.modality r2.modality = true := by
   simp [conflict]
 
+/-! ## Prohibition against permission
+
+s. 4(1): "Notwithstanding any other provisions of this By-law, it shall be
+lawful to emit or cause or permit the emission of sound in connection with
+emergency measures taken (a) for the immediate health, safety or welfare of
+the inhabitants or any of them; (b) for the preservation or restoration of
+property".
+
+Modelled as a permission for construction noise where the construction is
+an emergency measure. That instantiation is this model's reading, not the
+by-law's words. The "notwithstanding" words are the by-law's own resolution
+mechanism; the model proves the opposition, not which rule prevails. -/
+
+def emergencyConstructionPermission : Rule :=
+  { instrument := "N-200", provision := "s. 4(1)", modality := .permitted,
+    subject := "construction", start := 0, stop := 1440 }
+
+/-- The evening construction prohibition and the emergency permission do
+conflict: same subject, overlapping time, opposite modalities. -/
+theorem emergency_permission_conflicts :
+    conflict constructionProhibition emergencyConstructionPermission = true := by decide
+
+/-- The exact list for the three-rule slice: prohibition against exemption,
+and prohibition against permission; the exemption and the permission do not
+conflict with each other. -/
+theorem emergency_slice_exact :
+    conflictPairs
+        [constructionProhibition, constructionExemption, emergencyConstructionPermission] =
+      [(0, 1), (0, 2)] := by decide
+
 end HalifaxLaw.Conflicts

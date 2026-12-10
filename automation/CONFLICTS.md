@@ -143,3 +143,22 @@
   N-200 s. 4(1) emergency permission against a Schedule A prohibition during
   an emergency, or a Charter power against a by-law requirement. Why: that
   pairing is the only one that can produce a genuine contradiction.
+## 2026-12-09 - N-200: prohibition against permission (emergency)
+
+- Slice: N-200 s. 4(1) emergency permission (modelled as permitting
+  construction noise during emergency measures) against the Schedule A Part 3
+  construction prohibition, with the s. 4(2)(c) municipal exemption.
+- Proved in HalifaxLaw/Conflicts.lean:
+  - emergency_permission_conflicts: the prohibition and the permission
+    conflict (same subject, overlapping time, opposite modalities).
+  - emergency_slice_exact: conflictPairs [prohibition, exemption, permission]
+    = [(0, 1), (0, 2)].
+- This is a real rule-level conflict, the first proved one with a
+  permission. The by-law resolves it itself with "Notwithstanding any other
+  provisions of this By-law"; the model does not.
+- Not established: which provision prevails in fact, whether a given
+  construction was an emergency measure, or any court outcome.
+- Next target: the same opposition inside the Winter Parking Order (s. 8
+  loading exception against the s. 6 overnight prohibition) or a Charter
+  power against a by-law duty. Why: a second real prohibition/permission pair
+  tests whether the pattern repeats outside N-200.
