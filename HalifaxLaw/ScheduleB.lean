@@ -57,8 +57,8 @@ def sites : List String :=
 def addressFlags : List Bool :=
   [
     false, false, false, true, true, true, true, true, true, false, true, true,
-    true, false, true, true, true, false, true, false, false, true, true, true,
-    true, true, true, false, true, true, true, true, true, true, true, true,
+    true, true, true, true, true, false, true, false, false, true, true, true,
+    true, true, true, true, true, true, true, true, true, true, true, true,
     true, true, true, true, true, true, true, true, true, true, true, true,
     true, true, true, true, true, true, true, true, true, true, true, true,
     true, true, true, true, true, true, true, true, true, true, true, true,
@@ -72,7 +72,7 @@ theorem site_count : sites.length = 117 := by decide
 
 theorem flag_count : addressFlags.length = 117 := by decide
 
-theorem address_count : (addressFlags.filter id).length = 108 := by decide
+theorem address_count : (addressFlags.filter id).length = 110 := by decide
 
 /-- Address-like numbered lines outside the Schedule B..C region. -/
 def outsideAddresses : List String :=

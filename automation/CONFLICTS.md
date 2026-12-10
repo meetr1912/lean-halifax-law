@@ -578,3 +578,15 @@
 - If that count is zero, no address line was left out of the region; the
   remaining uncertainty is only the heuristic and the region boundaries.
 - Not proved: that every entry inside the region is a real vending site.
+## 2026-12-10 - Schedule B classifier tightened
+
+- Inspected the 9 "other" entries: 4 Repealed markers, 3 numbered prose
+  paragraphs ("A newspaper box shall:", ...), and 2 real sites the heuristic
+  missed (Black Rock Beach parking lot, Spring Garden Rd sidewalk).
+- Change: is_address now rejects Repealed markers, lines ending in ":" and
+  lines containing "shall", and accepts rd/st/ave/blvd/hwy abbreviations,
+  sidewalk and parking lot.
+- Proved: the regenerated counts (site_count, address_count,
+  outside_address_count) in HalifaxLaw/ScheduleB.lean.
+- Not proved: that the heuristic is right for every entry; "Repealed" entries
+  are excluded from sites but still counted in the raw entry list.

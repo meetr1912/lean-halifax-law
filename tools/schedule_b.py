@@ -28,14 +28,27 @@ CSV_PATH = ROOT / "data" / "schedule-b-sites.csv"
 LEAN_PATH = ROOT / "HalifaxLaw" / "ScheduleB.lean"
 ENTRY_RE = re.compile(r"^\s*(\d+)\.\s+(\S.*)$")
 STREET_RE = re.compile(
-    r"(?i)\b(road|street|drive|avenue|lane|boulevard|way|court|place|terrace|parkway"
-    r"|highway|trail|circle|crescent|close|gate|row|square|esplanade|terminal)\b"
+    r"(?i)\b(road|rd|street|st|drive|avenue|ave|lane|boulevard|blvd|way|court|place"
+    r"|terrace|parkway|highway|hwy|trail|circle|crescent|close|gate|row|square"
+    r"|esplanade|terminal|sidewalk|parking lot)\b"
 )
 FIELDS = ["order", "address", "kind"]
 
 
 def is_address(text: str) -> bool:
-    return STREET_RE.search(text) is not None
+    """Whether an entry names a location.
+
+    Repealed markers and numbered prose paragraphs are not sites; a street
+    word, a sidewalk or a parking lot is. This is a heuristic, not a reading.
+    """
+    stripped = text.strip()
+    if stripped.lower() == "repealed":
+        return False
+    if stripped.endswith(":"):
+        return False
+    if re.search(r"(?i)\bshall\b", stripped):
+        return False
+    return STREET_RE.search(stripped) is not None
 
 
 def numbered_runs(lines: list[str]) -> list[list[tuple[int, str]]]:

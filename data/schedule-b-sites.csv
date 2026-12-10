@@ -12,7 +12,7 @@ order,address,kind
 8,"Purdys Lane, North side of the north loop of the crescent, 27 metres East of Upper Water",address
 9,"Waterfront Drive, East side, 35 metres North of driveway to Park Parking Lot",address
 10,"Dingle Road, in the Sir Sandford Fleming Park Parking Lot",address
-11,Point Pleasant Park – Parking Lot at Black Rock Beach,other
+11,Point Pleasant Park – Parking Lot at Black Rock Beach,address
 12,"Agricola Street, East Side, 20 metres South of Charles Street",address
 1,"Spring Garden Road, North Side, 35 metres West of Grafton Street",address
 2,"Spring Garden Road, North Side, 30.5 metres East of Brunswick Street",address
@@ -26,7 +26,7 @@ order,address,kind
 10,"University Avenue, South Side, 43 metres West of Seymour Street",address
 11,"On the Halifax North Common, Cunard Street, South Side, 48 metres East of Princess",address
 12,"On the Halifax Central Common, 5816 Cogswell Street, 199 metres East of Bell Road",address
-1,"On the sidewalk, North side of Spring Garden Rd (Public Gardens) between South Park",other
+1,"On the sidewalk, North side of Spring Garden Rd (Public Gardens) between South Park",address
 2,"Sackville Landing, 9 sites located on the Event Plaza at the SE side of Sackville Street",address
 3,"Nathan Greene Square, 10 sites located in park area east of Provincial Courts building,",address
 4,"Ferry Terminal Park (Dartmouth), 9 sites located on the boardwalk area east of the ferry",address
