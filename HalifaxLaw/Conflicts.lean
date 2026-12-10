@@ -489,4 +489,23 @@ def m200Maintenance : Rule :=
 theorem property_duties_align :
     conflictPairs [charter354, m200Maintenance] = [] := by decide
 
+/-! ## The Charter penalty against the by-law ranges
+
+Charter s. 358(4): a person who permits or causes a dangerous or unsightly
+condition, or fails to comply with an order, "is liable, on summary
+conviction, to a penalty of not less than one hundred dollars and not more
+than five thousand dollars". Amounts are cents. -/
+
+def charterPenalty358 : PenaltyRule :=
+  { provision := "HRM Charter s. 358(4)", conduct := "dangerous property offence",
+    fine := { lower := 10000, upper := 500000 } }
+
+/-- The Charter ceiling equals A-700's ceiling ($5,000). -/
+theorem charter_animal_ceiling_equal :
+    charterPenalty358.fine.upper = animalUnlicensedDog.fine.upper := by decide
+
+/-- The Charter range and the N-200 first tier overlap. -/
+theorem charter_noise_overlap :
+    FineRange.disjoint charterPenalty358.fine noiseFirst.fine = false := by decide
+
 end HalifaxLaw.Conflicts

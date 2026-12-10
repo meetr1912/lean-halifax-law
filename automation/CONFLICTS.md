@@ -317,3 +317,14 @@
   M-200 order to repair (required) for one subject, or the penalty ranges:
   Charter s. 358(4) is $100-$5,000. Why: an order power against a duty is the
   closest pair to a real procedural conflict.
+## 2026-12-10 - Charter dangerous-premises penalty against by-law ranges
+
+- Slice: HRM Charter s. 358(4) penalty ($100-$5,000) against A-700 Schedule 2
+  ($100-$5,000 examples) and N-200 s. 8(1) ($300-$10,000).
+- Proved: charter_animal_ceiling_equal (the Charter and A-700 ceilings are
+  both $5,000) and charter_noise_overlap (the Charter range overlaps N-200's).
+- Proved absence: no disjoint-range conflict; the Charter range is contained
+  in the noise range and shares A-700's ceiling.
+- Not established: that the same conduct falls under these instruments.
+- Next target: the Charter s. 356 remedy order against an M-200 repair duty,
+  or keep widening the instrument set.
