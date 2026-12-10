@@ -383,7 +383,7 @@ def nuisance11 : PenaltyRule :=
 
 /-- The N-300 range and the N-200 first tier overlap. -/
 theorem nuisance_and_noise_overlap :
-    FineRange.disjoint nuisance11 noiseFirst = false := by decide
+    FineRange.disjoint nuisance11.fine noiseFirst.fine = false := by decide
 
 /-- A $500 fine lies inside both instruments' ranges. -/
 theorem five_hundred_in_both :

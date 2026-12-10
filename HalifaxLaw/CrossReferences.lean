@@ -28,6 +28,8 @@ def rows : List Row :=
     { source := "C-501", target := "3", scope := "charter" },
     { source := "C-501", target := "332", scope := "charter" },
     { source := "M-200", target := "3", scope := "charter" },
+    { source := "N-300", target := "16", scope := "statute" },
+    { source := "N-300", target := "3", scope := "charter" },
     { source := "P-1200", target := "154", scope := "statute" },
     { source := "P-1200", target := "321", scope := "charter" },
     { source := "P-1200", target := "86", scope := "statute" },
@@ -48,10 +50,10 @@ def expectedBylaw : List String :=
 
 def expectedStatute : List String :=
   [
-    "154", "86",
+    "16", "154", "86",
   ]
 
-theorem row_count : rows.length = 9 := by decide
+theorem row_count : rows.length = 11 := by decide
 
 theorem charter_exact : targetsOf "charter" rows = expectedCharter := by decide
 
