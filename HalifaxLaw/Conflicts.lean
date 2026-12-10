@@ -646,4 +646,30 @@ theorem canonical_subject_fixed :
 theorem normalize_congr {a b : String} (h : a = b) : normalize a = normalize b := by
   rw [h]
 
+/-! ## Applying normalization: A-700's "dog noise" against N-200's
+"persistent barking" -/
+
+def a700QuietWording : Rule :=
+  { instrument := "A-700", provision := "s. 12(1)", modality := .prohibited,
+    subject := "dog noise", start := 0, stop := 1440 }
+
+def normalizedOverlaps (r1 r2 : Rule) : Bool :=
+  (normalize r1.subject == normalize r2.subject) && r1.start < r2.stop && r2.start < r1.stop
+
+def normalizedConflict (r1 r2 : Rule) : Bool :=
+  normalizedOverlaps r1 r2 && modalityConflict r1.modality r2.modality
+
+/-- With exact subjects the two provisions are never compared. -/
+theorem raw_does_not_compare :
+    overlaps a700QuietWording n200Barking = false := by decide
+
+/-- Normalization makes them comparable. -/
+theorem normalized_compares :
+    normalizedOverlaps a700QuietWording n200Barking = true := by decide
+
+/-- They are both prohibitions, so the normalized comparison still finds no
+conflict: wording was hiding an overlap, not a contradiction. -/
+theorem normalized_still_consistent :
+    normalizedConflict a700QuietWording n200Barking = false := by decide
+
 end HalifaxLaw.Conflicts

@@ -466,3 +466,17 @@
   with opposite modalities, and the corpus has none.
 - Next target: add instruments until such a pair exists, or normalize inside
   overlaps once it does.
+## 2026-12-10 - Normalization applied to real wording
+
+- Slice: A-700 s. 12(1) "dog noise" against N-200 Schedule A Part 2 item 5
+  "persistent barking", both prohibitions.
+- Proved: raw_does_not_compare (exact subjects differ, so the predicate
+  never compares them), normalized_compares (the alias table makes them
+  comparable), normalized_still_consistent (both prohibitions, so no
+  conflict: wording was hiding an overlap, not a contradiction).
+- Not established: that the alias is legally correct - "dog noise" and
+  "persistent barking" are modelled as one subject by decision, not by a
+  source that defines them as synonyms.
+- Next target: a differently worded pair with OPPOSITE modalities, e.g. a
+  vending permission against a street-nuisance prohibition, so normalization
+  can turn a proved absence into a proved conflict.
