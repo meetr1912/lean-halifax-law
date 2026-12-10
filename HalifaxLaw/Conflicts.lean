@@ -396,4 +396,37 @@ theorem nuisance_noise_no_conflict :
     penaltyConflict nuisance11 noiseFirst = false :=
   different_conduct_not_flagged nuisance11 noiseFirst (by decide)
 
+/-! ## Street nuisance against neighbourhood noise
+
+* N-300 s. 3(1): "No person shall create, continue or suffer any nuisance to
+  exist on or near a street", with s. 3(2)(a)(ii) including activity that
+  "creates a disturbance".
+* N-200 s. 3(1): no activity that "unreasonably disturbs or tends to disturb
+  the peace and tranquillity of a neighbourhood".
+
+Both are modelled with the subject "disturbance". That is a reading: N-200
+adds unreasonableness, which this model does not encode. -/
+
+def n200GeneralNoise : Rule :=
+  { instrument := "N-200", provision := "s. 3(1)", modality := .prohibited,
+    subject := "disturbance", start := 0, stop := 1440 }
+
+def n300StreetNuisance : Rule :=
+  { instrument := "N-300", provision := "s. 3(1), (2)(a)(ii)", modality := .prohibited,
+    subject := "disturbance", start := 0, stop := 1440 }
+
+/-- Two prohibitions of one subject: the exact pair list is empty. -/
+theorem street_noise_slice :
+    conflictPairs [n200GeneralNoise, n300StreetNuisance] = [] := by decide
+
+def nuisance4 : PenaltyRule :=
+  { provision := "N-300 s. 4", conduct := "disturbance",
+    fine := { lower := 5000, upper := 100000 } }
+
+/-- A $500 fine lies inside both N-300 s. 4 ($50-$1,000) and N-200 s. 8(1)
+($300-$10,000). -/
+theorem five_hundred_in_both_disturbance_penalties :
+    nuisance4.fine.lower ≤ 50000 ∧ 50000 ≤ nuisance4.fine.upper ∧
+    noiseFirst.fine.lower ≤ 50000 ∧ 50000 ≤ noiseFirst.fine.upper := by decide
+
 end HalifaxLaw.Conflicts

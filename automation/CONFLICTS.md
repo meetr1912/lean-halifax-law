@@ -251,3 +251,18 @@
   would need the actual conduct definitions read side by side.
 - Next target: read N-300 Part 1 (street nuisance) against N-200 s. 3(1)
   (unreasonable disturbance) and decide whether they name one conduct.
+## 2026-12-09 - Street nuisance against neighbourhood noise
+
+- Slice: N-300 s. 3(1), (2)(a)(ii) (nuisance on or near a street, including
+  activity that "creates a disturbance") against N-200 s. 3(1) (activity that
+  "unreasonably disturbs ... the peace and tranquillity of a neighbourhood").
+- Proved: street_noise_slice - conflictPairs [...] = [] (two prohibitions),
+  and five_hundred_in_both_disturbance_penalties - $500 lies inside both
+  N-300 s. 4 ($50-$1,000) and N-200 s. 8(1) ($300-$10,000).
+- Reading: both are modelled with the subject "disturbance"; N-200 adds
+  unreasonableness, which the model does not encode.
+- Proved absence: no modality conflict; the penalty ranges overlap.
+- Not established: that the two provisions cover one act, which one an
+  officer would lay, or any court outcome.
+- Next target: a by-law against the Charter's dangerous-premises powers, or
+  the fireworks prohibition against another instrument that permits them.
