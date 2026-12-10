@@ -562,3 +562,11 @@
   were extracted, not that the schedule has no more.
 - Next target: a check that no numbered address line sits outside the region,
   which would bound completeness.
+## 2026-12-10 - Schedule B entries classified
+
+- Change: each Schedule B entry is classified as address-like by a
+  street-word heuristic; HalifaxLaw/ScheduleB.lean now proves site_count,
+  flag_count and address_count.
+- Numbers: see data/schedule-b-sites.csv (kind column).
+- Not proved: completeness of the schedule region, or that the heuristic
+  classifies every entry correctly. Those are the next bounds to tighten.
