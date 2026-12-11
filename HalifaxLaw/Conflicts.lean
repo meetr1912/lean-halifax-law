@@ -867,4 +867,8 @@ theorem street_site_conflict (r : Rule)
   unfold placedConflict c501BicycleOnStreet placeOverlaps
   simp [h]
 
+/-- A single rule can never form a conflict pair: the enumerator requires
+`i < j`, and there is no second index. -/
+theorem single_rule_pairs (r : Rule) : conflictPairs [r] = [] := by simp [conflictPairs]
+
 end HalifaxLaw.Conflicts

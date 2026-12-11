@@ -715,3 +715,11 @@
 - Not established: that every Schedule B address really is a street (heuristic
   plus hand sample), or any court outcome.
 - Next target: a fresh instrument pair; the C-501 place thread is complete.
+## 2026-12-10 - Single-rule pair list is empty
+
+- Proved: single_rule_pairs - conflictPairs [r] = [] for every rule, because
+  the enumerator only keeps i < j. decide could not close it (no Decidable
+  instance for a forall over Rule); simp over conflictPairs did.
+- Structural fact about the enumerator, not a legal finding.
+- Next target: a fresh instrument pair; the cached corpus is mined for
+  opposite-modality pairs.
