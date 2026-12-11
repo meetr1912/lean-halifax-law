@@ -957,4 +957,13 @@ theorem fireworks_conflict_subject_dependent :
       { instrument := "N-200", provision := "s. 4(2)(a)", modality := .exempt,
         subject := "festive activities", start := 0, stop := 1440 } = false := by decide
 
+/-- With s. 32(3)'s subject read as its narrower own words ("bicycle-wagon
+sales") instead of "street vending", the conflict with the designated-site
+permission disappears. As with the fireworks pair, the result depends on
+the subject mapping. -/
+theorem c501_conflict_subject_dependent :
+    conflict c501StreetVendingPermission
+      { instrument := "C-501", provision := "s. 32(3)", modality := .prohibited,
+        subject := "bicycle-wagon sales", start := 0, stop := 1440 } = false := by decide
+
 end HalifaxLaw.Conflicts

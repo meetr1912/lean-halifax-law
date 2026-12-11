@@ -788,3 +788,14 @@
   subject mapping, not only on the provisions. The mapping is a documented
   modelling choice, not a legal finding.
 - Next target: the same sensitivity check for the C-501 vending pair.
+## 2026-12-11 - Subject sensitivity on the C-501 pair
+
+- Proved: c501_conflict_subject_dependent - with s. 32(3) read as
+  "bicycle-wagon sales" instead of "street vending", the conflict with the
+  designated-site permission disappears.
+- Both real recovered conflicts (fireworks, C-501) are now shown to depend on
+  the subject mapping. That is the mission's main methodological result so
+  far: subject assignment, not the conflict predicate, carries the judgment.
+- Next target: state a rule of evidence for subjects - e.g. a conflict counts
+  as "robust" only if it survives the narrower subject reading of each rule -
+  and re-classify the existing conflicts under it.
