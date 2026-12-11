@@ -812,3 +812,12 @@
   conflict survives one plausible re-reading.
 - Next target: grade the C-501 pair and the winter parking pair under the
   same criterion.
+## 2026-12-11 - Remaining real pairs graded
+
+- Proved: c501_pair_not_robust and winter_pair_not_robust under the
+  robustPair criterion (narrow readings of the subjects).
+- Current grading: robust = Charter/MCIA only; not robust = fireworks, C-501,
+  winter parking loading. The penalty-overlap pairs are separate.
+- Not established: that "robust" means legally correct.
+- Next target: publish the graded list and keep looking for a pair that stays
+  robust across every reading.

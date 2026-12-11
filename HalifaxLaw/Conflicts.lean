@@ -983,4 +983,21 @@ section level, so the broad and narrow readings coincide. -/
 theorem mcia_pair_robust :
     robustPair charterVotingDuty mciaAbstention charterVotingDuty mciaAbstention = true := by decide
 
+/-- The C-501 pair is not robust under the narrower reading of s. 32(3). -/
+theorem c501_pair_not_robust :
+    robustPair c501StreetVendingPermission c501BicycleWagonSaleProhibition
+      c501StreetVendingPermission
+      { instrument := "C-501", provision := "s. 32(3)", modality := .prohibited,
+        subject := "bicycle-wagon sales", start := 0, stop := 1440 } = false := by decide
+
+/-- The winter parking pair is not robust: the prohibition read as
+"unattended parking" and the exception as "commercial loading" no longer share
+a subject. -/
+theorem winter_pair_not_robust :
+    robustPair winterProhibition winterLoadingExemption
+      { instrument := "Winter Parking Order", provision := "s. 6", modality := .prohibited,
+        subject := "unattended parking", start := 60, stop := 360 }
+      { instrument := "Winter Parking Order", provision := "s. 8(c)", modality := .exempt,
+        subject := "commercial loading", start := 60, stop := 360 } = false := by decide
+
 end HalifaxLaw.Conflicts
