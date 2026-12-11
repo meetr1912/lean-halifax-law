@@ -927,4 +927,25 @@ ceiling ($10,000 against $5,000). -/
 theorem m200_ceiling_double_charter :
     2 * charterPenalty358.fine.upper = m200First.fine.upper := by decide
 
+/-! ## A documented false positive
+
+Charter s. 354 requires property to be maintained; s. 358(4) makes permitting
+or causing a dangerous condition an offence (modelled here as prohibited).
+An owner can satisfy both, so they are not genuinely contradictory. But if
+both are given the subject "property condition", the model flags a conflict.
+This theorem records that coarseness: subject assignment carries the legal
+judgment, and equal subjects are not proof of equal conduct. -/
+
+def charterMaintenanceDuty : Rule :=
+  { instrument := "HRM Charter", provision := "s. 354", modality := .required,
+    subject := "property condition", start := 0, stop := 1440 }
+
+def charterDangerousConditionOffence : Rule :=
+  { instrument := "HRM Charter", provision := "s. 358(4)", modality := .prohibited,
+    subject := "property condition", start := 0, stop := 1440 }
+
+/-- The coarse model reports a conflict for two compatible duties. -/
+theorem coarse_subject_false_positive :
+    conflict charterMaintenanceDuty charterDangerousConditionOffence = true := by decide
+
 end HalifaxLaw.Conflicts

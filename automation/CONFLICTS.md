@@ -768,3 +768,14 @@
 - Not established: that the same conduct falls under both instruments.
 - Next target: another Charter power with a by-law counterpart, or the
   building/fire by-law against the Charter's dangerous-premises powers.
+## 2026-12-10 - A proved false positive: coarse subjects
+
+- Proved: coarse_subject_false_positive - Charter s. 354 (maintain property)
+  and s. 358(4) (dangerous-condition offence, modelled as prohibited) are
+  flagged as conflicting when both get the subject "property condition",
+  even though an owner can satisfy both.
+- Lesson: subject assignment carries the legal judgment. Equal subjects are
+  not proof of equal conduct, so every same-subject conflict needs its
+  subject mapping justified.
+- Next target: revisit earlier same-subject pairs with this in mind, starting
+  with the ones where the subject was asserted rather than quoted.
