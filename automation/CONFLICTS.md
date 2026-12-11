@@ -756,3 +756,15 @@
   the section number was outside the read window, so it was not asserted.
 - Next target: finish the M-200 penalty citation read, or another Charter
   power with a by-law counterpart.
+## 2026-12-10 - M-200 s. 40(2) against the Charter s. 358(4)
+
+- Slice: M-200 residential-standards penalty ($150-$10,000 first tier)
+  against the Charter dangerous-premises penalty ($100-$5,000).
+- Proved: m200_charter_overlap (the ranges overlap) and
+  m200_ceiling_double_charter (the by-law ceiling is exactly twice the
+  Charter's, $10,000 against $5,000).
+- The section number was read this run (s. 40(2)); the earlier run refused to
+  assert it without that read.
+- Not established: that the same conduct falls under both instruments.
+- Next target: another Charter power with a by-law counterpart, or the
+  building/fire by-law against the Charter's dangerous-premises powers.

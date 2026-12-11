@@ -907,4 +907,24 @@ theorem placed_conflict_municipality (r1 r2 : PlacedRule)
   unfold placedConflict placeOverlaps
   simp [h]
 
+/-! ## M-200 penalty against the Charter
+
+M-200 s. 40(2): first offence "not less than one hundred and fifty dollars
+($150.00) and not more than ten thousand dollars ($10,000.00)" (second $250,
+third $450). The Charter's dangerous-premises penalty is $100-$5,000
+(s. 358(4)). Amounts are cents. -/
+
+def m200First : PenaltyRule :=
+  { provision := "M-200 s. 40(2)(a)", conduct := "residential standards offence",
+    fine := { lower := 15000, upper := 1000000 } }
+
+/-- The two ranges overlap. -/
+theorem m200_charter_overlap :
+    FineRange.disjoint m200First.fine charterPenalty358.fine = false := by decide
+
+/-- The by-law ceiling is exactly twice the Charter's dangerous-premises
+ceiling ($10,000 against $5,000). -/
+theorem m200_ceiling_double_charter :
+    2 * charterPenalty358.fine.upper = m200First.fine.upper := by decide
+
 end HalifaxLaw.Conflicts
