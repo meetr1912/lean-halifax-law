@@ -836,3 +836,8 @@
 - No new theorem: the grades rest on the proved robustPair results.
 - Next target: another robust pair. Only the Charter/MCIA conflict survives a
   second reading so far.
+## 2026-12-11 - Robustness fully characterized
+
+- Proved: both_implies_robust and robust_iff_both - a pair is robust exactly
+  when both readings conflict. The grading criterion is now a complete iff.
+- Next target: another robust pair from a new instrument.

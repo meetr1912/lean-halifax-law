@@ -1006,4 +1006,18 @@ theorem robust_implies_both (r1 r2 r1' r2' : Rule)
     conflict r1 r2 = true ∧ conflict r1' r2' = true := by
   simpa [robustPair] using h
 
+/-- Conversely, if both readings conflict, the pair is robust. -/
+theorem both_implies_robust (r1 r2 r1' r2' : Rule)
+    (h : conflict r1 r2 = true ∧ conflict r1' r2' = true) :
+    robustPair r1 r2 r1' r2' = true := by
+  simpa [robustPair] using h
+
+/-- Full characterization of the robustness grade. -/
+theorem robust_iff_both (r1 r2 r1' r2' : Rule) :
+    robustPair r1 r2 r1' r2' = true ↔
+      conflict r1 r2 = true ∧ conflict r1' r2' = true := by
+  constructor
+  · exact robust_implies_both _ _ _ _
+  · exact both_implies_robust _ _ _ _
+
 end HalifaxLaw.Conflicts
