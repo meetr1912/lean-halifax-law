@@ -948,4 +948,13 @@ def charterDangerousConditionOffence : Rule :=
 theorem coarse_subject_false_positive :
     conflict charterMaintenanceDuty charterDangerousConditionOffence = true := by decide
 
+/-- The festive exemption read with its own subject ("festive activities")
+rather than "fireworks" does NOT conflict with the fireworks prohibition.
+Together with `fireworks_conflict`, this shows the proved conflict depends
+on the subject mapping, not only on the provisions. -/
+theorem fireworks_conflict_subject_dependent :
+    conflict fireworksProhibition
+      { instrument := "N-200", provision := "s. 4(2)(a)", modality := .exempt,
+        subject := "festive activities", start := 0, stop := 1440 } = false := by decide
+
 end HalifaxLaw.Conflicts

@@ -779,3 +779,12 @@
   subject mapping justified.
 - Next target: revisit earlier same-subject pairs with this in mind, starting
   with the ones where the subject was asserted rather than quoted.
+## 2026-12-10 - Subject sensitivity on the fireworks pair
+
+- Proved: fireworks_conflict_subject_dependent - with the festive exemption's
+  subject read as "festive activities" (its own words) instead of
+  "fireworks", the conflict with the fireworks prohibition disappears.
+- Together with fireworks_conflict, this shows the result depends on the
+  subject mapping, not only on the provisions. The mapping is a documented
+  modelling choice, not a legal finding.
+- Next target: the same sensitivity check for the C-501 vending pair.
