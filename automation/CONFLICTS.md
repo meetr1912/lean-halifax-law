@@ -746,3 +746,13 @@
   which is not a usable pair.
 - Next target: another Charter power with a by-law counterpart, or commit the
   newest proved conflicts to the published report.
+## 2026-12-10 - Newest conflicts added to the published report
+
+- Updated results/conflicts-summary.json with the C-501 designated-site
+  permission against the bicycle-wagon street prohibition, and the P-1200
+  permit exemption against the Winter Parking overnight ban; regenerated
+  site/index.html.
+- Also searched M-200 for its penalty section to pair with the Charter, but
+  the section number was outside the read window, so it was not asserted.
+- Next target: finish the M-200 penalty citation read, or another Charter
+  power with a by-law counterpart.

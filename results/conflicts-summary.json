@@ -46,6 +46,24 @@
       "result": "conflictPairs = [(0, 1)] - both quotes recovered by OCR from a page with no text layer"
     },
     {
+      "title": "C-501 designated-site permission vs bicycle-wagon street prohibition",
+      "left": "C-501 s. 37(1) - permitted",
+      "quoteLeft": "The sites at which vending is permitted are those designated from time to time by Council and set out in Schedule B",
+      "right": "C-501 s. 32(3) - prohibited",
+      "quoteRight": "make a sale on any street except where the bicycle wagon is parked curbside",
+      "theorem": "HalifaxLaw.Conflicts.c501_vending_slice_exact",
+      "result": "conflictPairs = [(0, 1)]"
+    },
+    {
+      "title": "P-1200 permit exemption vs Winter Parking overnight ban",
+      "left": "P-1200 s. 8 - exempt",
+      "quoteLeft": "Any permit issued pursuant to this By-law is an exemption from certain parking",
+      "right": "Winter Parking Order s. 6 - prohibited, 1:00-6:00 a.m.",
+      "quoteRight": "no person shall park an unattended vehicle ... between the hours of 1:00 am and 6:00 am",
+      "theorem": "HalifaxLaw.Conflicts.permit_ban_slice_exact",
+      "result": "conflictPairs = [(0, 1)]"
+    },
+    {
       "title": "General theorems over the whole taxonomy",
       "result": "conflicting: prohibition+permission, prohibition+exemption, requirement+prohibition; consistent: same modality, requirement+permission, permission+exemption; disjoint penalty ranges for one conduct conflict"
     }
