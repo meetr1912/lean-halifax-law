@@ -966,4 +966,21 @@ theorem c501_conflict_subject_dependent :
       { instrument := "C-501", provision := "s. 32(3)", modality := .prohibited,
         subject := "bicycle-wagon sales", start := 0, stop := 1440 } = false := by decide
 
+/-- A pair is robust when it conflicts under both the broad and the narrow
+subject reading of its rules. -/
+def robustPair (r1 r2 r1' r2' : Rule) : Bool :=
+  conflict r1 r2 && conflict r1' r2'
+
+/-- The fireworks pair is NOT robust: it fails under the narrow reading. -/
+theorem fireworks_pair_not_robust :
+    robustPair fireworksProhibition festiveFireworksExemption
+      fireworksProhibition
+      { instrument := "N-200", provision := "s. 4(2)(a)", modality := .exempt,
+        subject := "festive activities", start := 0, stop := 1440 } = false := by decide
+
+/-- The Charter/MCIA pair IS robust: both provisions are modelled at their own
+section level, so the broad and narrow readings coincide. -/
+theorem mcia_pair_robust :
+    robustPair charterVotingDuty mciaAbstention charterVotingDuty mciaAbstention = true := by decide
+
 end HalifaxLaw.Conflicts

@@ -799,3 +799,16 @@
 - Next target: state a rule of evidence for subjects - e.g. a conflict counts
   as "robust" only if it survives the narrower subject reading of each rule -
   and re-classify the existing conflicts under it.
+## 2026-12-11 - Robustness criterion
+
+- Added: robustPair (a pair counts only if it conflicts under both the broad
+  and the narrow subject reading) and proved:
+  - fireworks_pair_not_robust (fails under the narrow reading),
+  - mcia_pair_robust (Charter/MCIA modelled at section level, so both
+    readings coincide).
+- Consequence: the proved conflict list can now be graded. Fireworks is not
+  robust; the Charter/MCIA pair is.
+- Not established: that "robust" means legally correct - it only means the
+  conflict survives one plausible re-reading.
+- Next target: grade the C-501 pair and the winter parking pair under the
+  same criterion.
