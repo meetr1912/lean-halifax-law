@@ -828,3 +828,11 @@
 - Grading today: robust = Charter/MCIA; not robust = fireworks, C-501,
   winter parking loading.
 - Next target: publish the graded list and look for another robust pair.
+## 2026-12-11 - Robustness grades published
+
+- The proved grades were added to results/conflicts-summary.json and the site
+  regenerated: Charter/MCIA robust; fireworks, C-501 and winter parking
+  loading not robust under narrow subject readings.
+- No new theorem: the grades rest on the proved robustPair results.
+- Next target: another robust pair. Only the Charter/MCIA conflict survives a
+  second reading so far.

@@ -7,7 +7,7 @@
       "right": "Municipal Conflict of Interest Act s. 6(1)(c) - prohibited from voting",
       "quoteRight": "refrain from ... voting on any question relating to the matter",
       "theorem": "HalifaxLaw.Conflicts.charter_mcia_slice_exact",
-      "result": "conflictPairs = [(0, 1)] - the real required/prohibited pair; the Charter's own 'Subject to' is the resolution"
+      "result": "conflictPairs = [(0, 1)] - the real required/prohibited pair; the Charter's own 'Subject to' is the resolution [robust under narrow subject readings]"
     },
     {
       "title": "Construction prohibition vs municipal construction exemption",
@@ -25,7 +25,7 @@
       "right": "N-200 s. 4(2)(a) with Schedule B - exempt",
       "quoteRight": "the days listed in Schedule B ... traditional, festive, religious or other activities listed therein",
       "theorem": "HalifaxLaw.Conflicts.fireworks_slice_exact",
-      "result": "conflictPairs = [(0, 1)] - an all-times ban against day-long festive days"
+      "result": "conflictPairs = [(0, 1)] - an all-times ban against day-long festive days [not robust under narrow subject readings]"
     },
     {
       "title": "Fireworks prohibition vs emergency permission",
@@ -34,7 +34,7 @@
       "right": "N-200 s. 4(1) - permitted",
       "quoteRight": "it shall be lawful to emit ... sound in connection with emergency measures taken",
       "theorem": "HalifaxLaw.Conflicts.fireworks_three_rule_exact",
-      "result": "conflictPairs = [(0, 1), (0, 2)] - the exemption and the permission do not conflict with each other"
+      "result": "conflictPairs = [(0, 1), (0, 2)] - the exemption and the permission do not conflict with each other [not robust under narrow subject readings]"
     },
     {
       "title": "Winter Parking overnight ban vs loading exception",
@@ -43,7 +43,7 @@
       "right": "Winter Parking Order s. 8(c) - exempt",
       "quoteRight": "a commercial vehicle parked ... in no case shall the stop ... exceed thirty minutes",
       "theorem": "HalifaxLaw.Conflicts.winter_slice_exact",
-      "result": "conflictPairs = [(0, 1)] - both quotes recovered by OCR from a page with no text layer"
+      "result": "conflictPairs = [(0, 1)] - both quotes recovered by OCR from a page with no text layer [not robust under narrow subject readings]"
     },
     {
       "title": "C-501 designated-site permission vs bicycle-wagon street prohibition",
@@ -52,7 +52,7 @@
       "right": "C-501 s. 32(3) - prohibited",
       "quoteRight": "make a sale on any street except where the bicycle wagon is parked curbside",
       "theorem": "HalifaxLaw.Conflicts.c501_vending_slice_exact",
-      "result": "conflictPairs = [(0, 1)]"
+      "result": "conflictPairs = [(0, 1)] [not robust under narrow subject readings]"
     },
     {
       "title": "P-1200 permit exemption vs Winter Parking overnight ban",
