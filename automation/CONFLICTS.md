@@ -846,3 +846,16 @@
 - Proved: robustPair_comm - the grade does not depend on which reading is
   called broad.
 - Next target: another robust pair from a new instrument.
+## 2026-12-11 - Saturation point
+
+- State: the conflict model covers every modality pair, with proved
+  characterization (conflict_iff), symmetric modality table, robustness
+  criterion (robust_iff_both, robustPair_comm) and a documented false-positive
+  class (coarse_subject_false_positive).
+- Real graded conflicts: Charter s. 18(2) vs MCIA s. 6(1)(c) is robust;
+  N-200 fireworks, C-501 vending and Winter Parking loading are not.
+- Why no new theorem this run: another robust pair needs a fresh instrument
+  whose conduct is quoted verbatim on both sides - a longer read than a
+  tail-end run allows. Filler lemmas would not advance the mission.
+- Recommendation: one dedicated long read of P-1200 or N-300 to look for a
+  second robust pair, rather than many short runs.
