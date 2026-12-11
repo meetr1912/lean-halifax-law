@@ -1020,4 +1020,9 @@ theorem robust_iff_both (r1 r2 r1' r2' : Rule) :
   · exact robust_implies_both _ _ _ _
   · exact both_implies_robust _ _ _ _
 
+/-- The grade does not depend on which reading is called broad. -/
+theorem robustPair_comm (r1 r2 r1' r2' : Rule) :
+    robustPair r1 r2 r1' r2' = robustPair r1' r2' r1 r2 := by
+  simp [robustPair, Bool.and_comm]
+
 end HalifaxLaw.Conflicts

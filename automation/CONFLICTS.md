@@ -841,3 +841,8 @@
 - Proved: both_implies_robust and robust_iff_both - a pair is robust exactly
   when both readings conflict. The grading criterion is now a complete iff.
 - Next target: another robust pair from a new instrument.
+## 2026-12-11 - Robustness grade is symmetric
+
+- Proved: robustPair_comm - the grade does not depend on which reading is
+  called broad.
+- Next target: another robust pair from a new instrument.
