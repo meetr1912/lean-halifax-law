@@ -871,4 +871,32 @@ theorem street_site_conflict (r : Rule)
 `i < j`, and there is no second index. -/
 theorem single_rule_pairs (r : Rule) : conflictPairs [r] = [] := by simp [conflictPairs]
 
+/-! ## P-1200 permit exemption against the Winter Parking prohibition
+
+* P-1200 s. 8: "Any permit issued pursuant to this By-law is an exemption
+  from certain parking ...".
+* Winter Parking Order s. 6 (OCR): "no person shall park an unattended
+  vehicle ... between the hours of 1:00 am and 6:00 am"; s. 7 says the order
+  applies "notwithstanding ... any parking permits issued by the
+  Municipality".
+
+The order's "notwithstanding" is its own resolution; the model proves the
+opposition, not the resolution. -/
+
+def p1200PermitExemption : Rule :=
+  { instrument := "P-1200", provision := "s. 8", modality := .exempt,
+    subject := "on-street parking", start := 0, stop := 1440 }
+
+def winterOvernightProhibition : Rule :=
+  { instrument := "Winter Parking Order", provision := "s. 6", modality := .prohibited,
+    subject := "on-street parking", start := 60, stop := 360 }
+
+/-- The overnight prohibition and the permit exemption conflict. -/
+theorem permit_ban_conflict :
+    conflict winterOvernightProhibition p1200PermitExemption = true := by decide
+
+/-- The exact pair list for the slice. -/
+theorem permit_ban_slice_exact :
+    conflictPairs [winterOvernightProhibition, p1200PermitExemption] = [(0, 1)] := by decide
+
 end HalifaxLaw.Conflicts

@@ -723,3 +723,17 @@
 - Structural fact about the enumerator, not a legal finding.
 - Next target: a fresh instrument pair; the cached corpus is mined for
   opposite-modality pairs.
+## 2026-12-10 - P-1200 permit exemption against the Winter Parking ban
+
+- Slice: P-1200 s. 8 (any permit is an exemption from certain parking)
+  against the Winter Parking Order s. 6 (no parking 1:00-6:00 a.m. on a
+  declared day), with s. 7 saying the order applies notwithstanding municipal
+  parking permits.
+- Proved: permit_ban_conflict and permit_ban_slice_exact ([(0, 1)]).
+- The conflict is real at the rule level; the order resolves it itself with
+  "notwithstanding". A permit holder is not thereby proved to have been
+  exempt or liable.
+- Not established: whether a particular permit covers a particular street,
+  which rule prevails, or any court outcome.
+- Next target: the Charter's parking powers (is the order authorized to
+  override permits?) - a by-law against the Charter slice.
