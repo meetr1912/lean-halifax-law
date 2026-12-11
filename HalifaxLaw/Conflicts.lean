@@ -899,4 +899,12 @@ theorem permit_ban_conflict :
 theorem permit_ban_slice_exact :
     conflictPairs [winterOvernightProhibition, p1200PermitExemption] = [(0, 1)] := by decide
 
+/-- A municipality-wide placed rule conflicts with any placed rule whose
+underlying rules conflict. -/
+theorem placed_conflict_municipality (r1 r2 : PlacedRule)
+    (h : conflict r1.rule r2.rule = true) :
+    placedConflict ⟨r1.rule, "municipality"⟩ r2 = true := by
+  unfold placedConflict placeOverlaps
+  simp [h]
+
 end HalifaxLaw.Conflicts

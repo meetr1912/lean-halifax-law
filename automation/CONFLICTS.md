@@ -737,3 +737,12 @@
   which rule prevails, or any court outcome.
 - Next target: the Charter's parking powers (is the order authorized to
   override permits?) - a by-law against the Charter slice.
+## 2026-12-10 - Municipality-wide placed conflict, general
+
+- Proved: placed_conflict_municipality - a municipality-wide placed rule
+  conflicts with any placed rule whose underlying rules conflict.
+- Context: the Charter's parking provisions were searched for the queued
+  by-law-against-Charter slice; only a mall-parking policy provision was found,
+  which is not a usable pair.
+- Next target: another Charter power with a by-law counterpart, or commit the
+  newest proved conflicts to the published report.
