@@ -1000,4 +1000,10 @@ theorem winter_pair_not_robust :
       { instrument := "Winter Parking Order", provision := "s. 8(c)", modality := .exempt,
         subject := "commercial loading", start := 60, stop := 360 } = false := by decide
 
+/-- Robustness entails that both readings conflict. -/
+theorem robust_implies_both (r1 r2 r1' r2' : Rule)
+    (h : robustPair r1 r2 r1' r2' = true) :
+    conflict r1 r2 = true ∧ conflict r1' r2' = true := by
+  simpa [robustPair] using h
+
 end HalifaxLaw.Conflicts

@@ -821,3 +821,10 @@
 - Not established: that "robust" means legally correct.
 - Next target: publish the graded list and keep looking for a pair that stays
   robust across every reading.
+## 2026-12-11 - Robustness characterized
+
+- Proved: robust_implies_both - a pair graded robust conflicts under both
+  readings. This is the general theorem behind the grading table.
+- Grading today: robust = Charter/MCIA; not robust = fireworks, C-501,
+  winter parking loading.
+- Next target: publish the graded list and look for another robust pair.
